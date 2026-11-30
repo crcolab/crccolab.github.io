@@ -21,6 +21,8 @@ tags:
 - supqueerclubb
 - Meichun Lee
 - Lee Tzu-Tung
+- posthuman warfare
+- Taiwan
 ---
 
 Invited by [supqueerclubb](https://www.instagram.com/supqueerclubb)

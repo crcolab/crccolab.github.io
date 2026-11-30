@@ -1,0 +1,20 @@
+{%- comment -%}
+  The homepage's latest-3 blocks, rendered at build time so crawlers and AI fetchers that
+  run no JavaScript still see (and can follow) links to every recent item. script.js
+  re-renders the same markup from /api/latest.json; keep the two in step.
+  Pass locale ("zh-Hant" or "en-US").
+{%- endcomment -%}
+{%- assign home_ui = site.data.i18n[include.locale] -%}
+{%- assign home_suffix = "" -%}{%- assign home_prefix = "" -%}
+{%- if include.locale == "en-US" -%}{%- assign home_suffix = "_en" -%}{%- assign home_prefix = "/en" -%}{%- endif -%}
+{%- assign home_keys = "news,events,records,ideas,pub" | split: "," -%}
+{%- for key in home_keys -%}
+{%- assign home_collection = key | append: home_suffix -%}
+{%- assign home_docs = site[home_collection] | sort: "date" | reverse -%}
+<section class="news__section"><div class="news__section-head"><h3 class="news__section-title">{{ home_ui.sections[key] }}</h3><a class="news__section-more" href="{{ home_prefix }}/{{ key }}/">{{ home_ui.view_all }} →</a></div>
+{%- for item in home_docs limit: 3 -%}
+{%- assign event_start = item.start_date | date: "%Y-%m-%d" -%}{%- assign event_posted = item.date | date: "%Y-%m-%d" -%}
+<a class="crc-news crc-news--link" href="{{ item.link | default: item.url }}"><div class="crc-news__meta"><span class="crc-news__date">{{ item.date | date: "%Y-%b-%d" | upcase }}</span><span class="crc-news__cat">{{ item.category }}</span>{% if item.start_date and event_start != event_posted %}<span class="crc-news__cat">{{ home_ui.event_date_label }} {{ item.start_date | date: "%b %-d" | upcase }}</span>{% endif %}</div><div class="crc-news__row"><div><h4 class="crc-news__title">{{ item.title }}</h4><p class="crc-news__excerpt">{{ item.summary | strip_newlines | truncate: 160 }}</p></div><span class="crc-news__arrow" aria-hidden="true">↗</span></div></a>
+{%- endfor -%}
+</section>
+{%- endfor -%}

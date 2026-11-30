@@ -23,6 +23,13 @@ image_width: 2048
 image_height: 2048
 image_alt: "Workshop poster: a white background with a diagonal lattice of pale purple lines and lime dots. At the top in black monospace: “07.19(日) ／ 10:30am ／ NPO Hub2F” (Sunday, July 19). In the centre, large lime text: “開源通訊網路 新手村” (Open-Source Communication Network Beginners’ Village), above three wireframe cube icons with lime lines and purple nodes. Bottom left, a QR code; bottom right, logos of OpenFun (歐噴 OPEN FUN), CRC, TWNIC (財團法人台灣網路資訊中心 Taiwan Network Information Center), and Taiwan Contemporary Culture Lab (臺灣當代文化實驗場)."
 locale: en-US
+tags:
+  - Meshtastic
+  - LoRa mesh
+  - communication resilience
+  - civic tech
+  - civic participation
+  - Taiwan
 ---
 
 Do you often hear people say, “When the internet goes down, you can use that Mesh thing!”? If you have, it means you have been following the question of how to communicate after an internet outage. If you have not, but care deeply about what happens if the internet goes down, this is also an opportunity to start learning.

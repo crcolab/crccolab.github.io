@@ -59,6 +59,11 @@ tags:
 - cognitive warfare
 - algorithmic violence
 - gray zone
+- grey-zone warfare
+- LoRa mesh
+- defense resilience
+- Taiwan
+- posthuman warfare
 ---
 
 **Creators**｜[Lee Tzu Tung](/en/team/tzu-tung/) & [Meichun Lee](/en/team/meichun/), [Cheng Peng](/en/team/cheng/), [Fu-Shiang Ching](/en/team/sean/), [Lulu Keng](/en/team/lulu/), [Rosa Kuo](/en/team/rosa-kuo/) ([Cyborg Resilience Co-lab](/en/))

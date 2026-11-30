@@ -33,5 +33,6 @@ layout: default
   <div class="item__body">{% include webp-pictures.html html=content %}</div>
   {% if page.fulltext %}{% capture fulltext_md %}{% include {{ page.fulltext }} %}{% endcapture %}<details class="item__fulltext" id="fulltext"><summary>{{ ui.fulltext }}</summary><div class="item__body">{{ fulltext_md | markdownify }}</div></details>{% endif %}
   {% if page.download_url %}{{ download_button }}{% endif %}
+  {% include topic-links.html %}
   <p class="item__backlink"><a href="{{ prefix }}/{{ page.section }}/">← {{ ui.back_to[page.section] }}</a></p>
 </article></main>

@@ -2,11 +2,29 @@
 
 > 研究 × 科技 × 藝術的跨域行動平台，探索戰爭、災難與科技風險交疊下的數位韌性。
 > A Taiwan-based initiative of civic hackers, digital-rights activists, researchers
-> and artists working on digital resilience: subsea cables, off-the-grid
-> communication (Meshtastic, Reticulum), and internet-shutdown preparedness.
+> and artists working on whole-of-society resilience (全社會韌性), defense resilience
+> (防衛韌性), civil defense (民防), digital resilience (數位韌性) and communication
+> resilience (通訊韌性): subsea cables (海纜), LEO/NGSO satellites (低軌/非同步衛星),
+> off-the-grid communication (Meshtastic, LoRa mesh, Reticulum), grey-zone warfare
+> (灰色地帶作戰), civic tech (公民科技) and internet-shutdown preparedness in Taiwan (台灣).
 
 Primary language is Traditional Chinese (zh-Hant) with English secondary.
 All content pages are static HTML — no JavaScript required to read them.
+
+## Topics
+
+- [主題 Topics](https://crcolab.art/topics/) / [English](https://crcolab.art/en/topics/): CRC's sourced definitions of each term in Taiwan's context, with an FAQ (schema.org DefinedTermSet + FAQPage). Each topic has its own page with policy facts, figures and every CRC article on it (English at /en/topics/<id>/):
+  - [全社會韌性 Whole-of-Society Resilience](https://crcolab.art/topics/whole-of-society-resilience/): Taiwan's Presidential Office Whole-of-Society Defense Resilience Committee (announced June 19, 2024; first met September 26, 2024)
+  - [防衛韌性 Defense Resilience](https://crcolab.art/topics/defense-resilience/)
+  - [灰色地帶作戰 Grey-Zone Warfare](https://crcolab.art/topics/grey-zone/)
+  - [後人類戰爭 Posthuman Warfare](https://crcolab.art/topics/posthuman-warfare/): CRC's central question, explored through art, drones and algorithms
+  - [民防 Civil Defense](https://crcolab.art/topics/civil-defense/): the Urban Resilience Exercise (城鎮韌性演習), which replaced the Wan An and Min An drills in 2025
+  - [數位韌性 Digital Resilience](https://crcolab.art/topics/digital-resilience/)
+  - [通訊韌性 Communication Resilience](https://crcolab.art/topics/communication-resilience/): PACE communications plans
+  - [海纜 Submarine / Undersea Cables](https://crcolab.art/topics/submarine-cables/): 15 international and 10 domestic cables around Taiwan (Ministry of Digital Affairs, end of February 2026)
+  - [低軌衛星與非同步衛星 LEO and NGSO Satellites](https://crcolab.art/topics/satellites/)
+  - [Meshtastic 與 LoRa Mesh](https://crcolab.art/topics/meshtastic/): Taiwan uses the 920–925 MHz band (region TW), not 915 MHz
+  - [公民科技與公民參與 Civic Tech and Civic Participation](https://crcolab.art/topics/civic-tech/): Taiwan's civic tech community (g0v) and civil society (公民社會, 民間) in digital resilience
 
 ## Sections
 
@@ -23,6 +41,8 @@ All content pages are static HTML — no JavaScript required to read them.
 - [家庭用數位防災包 Household Digital Go-Bag](https://crcolab.art/ideas/household-digital-go-bag/): a why-and-how guide, in Traditional Chinese with an [English version](https://crcolab.art/ideas/household-digital-go-bag/en/), to keeping a household's digital life running when Taiwan loses subsea cables or international links, the ISP goes down, or the power goes out. Rebuilt from CRC's workshop 「斷網和牠們的產地」. Pages: [Why prepare a digital go-bag](https://crcolab.art/ideas/household-digital-go-bag/why/), [Simple version for family members](https://crcolab.art/ideas/household-digital-go-bag/family/), [About and sources](https://crcolab.art/ideas/household-digital-go-bag/about/). Author: 彭宬 (CHENG PENG), developer (工程師) and co-founder of the g0v Resilience Hackathon.
 
 - [給公民社會的數位防災包 Digital Go-Bag for Civil Society](https://crcolab.art/pub/cso-gobag/): CRC's communications-resilience handbook for civic groups and organizations, in Traditional Chinese, free [PDF](https://crcolab.art/pub/cso-gobag/digital-go-bag-for-civil-society.pdf) under CC BY-NC 4.0; the page also carries the handbook's full text as HTML, including its worksheets. Covers mapping tasks and contact steps, choosing offline channels, building and testing a PACE communications plan, stocking data and power, and three things to do first when the network goes down. Authors: 鄭婷宇 (Claire Cheng), 郭景晏 (Rosa Kuo), 彭宬 (CHENG PENG). Published December 5, 2026.
+
+- [How does your digital service’s internet resilience stand in Taiwan?](https://crcolab.art/pub/net-resil-report-2026/): CRC's interactive dependency map, in English. A service hosted in Taiwan can still fail to load because its names, certificates, clocks and embedded files answer from abroad; it traces 13 top events over 26 shared dependencies through three scenarios: 50% Degradation, Global Cutoff and Island Partition.
 
 ## Feeds (Atom)
 

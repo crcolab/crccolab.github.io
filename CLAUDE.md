@@ -33,7 +33,8 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
   a list of {name, slug, type, url}, type defaulting to Person; else the creators are used) and
   `price` (0 when free, with `price_currency` defaulting to TWD; emitted as an Offer pointing at
   `signup_url`, else the post), and `organizer` {name, url} when someone other than CRC ran the event (else CRC), or `organizers`, a list of {name, url}, for several co-hosts. A built-site test requires every Event to carry performer and offers), `link` to point listings at another URL; all collections also accept the
-  SEO keys `tags` (list, becomes keywords/`article:tag`), `og_image` (social-card
+  SEO keys `tags` (list, becomes keywords/`article:tag`; a tag naming a `_data/glossary.yml` term also
+  lists the post on that topic page, see `topics/` below), `og_image` (social-card
   fallback after `image`), `og_title`/`og_description` (social-card copy for
   `og:*`/`twitter:*`, else the title and summary; the site name is appended to
   the title automatically, so keep it out of both), `image_alt` (alt text for the `image`/`og_image`/`photo`
@@ -95,6 +96,17 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
 - `redirects/` — moved pages, since GitHub Pages can't send a 301: one file per old URL with `layout: redirect`,
   `redirect_to` (may carry a `#section`), `permalink` (the old URL) and `sitemap: false`
 - `sections.css` — shared styles for section pages (loads after `styles.css`)
+- `topics/`, `en/topics/` — topic pages, CRC's keyword hub, all from `_data/glossary.yml`. `/topics/` is
+  the overview (`_layouts/topics.html`: each term's definition and article count, then an FAQ, with
+  DefinedTermSet + FAQPage JSON-LD); `/topics/<id>/` is one term (`_layouts/topic.html`: definition,
+  sourced Taiwan context, every post tagged with it, CollectionPage JSON-LD), from a stub that sets only
+  `layout`, `section: topics`, `topic_id`, `locale` and `permalink`; `head-seo.html` takes its title and
+  description from the data. A post tag matching a term's `names` lists the post on that topic page
+  (`_includes/topic-articles.html`), adds a DefinedTerm to its JSON-LD `about`
+  (`_includes/glossary-about-json.html`) and a 相關主題 link (`_includes/topic-links.html`). Every post
+  should carry at least one topic. A new term needs both stubs; the homepage Organization `knowsAbout`
+  lists the terms (hand-written JSON, keep it in step). Bump the overview pages' `last_modified_at`
+  when a term changes
 
 ## Design system (must match across pages)
 
@@ -147,8 +159,9 @@ Locale pattern: paired single-language static locales, with `zh-Hant` at existin
   carries `data-nosnippet` on a `div`/`span`/`section`, the elements Google honours it on.
 - **External CTAs** (e.g. registration forms): `target="_blank" rel="noopener"`.
 - **Footer year:** `<span id="y"></span>` filled by inline script — keep that pattern.
-- **Homepage news blocks:** rendered by `script.js` from `/api/latest.json`; don't
-  hard-code items into `index.html`.
+- **Homepage news blocks:** built into `index.html` by `_includes/home-latest.html` (so crawlers and
+  AI fetchers that run no JavaScript can follow them), then re-rendered by `script.js` from
+  `/api/latest.json`; keep the two markups in step, and don't hard-code items into `index.html`.
 - **Page titles:** `<title>` is the page title plus `｜Cyborg Resilience Co-lab` when the
   result is at most 60 wide (CJK and fullwidth characters count 2, everything else 1);
   otherwise the title plus `｜CRC` if that fits in 60; otherwise the title alone. Both

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Sets `topic_hits`: the published items in the locale's collections whose tags name one of
+  include.term's `names` (_data/glossary.yml), newest first. Pass term and locale.
+{%- endcomment -%}
+{%- assign topic_suffix = "" -%}{%- if include.locale == "en-US" -%}{%- assign topic_suffix = "_en" -%}{%- endif -%}
+{%- assign topic_hits = "" | split: "" -%}
+{%- assign topic_keys = "news,events,records,ideas,pub" | split: "," -%}
+{%- for topic_key in topic_keys -%}
+  {%- assign topic_collection = topic_key | append: topic_suffix -%}
+  {%- for doc in site[topic_collection] -%}
+    {%- unless doc.draft -%}
+      {%- assign doc_hit = false -%}
+      {%- for term_name in include.term.names -%}{%- if doc.tags contains term_name -%}{%- assign doc_hit = true -%}{%- endif -%}{%- endfor -%}
+      {%- if doc_hit -%}{%- assign topic_hits = topic_hits | push: doc -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign topic_hits = topic_hits | sort: "date" | reverse -%}

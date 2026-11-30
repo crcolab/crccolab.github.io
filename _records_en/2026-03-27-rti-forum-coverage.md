@@ -10,6 +10,12 @@ og_image: "/assets/2026-MAR-27-rti-forum-coverage.jpg"
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “海纜、流量與應對方案” above the lime English title “Subsea Cables, Traffic, and Response Strategies”; bottom left a lime tag reading “三月 MAR 27”; bottom right “Rti 中央廣播電臺” and “數位韌性論壇｜Digital Resilience Forum”."
 external_url: https://www.rti.org.tw/news?uid=3&pid=199456
 locale: en-US
+tags:
+  - digital resilience
+  - submarine cable
+  - undersea cable
+  - communication resilience
+  - Taiwan
 ---
 
 Thank you to Rti for its detailed coverage of our event! Here are the key points:

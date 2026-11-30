@@ -36,6 +36,12 @@ tags:
 - Digital Service Resilience Testing
 - civic participation
 - Impact Hub
+- communication resilience
+- submarine cable
+- undersea cable
+- whole-of-society resilience
+- civic tech
+- Taiwan
 ---
 
 What happens when subsea cables go dark? Are subsea cables a false issue?

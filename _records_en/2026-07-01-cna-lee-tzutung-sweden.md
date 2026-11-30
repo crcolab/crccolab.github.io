@@ -10,6 +10,9 @@ og_image: /assets/2026-JUL-01-cna-lee-tzutung-sweden.jpg
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “《中陰裡的慈悲與復仇》” above the lime English title “Mercy and Vengeance in the Bardo”; bottom left a lime tag reading “七月 JUL 1”; bottom right “中央社 CNA” and “李紫彤瑞典個展｜Lee Tzu-Tung, solo exhibition in Sweden”."
 external_url: https://www.cna.com.tw/news/acul/202605280035.aspx
 locale: en-US
+tags:
+  - posthuman warfare
+  - Taiwan
 ---
 
 Thank you to CNA for the coverage!

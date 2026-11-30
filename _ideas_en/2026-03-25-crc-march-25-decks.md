@@ -16,6 +16,12 @@ deck_label_navigate: "← → to switch slides"
 deck_label_fullscreen: "View fullscreen"
 deck_label_mobile: "View interactive deck"
 deck_label_mobile_hint: "Best viewed on a desktop or tablet"
+tags:
+  - digital resilience
+  - submarine cable
+  - undersea cable
+  - communication resilience
+  - Taiwan
 ---
 
 Original slides and materials published at <https://paulpengtw.github.io/crc-march-25-decks/>.

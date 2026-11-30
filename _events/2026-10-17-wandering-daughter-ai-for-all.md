@@ -58,6 +58,12 @@ tags:
 - 認知作戰
 - 演算暴力
 - 灰色地帶
+- 灰色地帶作戰
+- 灰色作戰
+- LoRa Mesh
+- 防衛韌性
+- 台灣
+- 後人類戰爭
 ---
 
 **創作者**｜[李紫彤](/team/tzu-tung/) ＆ [李梅君](/team/meichun/)、[彭宬](/team/cheng/)、[荊輔翔](/team/sean/)、[耿璐](/team/lulu/)、[郭景晏](/team/rosa-kuo/) ([Cyborg Resilience Co-Lab](/))

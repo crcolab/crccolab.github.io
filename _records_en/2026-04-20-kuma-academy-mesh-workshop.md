@@ -10,6 +10,14 @@ og_image: /assets/2026-APR-20-kuma-academy-mesh-workshop.jpg
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “網路斷掉的時候，沒有人準備好備用方案” above the lime English title “When the Internet Goes Down, No One Has a Backup Plan”; bottom left a lime tag reading “四月 APR 20”; bottom right “黑熊學院｜Kuma Academy” and “荊輔翔 Mesh 工作坊｜Mesh workshop by Sean Ching”."
 external_url: https://kuma-academy.org/article/292
 locale: en-US
+tags:
+  - Meshtastic
+  - LoRa mesh
+  - communication resilience
+  - civil defense
+  - civic tech
+  - civic participation
+  - Taiwan
 ---
 
 > “It is precisely because the internet is so convenient that when it goes down, no one has a backup plan.”

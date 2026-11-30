@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- comment -%}
+  One topic (/topics/<id>/, /en/topics/<id>/): the term's definition, Taiwan context and every
+  article tagged with it. The stub page only sets topic_id, locale and permalink; the title,
+  description and body all come from _data/glossary.yml (head-seo.html reads topic_id too).
+{%- endcomment -%}
+{% assign locale = page.locale | default: site.lang %}
+{% assign ui = site.data.i18n[locale] %}
+{% assign prefix = "" %}{% if locale == "en-US" %}{% assign prefix = "/en" %}{% endif %}
+{% assign term = site.data.glossary.terms | where: "id", page.topic_id | first %}
+{% assign t = term[locale] %}
+{% assign page_url = page.url | absolute_url %}
+{% include topic-articles.html term=term locale=locale %}{% if topic_hits.size == 1 %}{% assign count_key = "article_count_one" %}{% else %}{% assign count_key = "article_count" %}{% endif %}
+<main class="item-page"><article class="item container">
+  <h1 class="item__title">{% if t.question %}{{ t.question }}{% else %}{{ ui.glossary.what_is | replace: "TERM", t.name }}{% endif %}</h1>
+  <p class="glossary__alt">{{ t.alt | join: " · " }}</p>
+  <div class="item__body">
+    <p class="glossary__def">{{ t.def }}</p>
+    {{ t.body | markdownify }}
+  </div>
+  <section class="topic__articles" id="articles">
+    <h2>{{ ui.glossary[count_key] | replace: "COUNT", topic_hits.size }}</h2>
+    <div class="index-page__list">
+      {% for item in topic_hits %}
+      <a class="crc-news crc-news--link" href="{{ item.link | default: item.url }}">
+        <div class="crc-news__meta">
+          <span class="crc-news__date">{{ item.date | date: "%Y-%b-%d" | upcase }}</span>
+          <span class="crc-news__cat">{{ ui.sections[item.section] }}</span>
+          {% include event-date-chip.html doc=item label=ui.event_date_label %}
+        </div>
+        <div class="crc-news__row"><div><h3 class="crc-news__title">{{ item.title }}</h3><p class="crc-news__excerpt">{{ item.summary | strip_newlines | truncate: 160 }}</p></div><span class="crc-news__arrow" aria-hidden="true">↗</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <nav class="item__topics" aria-label="{{ ui.glossary.other_topics }}"><p class="item__topics-label">{{ ui.glossary.other_topics }}</p><ul>
+    {%- for other in site.data.glossary.terms -%}{%- unless other.id == term.id -%}<li><a href="{{ prefix }}/topics/{{ other.id }}/">{{ other[locale].name }}</a></li>{%- endunless -%}{%- endfor -%}
+  </ul></nav>
+  <p class="item__backlink"><a href="{{ prefix }}/topics/">← {{ ui.back_to.topics }}</a></p>
+</article></main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": {{ page_url | jsonify }},
+  "url": {{ page_url | jsonify }},
+  "name": {{ t.name | jsonify }},
+  "inLanguage": "{{ locale }}",
+  "description": {{ t.def | strip_newlines | jsonify }},
+  "isPartOf": { "@type": "WebSite", "name": "Cyborg Resilience Co-lab", "url": "{{ site.url }}" },
+  "about": {
+    "@type": "DefinedTerm",
+    "@id": {{ page_url | jsonify }},
+    "name": {{ t.name | jsonify }},
+    "alternateName": {{ t.alt | jsonify }},
+    "description": {{ t.def | strip_newlines | jsonify }},
+    "inDefinedTermSet": {{ prefix | append: '/topics/' | absolute_url | jsonify }}
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": {{ topic_hits.size }},
+    "itemListElement": [
+      {%- for item in topic_hits -%}
+      { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ item.link | default: item.url | absolute_url | jsonify }}, "name": {{ item.title | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  }
+}
+</script>

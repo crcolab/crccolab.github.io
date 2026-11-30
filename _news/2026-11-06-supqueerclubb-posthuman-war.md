@@ -20,6 +20,7 @@ tags:
 - 超酷俱樂部
 - 李梅君
 - 李紫彤
+- 台灣
 ---
 
 受永和社大「[性別藝想－超酷俱樂部](https://www.instagram.com/supqueerclubb)」邀請

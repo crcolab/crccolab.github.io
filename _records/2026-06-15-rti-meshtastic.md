@@ -9,6 +9,14 @@ og_description: "從約 50 人到近 2 萬人：臺灣鏈網 Meshtastic 社群�
 og_image: /assets/2026-JUN-15-rti-meshtastic.jpg
 image_alt: "紫色社群分享圖，背景是萊姆綠方點與白色弧線交織的格紋。左上角為 CRC 標誌，中央白色大字「台灣民間 Meshtastic 覆蓋率已達 80%」，下方萊姆綠英文「Taiwan’s Community Meshtastic Coverage Has Reached 80%」；左下萊姆綠標籤寫「六月 JUN 15」，右下寫「Rti 中央廣播電臺」與「g0v Summit 2026 數位韌性軌｜Digital resilience track」。"
 external_url: https://www.rti.org.tw/news?uid=3&pid=212793
+tags:
+  - Meshtastic
+  - LoRa Mesh
+  - 通訊韌性
+  - 數位韌性
+  - 公民科技
+  - 公民參與
+  - 台灣
 ---
 
 特別感謝 Rti 中央廣播電臺報導！

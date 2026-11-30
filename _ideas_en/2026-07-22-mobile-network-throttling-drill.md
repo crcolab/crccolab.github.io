@@ -24,6 +24,11 @@ tags:
   - offline preparedness
   - telecom infrastructure
   - Taiwan
+  - civil defense
+  - communication resilience
+  - whole-of-society resilience
+  - submarine cable
+  - undersea cable
 about:
   - Digital resilience
   - Disaster preparedness and response

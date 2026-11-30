@@ -1,6 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.section == "team" and page.collection and page.name and page.name != "" %}
+{%- comment -%} A topic page (_layouts/topic.html) takes its title and description from _data/glossary.yml. {%- endcomment -%}
+{% assign topic_term = nil %}
+{% if page.topic_id %}{% assign topic_term = site.data.glossary.terms | where: "id", page.topic_id | first %}{% endif %}
+{% if topic_term %}
+  {% assign topic_t = topic_term[page.locale] %}
+  {% assign topic_ui = site.data.i18n[page.locale].glossary %}
+  {% if topic_t.question %}{% assign page_title = topic_t.question %}{% else %}{% assign page_title = topic_ui.what_is | replace: "TERM", topic_t.name %}{% endif %}
+  {% assign page_title = page_title | append: topic_ui.title_suffix %}
+{% elsif page.section == "team" and page.collection and page.name and page.name != "" %}
   {% assign page_title = page.name %}
 {% else %}
   {% assign page_title = page.title | default: site.title %}
@@ -10,7 +18,8 @@
 {%- comment -%} Team profiles are Person documents, not articles: no article:* / dcterms.date. {%- endcomment -%}
 {% assign is_article = false %}{% if page.collection and page.section != "team" %}{% assign is_article = true %}{% endif %}
 {% if page.layout == "section-index" %}{% assign section_desc = site.data.i18n[page.locale].section_descriptions[page.section] %}{% else %}{% assign section_desc = nil %}{% endif %}
-{% assign desc = page.summary | default: page.bio_short | default: page.description | default: section_desc | default: site.description | strip_newlines | truncate: 300 %}
+{% if topic_term %}{% assign topic_desc = topic_t.def %}{% else %}{% assign topic_desc = nil %}{% endif %}
+{% assign desc = topic_desc | default: page.summary | default: page.bio_short | default: page.description | default: section_desc | default: site.description | strip_newlines | truncate: 300 %}
 <meta name="description" content="{{ desc | escape }}">
 {%- comment -%} Social cards may carry their own copy: og_title / og_description, else the page title and description; the title always names the site, like <title>. {%- endcomment -%}
 {% assign social_title = page.og_title | default: page_title | append: "｜Cyborg Resilience Co-lab" %}
@@ -109,6 +118,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/sections.css">
+{%- capture glossary_about_json -%}{% include glossary-about-json.html %}{%- endcapture -%}
 {% if page.collection and page.section != "events" or page.collection and page.canonical_url == nil %}
 <script type="application/ld+json">
 {% if page.section == "events" and page.location_name %}
@@ -163,6 +173,7 @@
   {% if page.price != nil %}"isAccessibleForFree": {% if page.price == 0 %}true{% else %}false{% endif %},
   "offers": {% include offer-json.html price=page.price currency=page.price_currency url=offer_url valid_from=page.date %},{% endif %}
   {% if page.tags and page.tags.size > 0 %}"keywords": {{ page.tags | join: ',' | jsonify }},{% endif %}
+  {% if glossary_about_json != "" %}"about": [{{ glossary_about_json }}],{% endif %}
   "eventStatus": "https://schema.org/EventScheduled",
   "inLanguage": "{{ locale }}",
   "image": {{ seo_image | absolute_url | jsonify }},
@@ -229,7 +240,7 @@
   "image": {{ seo_image | absolute_url | jsonify }},
   {% if section_label and section_label != "" %}"articleSection": {{ section_label | jsonify }},{% endif %}
   {% if page.tags and page.tags.size > 0 %}"keywords": {{ page.tags | join: ',' | jsonify }},{% endif %}
-  {% if about_json != "" %}"about": [{{ about_json }}],{% endif %}
+  {% if about_json != "" or glossary_about_json != "" %}"about": [{{ about_json }}{% if about_json != "" and glossary_about_json != "" %}, {% endif %}{{ glossary_about_json }}],{% endif %}
   {% if mentions_json != "" %}"mentions": [{{ mentions_json }}],{% endif %}
   {% if citation_json != "" %}"citation": [{{ citation_json }}],{% endif %}
   "isAccessibleForFree": true,
@@ -291,6 +302,8 @@
   "url": {{ canonical_url | jsonify }},
   "image": {{ seo_image | absolute_url | jsonify }},
   {% if page.external_url and page.external_url != "" %}"isBasedOn": {{ page.external_url | absolute_url | jsonify }},{% endif %}
+  {% if page.tags and page.tags.size > 0 %}"keywords": {{ page.tags | join: ',' | jsonify }},{% endif %}
+  {% if glossary_about_json != "" %}"about": [{{ glossary_about_json }}],{% endif %}
   "publisher": { "@type": "Organization", "name": "Cyborg Resilience Co-lab", "url": "{{ site.url }}" },
   "description": {{ desc | jsonify }}
 }
@@ -304,7 +317,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Cyborg Resilience Co-lab", "item": "{{ feed_prefix | append: '/' | absolute_url }}" },
-    { "@type": "ListItem", "position": 2, "name": {{ section_label | jsonify }}, "item": "{{ feed_prefix | append: '/' | append: page.section | append: '/' | absolute_url }}" }{% if page.collection %},
+    { "@type": "ListItem", "position": 2, "name": {{ section_label | jsonify }}, "item": "{{ feed_prefix | append: '/' | append: page.section | append: '/' | absolute_url }}" }{% if page.collection or topic_term %},
     { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }{% endif %}
   ]
 }

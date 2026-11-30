@@ -10,6 +10,14 @@ og_image: /assets/2026-JUN-15-rti-meshtastic.jpg
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “台灣民間 Meshtastic 覆蓋率已達 80%” above the lime English title “Taiwan’s Community Meshtastic Coverage Has Reached 80%”; bottom left a lime tag reading “六月 JUN 15”; bottom right “Rti 中央廣播電臺” and “g0v Summit 2026 數位韌性軌｜Digital resilience track”."
 external_url: https://www.rti.org.tw/news?uid=3&pid=212793
 locale: en-US
+tags:
+  - Meshtastic
+  - LoRa mesh
+  - communication resilience
+  - digital resilience
+  - civic tech
+  - civic participation
+  - Taiwan
 ---
 
 Special thanks to Rti for its coverage!

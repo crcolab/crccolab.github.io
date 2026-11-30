@@ -9,6 +9,14 @@ og_description: "Invited by Reporters Without Borders (RSF), CHENG PENG and Sean
 og_image: /assets/2026-MAY-06-panel-invited-by-rsf.jpg
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “海纜議題與 Meshtastic 台灣社群” above the lime English title “Slides on Subsea Cables and Meshtastic Taiwan”; bottom left a lime tag reading “五月 MAY 6”; bottom right “無國界記者（RSF）邀請｜Invited by Reporters Without Borders” and “簡報連結｜Slide decks”."
 locale: en-US
+tags:
+  - submarine cable
+  - undersea cable
+  - Meshtastic
+  - LoRa mesh
+  - communication resilience
+  - digital resilience
+  - Taiwan
 ---
 
 Thanks to Reporters Without Borders (RSF) for inviting us to share about the subsea cable issue and the Meshtastic Taiwan community. The presentation slide decks follow:

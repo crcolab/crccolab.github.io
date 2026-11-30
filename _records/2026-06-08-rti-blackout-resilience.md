@@ -9,6 +9,12 @@ og_description: "停電時，家裡的 Wi-Fi 路由器靠什麼供電？路由�
 og_image: /assets/2026-JUN-08-rti-blackout-resilience.jpg
 image_alt: "紫色社群分享圖，背景是萊姆綠方點與白色弧線交織的格紋。左上角為 CRC 標誌，中央白色大字「斷網與斷電情境下的通訊韌性」，下方萊姆綠英文「Communications Resilience During Internet and Power Outages」；左下萊姆綠標籤寫「六月 JUN 8」，右下寫「Rti 中央廣播電臺」與「g0v Summit 2026 數位韌性軌｜Digital resilience track」。"
 external_url: https://www.rti.org.tw/news?uid=3&pid=212792
+tags:
+  - 通訊韌性
+  - 數位韌性
+  - 公民科技
+  - 公民參與
+  - 台灣
 ---
 
 特別感謝 Rti 中央廣播電臺報導！

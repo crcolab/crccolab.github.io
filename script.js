@@ -18,6 +18,8 @@ export async function loadNews(){
     if(!response.ok) throw new Error(String(response.status));
     data = await response.json();
   } catch {
+    // Keep the build-time blocks (_includes/home-latest.html) when the JSON is unreachable.
+    if(container.querySelector('.news__section')) return;
     container.innerHTML = sections.map(section =>
       `<p class="news__fallback"><a href="${section.href}">${escapeHtml(section.label)} →</a></p>`
     ).join('');
