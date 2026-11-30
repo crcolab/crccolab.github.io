@@ -9,6 +9,11 @@ image_alt: "C-LAB 樓梯間黃色牆邊垂掛的直式布條，印有「2026 CRE
 image: /assets/2026-JUN-29-c-lab-residency.jpg
 image_width: 964
 image_height: 1280
+tags:
+  - 防衛韌性
+  - 全社會韌性
+  - 台灣
+  - 後人類戰爭
 ---
 
 上週在《在廢土之濱練習存活》之後，我們以跨界藝術科技，進駐臺灣當代文化實驗場 C-LAB 啦。

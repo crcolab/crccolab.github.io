@@ -28,7 +28,7 @@ Fill every payload key:
 | key | fill with |
 |---|---|
 | `summary` | 80–110 zh characters, under 300 characters in English (the template truncates there with "…") — it becomes `<meta name="description">`, `og:description` unless overridden, and the listing excerpt |
-| `tags` | 8–12 terms a reader would actually search |
+| `tags` | 8–12 terms a reader would actually search, including every **glossary term** the piece genuinely covers (see **Glossary terms** below) |
 | `about` | 3–5 topics the piece is about (`_ideas/`) |
 | `mentions` | organisations named in the body, with URLs (`_ideas/`) |
 | `citations` | every source in the reference list: `name` copied from its visible link text, plus `url` and `publisher` (`_ideas/`) |
@@ -42,6 +42,16 @@ Fill every payload key:
 Any date **you** write — summary, og copy, card text, alt text — spells the month: `十月 17–25 日`, `Oct 17–25`. `10/17` reads as 17 October to one reader and nonsense to another. The author's body keeps whatever format the author used; offer, don't change.
 
 **Done when** every key above is present, and a diff of the body against the author's text shows only link and heading markup.
+
+### Glossary terms
+
+CRC wants to be the answer for a fixed set of topics, each with its own page at `/topics/<id>/` (overview `/topics/`, English under `/en/`), all built from `_data/glossary.yml`: 全社會韌性 / whole-of-society resilience, 防衛韌性 / defense resilience, 灰色地帶作戰 / grey-zone warfare, 後人類戰爭 / posthuman warfare, 民防 / civil defense, 數位韌性 / digital resilience, 通訊韌性 / communication resilience, 海纜・海底電纜 / submarine (undersea) cable, 低軌衛星・非同步衛星 / LEO and NGSO satellites, Meshtastic / LoRa mesh, 公民科技・公民參與 / civic tech and civic participation.
+
+A tag that matches one of a term's `names` exactly does four things: it lands in `keywords`/`article:tag`, lists the post on that topic's page, adds a schema.org `DefinedTerm` to the post's JSON-LD `about`, and adds a 相關主題 / Related topics link from the post to the topic page. So:
+
+- Every post carries at least one topic. Tag each term the body actually discusses, spelled as in `names` (the Chinese file in Chinese, the twin in English), and add `台灣` / `Taiwan` to every post. A term the piece only brushes past is not a tag; a wrong topic link misleads readers and engines alike.
+- When a post adds a fact, figure or CRC activity that belongs under a term, add a sourced sentence and a link to the post in that term's `body` in **both** locales of `_data/glossary.yml`, and bump `last_modified_at` on `topics/index.html` and `en/topics/index.html`.
+- A new spelling of an existing term goes into its `names` list before you tag with it; a genuinely new topic gets a new term (both locales, with a sourced `def` that reads on its own in 40–80 words) plus its two stub pages, `topics/<id>/index.html` and `en/topics/<id>/index.html`, copied from an existing one, and an entry in the homepage `knowsAbout` lists.
 
 ## 3. Write the English twin
 
@@ -120,7 +130,9 @@ If Ruby 3.3 is missing, the Pages run is the build gate instead.
 
 Parse every `application/ld+json` block in `_site` with a real JSON parser; a template edit can break pages you never opened.
 
-**Done when** the node suite shows no failure that was absent beforehand, the build succeeds, and every JSON-LD block parses.
+Check the post's topic links: `grep -o '<nav class="item__topics".*</nav>' _site/<section>/<slug>/index.html` should list each glossary term you tagged, in both locales.
+
+**Done when** the node suite shows no failure that was absent beforehand, the build succeeds, every JSON-LD block parses, and the post links to each glossary term it covers.
 
 ## 5. Ship
 

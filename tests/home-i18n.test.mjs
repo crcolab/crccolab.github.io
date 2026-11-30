@@ -166,8 +166,9 @@ test('homepage Organization JSON-LD names a 112px+ square PNG logo and the foote
     assert.ok(org.sameAs.includes(footerFacebook), `${locale} sameAs includes the footer Facebook page`);
     blocks.push(org);
   }
-  // url and description are the only keys localized today; everything else must match across locales.
-  const localized = new Set(['url', 'description']);
+  // url, description and knowsAbout (glossary terms named and linked per locale) are localized;
+  // everything else must match across locales.
+  const localized = new Set(['url', 'description', 'knowsAbout']);
   const [zhShared, enShared] = blocks.map(org => Object.fromEntries(Object.entries(org).filter(([key]) => !localized.has(key))));
   assert.deepEqual(enShared, zhShared);
 });

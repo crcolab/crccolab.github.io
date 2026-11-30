@@ -23,6 +23,8 @@ tags:
   - mobile payments
   - evacuation shelters
   - Taiwan
+  - civil defense
+  - communication resilience
 about:
   - Digital resilience
   - Disaster preparedness and response

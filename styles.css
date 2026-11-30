@@ -238,7 +238,9 @@ img,svg,video{max-width:100%}
 .about__body p{margin:0}
 .about__body p+p{margin-top:1.4em}
 .about__copy{font-size:var(--fs-body);line-height:1.9;color:var(--text-primary);font-weight:500}
-.about__cta{display:flex;justify-content:center;margin-top:40px}
+.about__copy a{color:inherit;text-decoration:underline;text-decoration-color:var(--crc-lime);text-decoration-thickness:2px;text-underline-offset:3px}
+.about__copy a:hover{text-decoration-color:currentColor}
+.about__cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
 .about__content+.section__head{margin-top:64px}
 
 /* ---------- Team ---------- */

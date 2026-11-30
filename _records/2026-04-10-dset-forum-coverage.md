@@ -11,6 +11,16 @@ external_url: https://dset.tw/event-news/481/
 image: /assets/2026-APR-10-dset-forum-coverage.jpg
 image_width: 2048
 image_height: 2048
+tags:
+  - 數位韌性
+  - 通訊韌性
+  - 低軌衛星
+  - 非同步衛星
+  - 海纜
+  - 海底電纜
+  - 防衛韌性
+  - 全社會韌性
+  - 台灣
 ---
 
 <!-- date 2026-04-10 is an estimate; the DSET article did not include a publish date. Placed between the 3/25 forum and the 4/20 Kuma article. -->

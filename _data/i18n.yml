@@ -9,6 +9,7 @@ zh-Hant:
     ideas: 提點子
     pub: 著作
     latest: 近期動態
+    topics: 主題
   sections:
     news: 最新訊息
     events: 活動
@@ -16,12 +17,13 @@ zh-Hant:
     ideas: 提點子
     pub: 著作
     team: 團隊
+    topics: 主題
   section_descriptions:
     news: "CRC 賽伯格韌性實驗室不限於單一活動的公告與消息：駐村近況、專案發布與組織動態。想報名活動或找簡報，請到活動頁。"
-    events: "CRC 主辦、協辦與受邀參與的論壇、黑客松、工作坊與展覽。每場活動一篇，從報名、活動記錄到簡報下載，都在同一頁。"
-    records: "外部媒體與單位怎麼報導 CRC：央廣、中央社、DSET、黑熊學院等，附原文連結。CRC 自己的活動記錄與簡報，都在活動頁。"
-    ideas: "CRC 成員正在發展的論述、隨筆與實用指南，從對外網路流量劇減模擬、行動網路降速演練到家庭數位防災包，寫給想在斷網前先準備好的你。"
-    pub: "CRC 出版的手冊與指南，可免費下載 PDF：《給公民社會的數位防災包》帶團隊盤點任務、挑選離線通訊方式，建立並測試斷網時的通訊備案。"
+    events: "CRC 的數位韌性與通訊韌性論壇、黑客松、工作坊與展覽，談海纜、Meshtastic、民防與灰色地帶作戰。每場一篇，報名、記錄到簡報下載都在同一頁。"
+    records: "外部媒體與單位怎麼報導 CRC 的數位韌性與通訊韌性工作：央廣、中央社、DSET、黑熊學院等，附原文連結。CRC 自己的活動記錄與簡報，都在活動頁。"
+    ideas: "CRC 成員關於數位韌性與民防的論述、隨筆與實用指南，從對外網路流量劇減模擬、行動網路降速演練到家庭數位防災包，寫給想在斷網前先準備好的你。"
+    pub: "CRC 出版的通訊韌性手冊與指南，可免費下載 PDF：《給公民社會的數位防災包》帶團隊盤點任務、挑選離線通訊方式，建立並測試斷網時的通訊備案。"
   view_all: 查看全部
   view_source: 閱讀原文
   back_to:
@@ -31,6 +33,7 @@ zh-Hant:
     ideas: 所有提點子
     pub: 所有著作
     team: 所有成員
+    topics: 所有主題
   bilingual_event: 雙語活動頁
   download_pdf: 下載 PDF
   download_size: "（SIZE）"
@@ -69,6 +72,20 @@ zh-Hant:
       mastodon: Mastodon
       orcid: ORCID
       homepage: 個人網站
+  glossary:
+    topics: 相關主題
+    contents: 本頁關鍵詞
+    what_is: "什麼是TERM？"
+    title_suffix: 定義、台灣脈絡與相關文章
+    articles: 相關文章
+    article_count: "COUNT 篇相關文章"
+    article_count_one: "1 篇相關文章"
+    other_topics: 其他主題
+    read_more: 閱讀完整說明
+    faq: 常見問題
+    updated: 最後更新
+    sources_note: 每段的數據都附有出處連結；CRC 自己的活動、手冊與媒體報導連到本站頁面。
+    back: 回到 CRC 首頁
   seo:
     author_label: 作者
     topics_label: 主題
@@ -90,6 +107,7 @@ en-US:
     ideas: Ideas
     pub: Publications
     latest: Latest updates
+    topics: Topics
   sections:
     news: Latest News
     events: Events
@@ -97,12 +115,13 @@ en-US:
     ideas: Ideas
     pub: Publications
     team: Team
+    topics: Topics
   section_descriptions:
     news: "CRC announcements not tied to one event: residencies, project releases and updates. To sign up for an event or find its slides, head to Events."
-    events: "Forums, hackathons, workshops and exhibitions CRC hosts, co-hosts or joins. One page per event, from sign-up to recap and slide downloads."
-    records: "How outside media cover CRC: reporting from Rti, CNA, DSET, Kuma Academy and others, with links to the originals. Our own recaps and slides are in Events."
-    ideas: "Essays and guides from CRC members, from traffic-drop simulations and mobile throttling drills to a household digital go-bag, for anyone preparing for outages."
-    pub: "Handbooks and guides from CRC, free to download as PDF, starting with the Digital Go-Bag for Civil Society for internet outages."
+    events: "CRC forums, hackathons, workshops and exhibitions on digital and communication resilience, subsea cables, Meshtastic and civil defense. One page per event."
+    records: "How Rti, CNA, DSET, Kuma Academy and other outside media cover CRC’s digital and communication resilience work, with links to the originals."
+    ideas: "CRC essays and guides on digital resilience and civil defense, from mobile throttling drills to a household digital go-bag, for anyone preparing for outages."
+    pub: "Communication resilience handbooks and guides from CRC, free to download as PDF, starting with the Digital Go-Bag for Civil Society for internet outages."
   view_all: View all
   view_source: View source
   back_to:
@@ -112,6 +131,7 @@ en-US:
     ideas: All ideas
     pub: All publications
     team: All members
+    topics: All topics
   bilingual_event: Bilingual event page
   download_pdf: Download PDF
   download_size: " (SIZE)"
@@ -150,6 +170,20 @@ en-US:
       mastodon: Mastodon
       orcid: ORCID
       homepage: Homepage
+  glossary:
+    topics: Related topics
+    contents: Terms on this page
+    what_is: "What Is TERM?"
+    title_suffix: " Definition, Taiwan Context and Articles"
+    articles: Related articles
+    article_count: "COUNT related articles"
+    article_count_one: "1 related article"
+    other_topics: Other topics
+    read_more: Read the full entry
+    faq: Frequently asked questions
+    updated: Last updated
+    sources_note: Every figure links to its source; CRC's own events, handbooks and media coverage link to pages on this site.
+    back: Back to CRC home
   seo:
     author_label: Author
     topics_label: Topics

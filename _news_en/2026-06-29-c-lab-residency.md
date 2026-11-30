@@ -10,6 +10,11 @@ image: /assets/2026-JUN-29-c-lab-residency.jpg
 image_width: 964
 image_height: 1280
 locale: en-US
+tags:
+  - defense resilience
+  - whole-of-society resilience
+  - Taiwan
+  - posthuman warfare
 ---
 
 Following last week’s “Practicing Survival at the Edge of the Wasteland,” our cross-disciplinary art and technology work is now taking up residency at Taiwan Contemporary Culture Lab (C-LAB).

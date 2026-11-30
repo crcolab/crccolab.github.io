@@ -1,0 +1,19 @@
+{%- comment -%}
+  The glossary terms (_data/glossary.yml) a page's tags name, as comma-separated schema.org
+  DefinedTerm objects for its JSON-LD `about`; empty when no tag matches. Each points at its
+  topic page, /topics/<id>/, in the same locale. A term the page's own `about`
+  already names (as a plain string) is skipped, so it is not listed twice.
+{%- endcomment -%}
+{%- assign glossary_locale = page.locale | default: site.lang -%}
+{%- assign glossary_set = "/topics/" -%}{%- if glossary_locale == "en-US" -%}{%- assign glossary_set = "/en/topics/" -%}{%- endif -%}
+{%- assign glossary_written = false -%}
+{%- for term in site.data.glossary.terms -%}
+  {%- assign term_hit = false -%}
+  {%- for term_name in term.names -%}{%- if page.tags contains term_name -%}{%- assign term_hit = true -%}{%- endif -%}{%- endfor -%}
+  {%- if page.about contains term[glossary_locale].name -%}{%- assign term_hit = false -%}{%- endif -%}
+  {%- if term_hit -%}
+    {%- if glossary_written %}, {% endif -%}
+    { "@type": "DefinedTerm", "name": {{ term[glossary_locale].name | jsonify }}, "url": {{ glossary_set | append: term.id | append: '/' | absolute_url | jsonify }}, "inDefinedTermSet": {{ glossary_set | absolute_url | jsonify }} }
+    {%- assign glossary_written = true -%}
+  {%- endif -%}
+{%- endfor -%}

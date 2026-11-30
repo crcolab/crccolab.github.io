@@ -9,6 +9,14 @@ og_description: "斷網時要的不是台北到高雄的通訊，而是確認家
 og_image: /assets/2026-APR-20-kuma-academy-mesh-workshop.jpg
 image_alt: "紫色社群分享圖，背景是萊姆綠方點與白色弧線交織的格紋。左上角為 CRC 標誌，中央白色大字「網路斷掉的時候，沒有人準備好備用方案」，下方萊姆綠英文「When the Internet Goes Down, No One Has a Backup Plan」；左下萊姆綠標籤寫「四月 APR 20」，右下寫「黑熊學院｜Kuma Academy」與「荊輔翔 Mesh 工作坊｜Mesh workshop by Sean Ching」。"
 external_url: https://kuma-academy.org/article/292
+tags:
+  - Meshtastic
+  - LoRa Mesh
+  - 通訊韌性
+  - 民防
+  - 公民科技
+  - 公民參與
+  - 台灣
 ---
 
 > 「正是因為太方便，所以網路斷掉的時候，沒有人準備好備用方案。」

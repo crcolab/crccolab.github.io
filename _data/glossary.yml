@@ -1,0 +1,280 @@
+# Topics: the terms CRC works on. /topics/ (and /en/topics/) is the overview, rendered by
+# _layouts/topics.html with DefinedTermSet + FAQPage JSON-LD; each term has its own page,
+# /topics/<id>/, rendered by _layouts/topic.html from a stub that sets `topic_id`. Adding a
+# term means adding both stubs (topics/<id>/index.html, en/topics/<id>/index.html).
+#
+# `names` are matched (exactly, case as written) against a content item's `tags`:
+# a match adds a link to the term on the item page (_includes/topic-links.html) and a
+# schema.org DefinedTerm to the item's JSON-LD `about` (_includes/glossary-about-json.html).
+# Add a name here before tagging items with a new spelling of a term.
+#
+# A locale may set `question` to override the heading built from i18n glossary.what_is.
+# Each locale's `def` is the self-contained answer (shown first, and the JSON-LD
+# description); `body` is Markdown. Facts carry their source in the body.
+terms:
+  - id: whole-of-society-resilience
+    names: [全社會韌性, 全社會防衛韌性, Whole-of-Society Resilience, whole-of-society resilience, Whole-of-Society Defense Resilience]
+    zh-Hant:
+      name: 全社會韌性
+      alt: [全社會防衛韌性, Whole-of-Society Resilience]
+      def: >-
+        全社會韌性（Whole-of-Society Resilience）是指面對戰爭、災害或基礎設施中斷時，不只靠軍隊與政府，而是由政府、企業、公民社會與每個家庭一起承受衝擊、維持運作並快速恢復的能力。在台灣，它也指總統府「全社會防衛韌性委員會」推動的政策框架。
+      body: |
+        2024 年 6 月 19 日，賴清德總統宣布成立「全社會防衛韌性委員會」，同年 9 月 26 日召開第一次會議。委員會成立時把韌性工作歸納為五大主軸（[公視新聞](https://news.pts.org.tw/article/716726)、[總統府英文新聞](https://english.president.gov.tw/NEWS/6810)），總統府的委員會頁面現在把交通運輸獨立出來，列為六大主軸：**民力訓練暨運用**、**重要民生物資盤整暨配送**、**能源及關鍵基礎設施維運**、**社福醫療及避難設施整備**、**資通及金融網絡安全**，以及**交通運輸**。
+
+        「資通」這個主軸正是 CRC 工作的位置：當海纜受損、網路降速或停電，資訊與通訊要怎麼撐住？CRC 認為，全社會韌性不能只停在政策與演習腳本，而要落到每個團隊、每個家庭真的練過的備案上。我們把這些備案寫成[《給公民社會的數位防災包》](/pub/cso-gobag/)與[家庭用數位防災包](/ideas/household-digital-go-bag/)，並和開放文化基金會等夥伴在[台灣與印太公民社會對談](/events/2026-11-25-civil-society-indo-pacific-dialogue/)中討論公民社會如何守護數位關鍵基礎設施。
+    en-US:
+      name: Whole-of-Society Resilience
+      alt: [Whole-of-Society Defense Resilience, 全社會韌性]
+      def: >-
+        Whole-of-society resilience is a society's ability to absorb a war, disaster or infrastructure outage, keep functioning and recover quickly, through government, business, civil society and households acting together rather than the military and state alone. In Taiwan it also names the policy framework of the Presidential Office's Whole-of-Society Defense Resilience Committee.
+      body: |
+        President Lai Ching-te announced the Whole-of-Society Defense Resilience Committee on June 19, 2024, and chaired its first meeting on September 26, 2024. At its launch the committee grouped resilience work into five pillars ([Office of the President](https://english.president.gov.tw/NEWS/6810), [PTS News](https://news.pts.org.tw/article/716726), in Chinese); the committee's page on the Presidential Office website now lists six, with transport split out: **civilian force training and use**, **essential supplies and distribution**, **energy and critical infrastructure operations**, **social welfare, medical and shelter readiness**, **information, communications and financial network security**, and **transport**.
+
+        The information and communications pillar is where CRC works: when subsea cables are damaged, mobile data is throttled or the power fails, how do information and communication hold up? CRC's view is that whole-of-society resilience cannot stop at policy and exercise scripts; it has to reach fallback plans that each team and household has actually practised. We wrote those plans up as the [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/) and the [Household Digital Go-Bag](/ideas/household-digital-go-bag/en/), and discussed how civil society protects digital critical infrastructure at the [Taiwan and Indo-Pacific civil society dialogue](/en/events/2026-11-25-civil-society-indo-pacific-dialogue/).
+
+  - id: defense-resilience
+    names: [防衛韌性, Defense Resilience, defense resilience]
+    zh-Hant:
+      name: 防衛韌性
+      alt: [Defense Resilience]
+      def: >-
+        防衛韌性是指一個社會在軍事威脅、灰色地帶侵擾或戰爭下，仍能維持政府運作、民生供應、通訊與士氣，讓對手難以靠癱瘓社會達成目的的能力。它把國防從軍隊延伸到民間：能源、醫療、物資、資訊與通訊都是防衛的一部分。
+      body: |
+        「防衛韌性」常與「全社會韌性」合稱為「全社會防衛韌性」。兩者的差別在於重心：全社會韌性涵蓋天災與人禍，防衛韌性則特別指向戰爭與[灰色地帶作戰](/events/2026-08-30-greyzone-forum-slides/)，例如破壞海纜、網路攻擊與認知作戰，目的都是在不開戰的情況下削弱社會的運作與信心。
+
+        CRC 從「後人類戰爭」的角度看防衛韌性：當代衝突透過通訊網路、演算法、資料基礎設施與無人機展開，戰場與日常生活的界線愈來愈模糊。我們的展覽[《孤娘的無人機藝》](/events/2026-10-17-wandering-daughter-ai-for-all/)與[數位韌性論壇](/events/2026-03-25-digital-resilience-forum/)，分別從藝術與技術政策兩端討論這件事；DSET 研究員張仁瑋在論壇上分享的[烏克蘭戰時通訊經驗](/records/2026-04-10-dset-forum-coverage/)，則說明防衛韌性必須奠基於平時的網路架構。
+    en-US:
+      name: Defense Resilience
+      alt: [防衛韌性]
+      def: >-
+        Defense resilience is a society's capacity to keep government, essential supplies, communications and morale working under military threat, grey-zone pressure or war, so that an adversary cannot get its way by paralysing the society. It extends defense beyond the armed forces: energy, healthcare, supplies, information and communications all become part of it.
+      body: |
+        In Taiwan, defense resilience is usually paired with whole-of-society resilience as "whole-of-society defense resilience". The difference is emphasis: whole-of-society resilience covers natural disasters as well as human threats, while defense resilience points specifically at war and [grey-zone operations](/en/events/2026-08-30-greyzone-forum-slides/), such as damaging subsea cables, cyberattacks and cognitive warfare, which aim to weaken a society's functioning and confidence without open war.
+
+        CRC approaches defense resilience through "posthuman war": contemporary conflict unfolds through communication networks, algorithms, data infrastructure and drones, blurring the line between battlefield and daily life. Our exhibition [Wandering Daughter's Warfarring](/en/events/2026-10-17-wandering-daughter-ai-for-all/) and the [Digital Resilience Forum](/en/events/2026-03-25-digital-resilience-forum/) take this up from art and from technology policy; DSET researcher Chang Jen-wei's account of [wartime communications in Ukraine](/en/records/2026-04-10-dset-forum-coverage/) at the forum shows that defense resilience rests on the network architecture built in peacetime.
+
+  - id: grey-zone
+    names: [灰色地帶作戰, 灰色作戰, 灰色地帶行動, 灰色地帶衝突, 灰色地帶, 數位灰戰, Grey-Zone Warfare, grey-zone warfare, Gray-Zone Warfare, gray-zone warfare, Grey Zone, grey zone, Gray Zone, gray zone, Grey-Zone, grey-zone, Gray-Zone, gray-zone]
+    zh-Hant:
+      name: 灰色地帶作戰（灰色作戰）
+      alt: [灰色作戰, 灰色地帶行動, 灰色地帶衝突, Grey-Zone Warfare, Gray Zone]
+      def: >-
+        灰色地帶作戰（灰色作戰、灰色地帶行動，grey-zone 或 gray-zone operations）是指刻意停在戰爭門檻以下的施壓手段，例如破壞海纜、網路攻擊、認知作戰、海警與無人機侵擾。它不開一槍，卻持續消耗社會的基礎設施、注意力與信任，所以對應的防線正是全社會韌性與數位韌性。
+      body: |
+        灰色地帶行動的特徵是「可否認」與「累積」：每一次事件都小到難以構成開戰理由，責任也難以明確歸屬，但反覆發生之後，會讓社會習慣失序、懷疑彼此。海纜就是典型的例子：2025 年 2 月台澎三號海纜被「宏泰 58 號」拖斷，法院最終認定船長是故意破壞（[中央社](https://cna.com.tw/news/asoc/202601080338.aspx)），但多數海纜損害事件很難當場分辨是意外還是蓄意。
+
+        CRC 的彭宬在台灣民主實驗室主辦的[「Action! 灰色地帶生存指南」論壇](/events/2026-08-30-greyzone-forum-slides/)，分享關鍵通訊受阻時的離線工具與備案，簡報《斷網防災包》開放下載。我們的展覽[《孤娘的無人機藝》](/events/2026-10-17-wandering-daughter-ai-for-all/)則從藝術出發，把「數位灰戰」中看不見的演算暴力具象化。面對灰色作戰，最有效的回應往往不是更大的武器，而是讓斷網、謠言與恐慌都打不散的社會連結：事先約好的[通訊備案](/topics/communication-resilience/)，與練習過的[民防](/topics/civil-defense/)。
+    en-US:
+      name: Grey-Zone Warfare (Gray Zone)
+      alt: [Gray-Zone Operations, Grey Zone, 灰色地帶作戰, 灰色作戰]
+      def: >-
+        Grey-zone (or gray-zone) warfare is coercion deliberately kept below the threshold of war, such as damaging subsea cables, cyberattacks, cognitive warfare, and coast-guard or drone incursions. It fires no shots, yet steadily wears down a society's infrastructure, attention and trust, which is why the matching defence is whole-of-society and digital resilience.
+      body: |
+        Grey-zone operations are deniable and cumulative: each incident is too small to justify war and hard to attribute, but repeated often enough they teach a society to live with disorder and doubt one another. Subsea cables are a textbook case: in February 2025 the Taiwan–Penghu No. 3 cable was severed by the vessel Hong Tai 58, and a court eventually found its captain acted deliberately ([CNA](https://cna.com.tw/news/asoc/202601080338.aspx), in Chinese), yet most cable damage cannot be told apart from accident at the time.
+
+        CRC's CHENG PENG spoke at Doublethink Lab's [Action! Grey-Zone Survival Guide forum](/en/events/2026-08-30-greyzone-forum-slides/) on offline tools and fallbacks for when key communications fail; the slides, *Blackout Preparedness Kit*, are free to download. Our exhibition [Wandering Daughter's Warfarring](/en/events/2026-10-17-wandering-daughter-ai-for-all/) approaches it from art, giving form to the invisible algorithmic violence of "digital grey-zone war". Against grey-zone pressure, the most effective response is often not a bigger weapon but social ties that outages, rumours and panic cannot break: a [communications fallback plan](/en/topics/communication-resilience/) agreed in advance, and practised [civil defense](/en/topics/civil-defense/).
+
+  - id: posthuman-warfare
+    names: [後人類戰爭, Posthuman Warfare, posthuman warfare, posthuman war, Posthuman War]
+    zh-Hant:
+      name: 後人類戰爭
+      alt: [Posthuman Warfare, 無人機, 演算法]
+      def: >-
+        後人類戰爭（posthuman warfare）是理解當代衝突的一種視角：戰爭愈來愈透過通訊網路、演算法、資料基礎設施與無人機展開，模糊了戰爭與和平、人類與機器、戰場與日常生活之間的界線。它讓我們重新思考人、機器、演算法與基礎設施如何共同形塑當代的暴力、權力與衝突。
+      body: |
+        後人類戰爭是 CRC 的核心問題意識。比起問「台灣會不會打仗」，我們更關心戰爭的技術邏輯如何已經滲進日常：無人機與演算法如何「看見」身體、誰被辨識誰被忽略，以及灰色地帶中那些不被算作戰爭的暴力。它和[防衛韌性](/topics/defense-resilience/)、[灰色地帶作戰](/topics/grey-zone/)彼此相連，但多了藝術與性別的視角。
+
+        CRC 藝術家李紫彤在瑞典的個展[《中陰裡的慈悲與復仇》](/records/2026-07-01-cna-lee-tzutung-sweden/)，思考從性別暴力到後人類戰爭的各種暴力形式；CRC [進駐臺灣當代文化實驗場 C-LAB](/news/2026-06-29-c-lab-residency/)，以藝術與手作理解台灣「薛丁格」的備戰狀態；在新北市美術館展出的[《孤娘的無人機藝》](/events/2026-10-17-wandering-daughter-ai-for-all/)，則用無人機、帳篷、Meshtastic 與無線電裝置，具象化數位灰戰中不可見的演算暴力。李梅君與李紫彤也在[永和社大超酷俱樂部](/news/2026-11-06-supqueerclubb-posthuman-war/)從女性主義視角談後人類戰爭，並帶反監控時尚工作坊。
+    en-US:
+      name: Posthuman Warfare
+      alt: [Posthuman War, Drones, Algorithms, 後人類戰爭]
+      def: >-
+        Posthuman warfare is a way of understanding contemporary conflict: war increasingly unfolds through communication networks, algorithms, data infrastructure and drones, blurring the lines between war and peace, humans and machines, and the battlefield and everyday life. It asks how people, machines, algorithms and infrastructure together shape today's violence, power and conflict.
+      body: |
+        Posthuman warfare is CRC's central question. Rather than asking whether Taiwan will go to war, we look at how the technical logic of war has already seeped into daily life: how drones and algorithms "see" bodies, who is recognised and who is ignored, and the violence in the grey zone that does not count as war. It connects to [defense resilience](/en/topics/defense-resilience/) and [grey-zone warfare](/en/topics/grey-zone/), adding the perspectives of art and gender.
+
+        CRC artist Lee Tzu-Tung's solo show in Sweden, [Mercy and Vengeance in the Bardo](/en/records/2026-07-01-cna-lee-tzutung-sweden/), considered violence from gender-based violence to posthuman warfare. CRC's [residency at Taiwan Contemporary Culture Lab (C-LAB)](/en/news/2026-06-29-c-lab-residency/) uses art and making to explore Taiwan's "Schrödinger's state of war preparedness", and the exhibition [Wandering Daughter's Warfarring](/en/events/2026-10-17-wandering-daughter-ai-for-all/) at the New Taipei City Art Museum uses drones, tents, Meshtastic and radio to give form to the algorithmic violence of gray-zone warfare. Meichun Lee and Lee Tzu-Tung also took on posthuman war from a feminist perspective [with supqueerclubb](/en/news/2026-11-06-supqueerclubb-posthuman-war/), followed by an anti-surveillance fashion workshop.
+
+  - id: civil-defense
+    names: [民防, 民間戍衛, Civil Defense, civil defense, civil defence]
+    zh-Hant:
+      name: 民防
+      alt: [民間防衛, Civil Defense]
+      def: >-
+        民防（civil defense）是平民在戰爭或重大災害中保護自己與社區的組織與準備，包括防空避難、救護、物資、疏散與通訊。台灣的民防由內政部與國防部全民防衛動員署推動，並透過每年的城鎮韌性演習演練；也愈來愈多由民間團體、社區與家庭自主準備。
+      body: |
+        2025 年起，台灣把過去的「萬安」與「民安」演習整合為「城鎮韌性演習」，採「有想定、無腳本」、不依賴國軍支援的方式設計（[公視新聞](https://news.pts.org.tw/article/758797)）。國防部也在 2025 年 9 月推出新版《當危機來臨時：台灣全民安全指引》，教民眾在災害與戰爭情境下如何應變。
+
+        CRC 關注民防中最常被忽略的一環：**斷網時的通訊與資訊**。2026 年城鎮韌性演習首度納入行動網路降速，我們寫了[為什麼要演練行動網路降速](/ideas/2026-07-22-mobile-network-throttling-drill/)與[降速 30 分鐘生存指南](/ideas/2026-07-28-30-minute-network-survival-guide/)。我們也和民間組織者對話，例如[〈荒原邊緣的生存練習〉](/events/2026-06-27-wilderness-survival-talk/)從民間戍衛、數位韌性與基層醫療談新型態的組織者；黑熊學院也整理了 CRC 的 [Mesh 離網通訊工作坊](/records/2026-04-20-kuma-academy-mesh-workshop/)。
+    en-US:
+      name: Civil Defense
+      alt: [Civil Defence, 民防]
+      def: >-
+        Civil defense is how civilians organise and prepare to protect themselves and their communities in war or major disasters: air-raid shelter, first aid, supplies, evacuation and communication. In Taiwan it is led by the Ministry of the Interior and the Ministry of National Defense's All-out Defense Mobilization Agency, rehearsed in the annual Urban Resilience Exercise, and increasingly prepared by civic groups, communities and households themselves.
+      body: |
+        From 2025, Taiwan merged its former Wan An air-raid drills and Min An disaster drills into a single Urban Resilience Exercise, run without scripts and without relying on military support ([PTS News](https://news.pts.org.tw/article/758797), in Chinese). In September 2025 the Ministry of National Defense also released a new edition of its civil defense handbook, *In Case of Crisis: Taiwan's Whole-of-Society Safety Guide*.
+
+        CRC focuses on the part of civil defense most often overlooked: **communication and information when the network goes down**. When the 2026 Urban Resilience Exercise added mobile-data throttling for the first time, we wrote [why a throttling drill matters](/en/ideas/2026-07-22-mobile-network-throttling-drill/) and a [30-minute survival guide](/en/ideas/2026-07-28-30-minute-network-survival-guide/). We also talk with grassroots organisers, for example in [Practicing Survival at the Edge of the Wasteland](/en/events/2026-06-27-wilderness-survival-talk/), on civil defense, digital resilience and primary healthcare; Kuma Academy wrote up CRC's [off-grid mesh workshop](/en/records/2026-04-20-kuma-academy-mesh-workshop/).
+
+  - id: digital-resilience
+    names: [數位韌性, Digital Resilience, digital resilience]
+    zh-Hant:
+      name: 數位韌性
+      alt: [Digital Resilience]
+      def: >-
+        數位韌性（digital resilience）是指當網路、雲端服務、資料中心或電力等數位基礎設施受損或被攻擊時，社會、組織與個人仍能取得資訊、彼此聯絡並維持關鍵服務，並在事後快速恢復的能力。它不只是資安防護，也包括備援線路、離線準備與面對斷網的應變練習。
+      body: |
+        台灣的數位韌性最常被討論的弱點是對外連線：根據數位發展部的資料，截至 2026 年 2 月底台灣有 15 條國際海纜與 10 條國內海纜，近四年平均每年發生 7 至 8 起海纜損害（[聯合新聞網](https://udn.com/news/story/7238/9427069)）。但數位韌性也取決於許多日常小事：國內服務是否依賴國外雲端、手機裡的資料能否離線打開、二階段驗證有沒有備援碼。
+
+        CRC 在 2026 年 3 月舉辦第一場[數位韌性論壇](/events/2026-03-25-digital-resilience-forum/)，分享「台灣海纜動態地圖」與「數位服務韌性檢測」兩個技術專案；央廣與 DSET 都報導了論壇內容（[央廣報導](/records/2026-03-27-rti-forum-coverage/)、[DSET 報導](/records/2026-04-10-dset-forum-coverage/)）。為什麼主機架在台灣，海纜受損時服務仍可能打不開？CRC 的[數位服務網路韌性依賴地圖](/pub/net-resil-report-2026/)（英文）指出，網域名稱、憑證、時間校正與嵌入檔案常要向國外查詢，並追蹤 13 個頂層事件與 26 個共用依賴，在 50% 降速、國際斷線與島內分區三種情境下的影響。給一般家庭的實作方法，整理在[家庭用數位防災包](/ideas/household-digital-go-bag/)。
+    en-US:
+      name: Digital Resilience
+      alt: [數位韌性]
+      def: >-
+        Digital resilience is the ability of a society, organisation or person to keep getting information, reach each other and run essential services when digital infrastructure such as the internet, cloud services, data centres or power is damaged or attacked, and to recover quickly afterwards. It goes beyond cybersecurity to include backup links, offline preparation and practised responses to outages.
+      body: |
+        Taiwan's most discussed weak point is its links to the outside world: according to the Ministry of Digital Affairs, Taiwan had 15 international and 10 domestic subsea cables at the end of February 2026, and has averaged 7 to 8 cases of cable damage a year over the past four years ([UDN](https://udn.com/news/story/7238/9427069), in Chinese). But digital resilience also depends on everyday details: whether domestic services rely on overseas cloud hosting, whether the files on your phone open offline, whether your two-factor login has backup codes.
+
+        CRC runs the [Digital Resilience Forum](/en/events/2026-03-25-digital-resilience-forum/), which presented two technical projects, the Taiwan Subsea Cable Dynamic Map and Digital Service Resilience Testing; Rti and DSET both reported on it ([Rti](/en/records/2026-03-27-rti-forum-coverage/), [DSET](/en/records/2026-04-10-dset-forum-coverage/)). Why can a service hosted in Taiwan still fail to load when cables are damaged? CRC's [internet resilience dependency map](/pub/net-resil-report-2026/) shows that its names, certificates, clocks and embedded files often answer from abroad, tracing 13 top events over 26 shared dependencies through 50% Degradation, Global Cutoff and Island Partition. Practical steps for households are in the [Household Digital Go-Bag](/ideas/household-digital-go-bag/en/).
+
+  - id: communication-resilience
+    names: [通訊韌性, 通訊備援, Communication Resilience, communication resilience, Communications Resilience, communications resilience]
+    zh-Hant:
+      name: 通訊韌性
+      alt: [通訊備援, Communication Resilience]
+      def: >-
+        通訊韌性（communication resilience）是指當手機網路、市話或網際網路降速、壅塞或中斷時，人與組織仍有其他方式彼此聯絡、傳遞消息的能力。做法是事先準備多層備案，例如依 PACE 原則排出主要、替代、應變與緊急四個順位，並納入簡訊、對講機、衛星與 Meshtastic 等離網通訊。
+      body: |
+        「全台瞬間一起斷網」是很極端的狀況，更常見的是分區限流、搶修、恢復又中斷反覆出現。這時電信公司可能正以衛星、微波或災害漫遊提供備援，但頻寬有限，網路會「卡卡的」。通訊韌性的重點因此不在找到一個萬能工具，而是**事先約好**：誰負責聯絡誰、第一個方法不通時換哪一個、用什麼代號認出自己人。
+
+        CRC 的[《給公民社會的數位防災包》](/pub/cso-gobag/)手冊，帶團隊盤點任務與聯絡步驟、挑選離線通訊方式，依 PACE 原則建立並測試通訊備案，全文可在網頁上閱讀，也可免費下載 PDF。我們也在與 OpenFun 合辦的[數位韌性國際黑客松 2026](/events/hackathon-2026/)邀請烏克蘭與緬甸的實作者，分享斷網情境下的通訊經驗；[央廣報導](/records/2026-06-08-rti-blackout-resilience/)則整理了停電時如何用車用電池替路由器供電。
+    en-US:
+      name: Communication Resilience
+      alt: [Communications Resilience, 通訊韌性]
+      def: >-
+        Communication resilience is the ability of people and organisations to keep reaching each other and passing on news when mobile data, landlines or the internet slow down, congest or fail. It rests on layered fallback plans made in advance, such as a PACE plan with primary, alternate, contingency and emergency channels, including SMS, two-way radio, satellite and off-grid Meshtastic mesh.
+      body: |
+        An instant, island-wide blackout is the extreme case. More often, service is throttled by region, repaired, restored and cut again. Carriers may be providing backup over satellite, microwave or disaster roaming, but bandwidth is limited and connections crawl. So communication resilience is less about finding one tool that always works than about **agreeing in advance**: who contacts whom, which channel to switch to when the first fails, and what call signs identify your own people.
+
+        CRC's [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/) handbook walks a team through mapping tasks and contact steps, picking offline channels, and building and testing a PACE communications plan; its full text is on the page and the PDF is free. At the [Digital Resilience International Hackathon 2026](/events/hackathon-2026/), co-hosted with OpenFun, we brought together practitioners from Ukraine and Myanmar to share how they communicate through shutdowns, and [Rti reported](/en/records/2026-06-08-rti-blackout-resilience/) on powering a home router from a car battery during a blackout.
+
+  - id: submarine-cables
+    names: [海纜, 海底電纜, Submarine Cables, submarine cables, submarine cable, Undersea Cables, undersea cables, undersea cable, Subsea Cables, subsea cables, subsea cable]
+    zh-Hant:
+      name: 海底電纜（海纜）
+      alt: [海纜, 海底電纜, Submarine Cable, Undersea Cable]
+      def: >-
+        海底電纜（海纜，submarine cable 或 undersea cable）是鋪設在海床上的光纖電纜，承載國際間絕大部分的網路與通話流量。台灣是島嶼，對外連線幾乎全靠海纜；海纜被船錨拖斷或遭蓄意破壞時，網路會變慢甚至中斷，是台灣數位韌性最關鍵的弱點之一。
+      body: |
+        根據數位發展部的報告，截至 2026 年 2 月底，台灣周邊有 15 條國際海纜與 10 條國內海纜，全數列為國家關鍵基礎設施，近四年平均每年發生 7 至 8 起損害（[聯合新聞網](https://udn.com/news/story/7238/9427069)）。2023 年 2 月，連接台灣本島與馬祖的兩條海纜相繼斷裂，馬祖只能靠頻寬有限的微波維持通訊（[台灣英文新聞](https://www.taiwannews.com.tw/zh/news/4832565)）；2025 年 2 月台澎三號海纜遭「宏泰 58 號」拖斷，中國籍船長被法院認定故意破壞，判刑 3 年定讞（[中央社](https://cna.com.tw/news/asoc/202601080338.aspx)）。
+
+        海纜是 CRC [第一場數位韌性論壇](/events/2026-03-25-digital-resilience-forum/)的主題：從「台灣海纜動態地圖」與「數位服務韌性檢測」出發，討論海纜沒有全斷時網路為何也會中斷、流量繞到國外的風險，以及數發部可以公開哪些海纜資料（[央廣報導](/records/2026-03-27-rti-forum-coverage/)）。論壇講者簡報與延伸閱讀整理在[這裡](/ideas/2026-03-25-crc-march-25-decks/)；海纜受損時台灣數位服務還能不能通，則見 CRC 的[數位服務網路韌性依賴地圖](/pub/net-resil-report-2026/)（英文）。
+    en-US:
+      name: Submarine Cables (Undersea Cables)
+      question: "What Are Submarine Cables (Undersea Cables)?"
+      alt: [Undersea Cable, Subsea Cable, 海纜, 海底電纜]
+      def: >-
+        Submarine cables, also called undersea or subsea cables, are fibre-optic cables laid on the seabed that carry most of the world's international internet and phone traffic. As an island, Taiwan reaches the rest of the internet almost entirely through them; when an anchor drags one or it is deliberately cut, connections slow or fail, which makes cables one of Taiwan's most critical digital-resilience weak points.
+      body: |
+        According to a Ministry of Digital Affairs report, Taiwan had 15 international and 10 domestic subsea cables at the end of February 2026, all designated national critical infrastructure, with 7 to 8 cases of damage a year on average over the past four years ([UDN](https://udn.com/news/story/7238/9427069), in Chinese). In February 2023 both cables linking Taiwan's main island to Matsu were cut, leaving Matsu on limited-bandwidth microwave links ([Taiwan News](https://www.taiwannews.com.tw/zh/news/4832565), in Chinese). In February 2025 the Taiwan–Penghu No. 3 cable was severed by the vessel Hong Tai 58; a court found its Chinese captain acted deliberately and his three-year sentence is final ([CNA](https://cna.com.tw/news/asoc/202601080338.aspx), in Chinese).
+
+        Subsea cables were the theme of CRC's [first Digital Resilience Forum](/en/events/2026-03-25-digital-resilience-forum/): starting from the Taiwan Subsea Cable Dynamic Map and Digital Service Resilience Testing projects, it asked why the internet can fail even when no cable is fully cut, what routing traffic overseas risks, and which cable data the Ministry of Digital Affairs could open up ([Rti coverage](/en/records/2026-03-27-rti-forum-coverage/)). The speakers' slides and further reading are collected [here](/en/ideas/2026-03-25-crc-march-25-decks/); whether Taiwan's digital services still work when cables are damaged is mapped in CRC's [internet resilience dependency map](/pub/net-resil-report-2026/).
+
+  - id: satellites
+    names: [低軌衛星, 非同步衛星, 非同步軌道衛星, 低軌, 衛星通訊, LEO Satellites, LEO satellites, NGSO Satellites, NGSO satellites, Low Earth Orbit Satellites, low Earth orbit satellites, satellite communication]
+    zh-Hant:
+      name: 低軌衛星與非同步衛星
+      alt: [低軌衛星, 非同步衛星, 非同步軌道衛星, LEO, NGSO]
+      def: >-
+        低軌衛星（LEO）在離地約數百到兩千公里的軌道運行，延遲低，可提供接近地面網路的上網服務；「非同步軌道衛星」（NGSO）泛指低軌與中軌等不與地球自轉同步的衛星。海纜或基地台中斷時，它們是維持對外連線的備援之一，但頻寬有限、終端設備也需要事先布建。
+      body: |
+        2023 年馬祖海纜斷裂後，數位發展部啟動「非同步軌道衛星」概念性驗證（PoC）計畫，2023、2024 年共編列約 5.5 億元，在國內約 700 處與 3 個國外站點設置衛星設備，驗證災防告警、災害漫遊與衛星結合網際網路的效能（[iThome](https://www.ithome.com.tw/news/163833)、[INSIDE](https://www.inside.com.tw/article/30985-low-orbit-satellite-PoC)）。
+
+        衛星不是萬靈丹。在 CRC 主辦的數位韌性論壇上，DSET 研究員張仁瑋以烏克蘭為例指出，Starlink 雖然重要，但烏克蘭真正撐住通訊的是全國漫遊、衛星橋接、緊急頻譜、備援供電與持續搶修的組合；台灣的當務之急是多層次、多供應商、可分級調度的網路架構（[DSET 報導](/records/2026-04-10-dset-forum-coverage/)）。對一般團隊來說，衛星是 PACE 通訊備案中的一個選項，不是唯一選項（[《給公民社會的數位防災包》](/pub/cso-gobag/)）。
+    en-US:
+      name: LEO and NGSO Satellites
+      question: "What Are LEO and NGSO Satellites?"
+      alt: [Low Earth Orbit Satellites, Non-Geostationary Satellites, 低軌衛星, 非同步衛星]
+      def: >-
+        Low Earth orbit (LEO) satellites circle a few hundred to two thousand kilometres up, with low enough latency to offer internet service close to terrestrial broadband; non-geostationary orbit (NGSO) satellites is the wider class of LEO and medium-orbit satellites that do not keep pace with the Earth's rotation. When subsea cables or cell towers fail they are one backup for staying connected, but bandwidth is limited and ground terminals must be deployed in advance.
+      body: |
+        After the 2023 Matsu cable cuts, Taiwan's Ministry of Digital Affairs launched an NGSO satellite proof-of-concept, budgeting about NT$550 million over 2023 and 2024 to install satellite terminals at roughly 700 sites in Taiwan and 3 overseas, testing disaster alerts, disaster roaming and satellite-backed internet ([iThome](https://www.ithome.com.tw/news/163833), [INSIDE](https://www.inside.com.tw/article/30985-low-orbit-satellite-PoC), in Chinese).
+
+        Satellites are not a cure-all. At CRC's Digital Resilience Forum, DSET researcher Chang Jen-wei pointed out that Starlink matters, but what kept Ukraine connected was a combination of national roaming, satellite bridging, emergency spectrum, backup power and constant repair; Taiwan's priority is a layered, multi-vendor network that can be dispatched by tier ([DSET coverage](/en/records/2026-04-10-dset-forum-coverage/)). For an ordinary team, satellite is one option in a PACE communications plan, not the only one ([Digital Go-Bag for Civil Society](/en/pub/cso-gobag/)).
+
+  - id: meshtastic
+    names: [Meshtastic, LoRa Mesh, LoRa mesh, Mesh, mesh, Mesh 網路, 網狀網路, 離網通訊, Off-Grid Communication, off-grid communication]
+    zh-Hant:
+      name: Meshtastic 與 LoRa Mesh
+      question: 什麼是 Meshtastic 與 LoRa Mesh？
+      alt: [Meshtastic, LoRa Mesh, 網狀網路, 離網通訊]
+      def: >-
+        Meshtastic 是開源的離網通訊系統，利用 LoRa 長距離低功耗無線電，讓小型裝置彼此轉傳訊息，組成不依賴行動網路、Wi-Fi 或網際網路的網狀網路（LoRa Mesh）。它只能傳簡短文字與定位，但在斷網、停電或災區時，可以讓社區與團隊保持基本聯絡。
+      body: |
+        Meshtastic 在台灣使用的 LoRa 頻段是 920–925 MHz（Meshtastic 的區域設定 `TW`，[官方文件](https://meshtastic.org/docs/configuration/radio/lora/)）。台灣社群成長很快：據 Meshtastic Taiwan 社群的荊輔翔在 2026 g0v summit 的分享，社群從初期約 50 位成員成長到近 2 萬人，全台估計有超過 1,000 台裝置在運作（[央廣報導](/records/2026-06-15-rti-meshtastic/)）。
+
+        CRC 舉辦 [Meshtastic 新手工作坊](/events/2026-07-19-mesh-newbies-workshop/)，從硬體選擇、軟體安裝到基本設定帶初學者上手；[黑熊學院](/records/2026-04-20-kuma-academy-mesh-workshop/)整理了 Mesh 在都市與開闊地的通訊距離與「Meshbridge 留言板」。在[《給公民社會的數位防災包》](/pub/cso-gobag/)裡，Meshtastic 與其他 LoRa Mesh 是 PACE 通訊備案的選項之一：前提是雙方都有設備，並事先約好頻道與代號。
+    en-US:
+      name: Meshtastic and LoRa Mesh
+      question: "What Are Meshtastic and LoRa Mesh?"
+      alt: [Meshtastic, LoRa Mesh, Mesh Network, Off-Grid Communication]
+      def: >-
+        Meshtastic is an open-source off-grid messaging system: small devices using long-range, low-power LoRa radio relay messages for one another, forming a mesh network (LoRa mesh) that needs no mobile network, Wi-Fi or internet. It carries only short text and location, but during outages, blackouts or disasters it can keep communities and teams in basic contact.
+      body: |
+        In Taiwan, Meshtastic uses the 920–925 MHz LoRa band (region setting `TW`, per the [Meshtastic documentation](https://meshtastic.org/docs/configuration/radio/lora/)). The Taiwanese community has grown fast: Sean Ching of the Meshtastic Taiwan Community told g0v Summit 2026 that it grew from about 50 members to nearly 20,000, with an estimated 1,000-plus devices running around the island ([Rti coverage](/en/records/2026-06-15-rti-meshtastic/)).
+
+        CRC runs a [Meshtastic newbies workshop](/en/events/2026-07-19-mesh-newbies-workshop/) covering hardware, software installation and basic setup; [Kuma Academy](/en/records/2026-04-20-kuma-academy-mesh-workshop/) wrote up mesh range in cities and open ground and the "Meshbridge message board". In the [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/), Meshtastic and other LoRa mesh tools are one option in a PACE communications plan, provided both sides have devices and have agreed a channel and call signs in advance.
+
+  - id: civic-tech
+    names: [公民科技, 公民參與, 公民社會, 民間, g0v, Civic Tech, civic tech, Civil Tech, civil tech, civil technology, Civic Participation, civic participation, Civil Society, civil society]
+    zh-Hant:
+      name: 公民科技與公民參與
+      alt: [公民科技, 公民參與, 民間, Civic Tech]
+      def: >-
+        公民科技（civic tech）是公民用開放原始碼、開放資料與協作工具，自發改善公共服務、監督政府或解決社會問題的行動；公民參與則是民間不等政府、主動投入公共事務。在台灣，以 g0v 零時政府為代表的公民科技社群，正把這種民間能量帶進數位韌性與防災。
+      body: |
+        台灣的全社會韌性不只靠政府部門。海纜、電信與雲端服務出事時，最先動起來的常是民間：開發者做出即時地圖與檢測工具，社群架設 Meshtastic 節點，公民團體整理給家人看的準備清單。這種「民間先做、政府接手」的模式，正是台灣公民科技的傳統。
+
+        CRC 本身就是公民科技與公民參與的產物：成員來自研究、黑客、數位人權與藝術社群。我們的[數位韌性論壇](/events/2026-03-25-digital-resilience-forum/)從公民參與的角度檢視海纜議題；在 g0v summit 2026 的數位韌性軌，CRC 分享了[停電時的通訊韌性](/records/2026-06-08-rti-blackout-resilience/)與 [Meshtastic 台灣社群的成長](/records/2026-06-15-rti-meshtastic/)；與 OpenFun 合辦的[數位韌性國際黑客松 2026](/events/hackathon-2026/)，則讓台灣、烏克蘭與緬甸的實作者一起動手。[《給公民社會的數位防災包》](/pub/cso-gobag/)是寫給 NPO 與公民團體的通訊備案手冊。
+    en-US:
+      name: Civic Tech and Civic Participation
+      alt: [Civic Technology, Civic Participation, Civil Society, 公民科技]
+      def: >-
+        Civic tech is citizens using open-source code, open data and collaborative tools to improve public services, hold government to account or solve social problems on their own initiative; civic participation is people taking part in public affairs without waiting for the state. In Taiwan, the civic tech community best known through g0v is carrying that civilian energy into digital resilience and disaster preparedness.
+      body: |
+        Taiwan's whole-of-society resilience does not rest on government alone. When subsea cables, telecoms or cloud services fail, civilians often move first: developers build live maps and testing tools, communities put up Meshtastic nodes, civic groups write preparation checklists for their families. "Civilians start it, government scales it" is a long tradition of Taiwanese civic tech.
+
+        CRC is itself a product of civic tech and civic participation, with members from research, hacker, digital-rights and art communities. Our [Digital Resilience Forum](/en/events/2026-03-25-digital-resilience-forum/) examined subsea cables from the angle of civic participation; on the digital resilience track at g0v Summit 2026, CRC spoke on [communication resilience in blackouts](/en/records/2026-06-08-rti-blackout-resilience/) and [the growth of Taiwan's Meshtastic community](/en/records/2026-06-15-rti-meshtastic/); and the [Digital Resilience International Hackathon 2026](/events/hackathon-2026/), co-hosted with OpenFun, brought practitioners from Taiwan, Ukraine and Myanmar together to build. The [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/) is a communications-fallback handbook written for NGOs and civic groups.
+
+faq:
+  zh-Hant:
+    - q: 全社會韌性和民防有什麼不同？
+      a: 民防是平民在戰爭與災害中的自我保護與組織，例如避難、救護與疏散；全社會韌性範圍更大，涵蓋政府、企業、公民社會與家庭如何一起維持能源、物資、醫療、通訊與金融等關鍵功能。民防是全社會韌性的一部分。
+    - q: 數位韌性和資安有什麼不同？
+      a: 資安重在防止系統被入侵與資料外洩；數位韌性則假設中斷終究會發生，關心的是網路、雲端或電力出事時，人與組織還能不能取得資訊、彼此聯絡、維持關鍵服務並快速恢復。資安是數位韌性的一部分，備援線路、離線準備與演練也是。
+    - q: 海纜斷了，台灣會完全斷網嗎？
+      a: 通常不會一次全斷。台灣有多條國際海纜，也有衛星與微波等備援，更常見的是部分海纜受損後網路變慢、國外服務連不上，或在搶修期間時好時壞。但若多條海纜同時受損，對外連線仍可能嚴重受限，因此家庭與組織都應事先準備離線方案。
+    - q: 一般團隊要怎麼開始準備通訊韌性？
+      a: 先盤點斷網時最重要的任務與聯絡步驟，再依 PACE 原則排出主要、替代、應變與緊急四種聯絡方式，約好代號與切換時機，並實際演練一次。CRC 的《給公民社會的數位防災包》手冊附有可直接填寫的表格，可免費下載。
+    - q: Meshtastic 合法嗎？需要執照嗎？
+      a: Meshtastic 在台灣使用 920–925 MHz 的 LoRa 頻段，使用者不需要無線電執照；購買時應選擇支援台灣頻段、有 NCC 審驗標章的設備，並在設定中選擇 TW 區域（常見的 915 MHz 美規設定不適用台灣）。它只能傳短訊與定位，適合作為備案，不能取代電話或網路。
+    - q: 台灣的公民科技社群如何參與數位韌性？
+      a: 台灣的公民科技社群（例如 g0v 零時政府）用開放原始碼與開放資料補上政府來不及做的部分：海纜即時地圖、數位服務韌性檢測、Meshtastic 離網通訊節點，以及給一般家庭與 NPO 的斷網準備手冊。CRC 透過論壇、黑客松與 g0v summit 的數位韌性軌，把這些民間成果帶給更多人。
+    - q: CRC 賽伯格韌性實驗室是誰？
+      a: CRC（Cyborg Resilience Co-lab）是 2025 年 7 月成立於台灣的跨域協作平台，集結研究者、黑客、數位人權工作者與藝術家，透過論壇、工作坊、手冊與展覽，研究並實踐戰爭、災難與科技風險下的數位韌性與通訊韌性。
+  en-US:
+    - q: How is whole-of-society resilience different from civil defense?
+      a: Civil defense is how civilians protect and organise themselves in war and disasters, such as sheltering, first aid and evacuation. Whole-of-society resilience is broader, covering how government, business, civil society and households together keep energy, supplies, healthcare, communications and finance running. Civil defense is one part of whole-of-society resilience.
+    - q: How is digital resilience different from cybersecurity?
+      a: Cybersecurity focuses on keeping systems from being breached and data from leaking. Digital resilience assumes disruption will happen and asks whether people and organisations can still get information, reach each other, keep essential services running and recover when the network, cloud or power fails. Cybersecurity is part of digital resilience, alongside backup links, offline preparation and drills.
+    - q: If subsea cables are cut, will Taiwan lose the internet completely?
+      a: Usually not all at once. Taiwan has several international cables plus satellite and microwave backup, so damage to some cables more often means slower connections, unreachable overseas services, or service that comes and goes during repairs. If several cables fail together, outside connectivity could still be severely limited, so households and organisations should prepare offline plans in advance.
+    - q: How can a team start building communication resilience?
+      a: List the tasks and contact steps that matter most during an outage, then rank four ways to reach each other using the PACE principle (primary, alternate, contingency, emergency), agree on call signs and when to switch, and run a drill. CRC's Digital Go-Bag for Civil Society handbook includes worksheets to fill in and is free to download.
+    - q: Is Meshtastic legal in Taiwan, and does it need a licence?
+      a: In Taiwan, Meshtastic uses the 920–925 MHz LoRa band, so users need no radio licence; buy hardware that supports Taiwan's band and carries NCC type approval, and choose the TW region in the settings (the common US 915 MHz setting does not apply in Taiwan). It carries only short messages and location, so it works as a fallback rather than a replacement for phone or internet service.
+    - q: How does Taiwan's civic tech community contribute to digital resilience?
+      a: Taiwan's civic tech community, such as g0v, uses open-source code and open data to fill gaps the government has not reached yet, including live subsea cable maps, digital service resilience testing, Meshtastic off-grid nodes and outage-preparation handbooks for households and NGOs. CRC brings this civilian work to more people through forums, hackathons and the digital resilience track at g0v Summit.
+    - q: Who is Cyborg Resilience Co-lab (CRC)?
+      a: CRC (Cyborg Resilience Co-lab, 賽伯格韌性實驗室) is a cross-disciplinary collaboration founded in Taiwan in July 2025 that brings together researchers, civic hackers, digital-rights activists and artists. Through forums, workshops, handbooks and exhibitions, it studies and practises digital and communication resilience amid war, disaster and technological risk.

@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{%- comment -%}
+  The topics overview (/topics/, /en/topics/): each term's name, definition and article count,
+  linking to its own page (_layouts/topic.html), then the FAQ. Everything comes from
+  _data/glossary.yml, so both locales and the JSON-LD stay in step.
+{%- endcomment -%}
+{% assign locale = page.locale | default: site.lang %}
+{% assign ui = site.data.i18n[locale] %}
+{% assign prefix = "" %}{% if locale == "en-US" %}{% assign prefix = "/en" %}{% endif %}
+{% assign glossary = site.data.glossary %}
+{% assign page_url = page.url | absolute_url %}
+<main class="item-page"><article class="item container">
+  <h1 class="item__title">{{ page.title }}</h1>
+  <p class="glossary__lead">{{ page.lead }}</p>
+  <p class="glossary__updated">{{ ui.glossary.updated }} <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%Y-%m-%d' }}</time> · {{ ui.glossary.sources_note }}</p>
+  <nav class="glossary__toc" aria-label="{{ ui.glossary.contents }}"><ol>
+    {% for term in glossary.terms %}<li><a href="{{ prefix }}/topics/{{ term.id }}/">{{ term[locale].name }}</a></li>
+    {% endfor %}<li><a href="#faq">{{ ui.glossary.faq }}</a></li>
+  </ol></nav>
+  {% for term in glossary.terms %}{% assign t = term[locale] %}
+  {% include topic-articles.html term=term locale=locale %}{% if topic_hits.size == 1 %}{% assign count_key = "article_count_one" %}{% else %}{% assign count_key = "article_count" %}{% endif %}
+  <section class="glossary__term" id="{{ term.id }}">
+    <h2><a href="{{ prefix }}/topics/{{ term.id }}/">{% if t.question %}{{ t.question }}{% else %}{{ ui.glossary.what_is | replace: "TERM", t.name }}{% endif %}</a></h2>
+    <p class="glossary__alt">{{ t.alt | join: " · " }}</p>
+    <div class="item__body">
+      <p class="glossary__def">{{ t.def }}</p>
+      <p class="glossary__more"><a href="{{ prefix }}/topics/{{ term.id }}/">{{ ui.glossary.read_more }}・{{ ui.glossary[count_key] | replace: "COUNT", topic_hits.size }} →</a></p>
+    </div>
+  </section>
+  {% endfor %}
+  <section class="glossary__faq" id="faq">
+    <h2>{{ ui.glossary.faq }}</h2>
+    <div class="item__body">
+      {% for qa in glossary.faq[locale] %}<h3>{{ qa.q }}</h3>
+      <p>{{ qa.a }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {{ content }}
+  <p class="item__backlink"><a href="{{ prefix }}/">← {{ ui.glossary.back }}</a></p>
+</article></main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": {{ page_url | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "url": {{ page_url | jsonify }},
+  "inLanguage": "{{ locale }}",
+  "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}",
+  "publisher": { "@type": "Organization", "name": "Cyborg Resilience Co-lab", "url": "{{ site.url }}" },
+  "hasDefinedTerm": [
+    {%- for term in glossary.terms -%}{%- assign t = term[locale] -%}{%- capture term_url -%}{{ prefix }}/topics/{{ term.id }}/{%- endcapture -%}
+    {
+      "@type": "DefinedTerm",
+      "@id": {{ term_url | absolute_url | jsonify }},
+      "name": {{ t.name | jsonify }},
+      "alternateName": {{ t.alt | jsonify }},
+      "description": {{ t.def | strip_newlines | jsonify }},
+      "url": {{ term_url | absolute_url | jsonify }},
+      "inDefinedTermSet": {{ page_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": {{ page_url | append: '#faq' | jsonify }},
+  "inLanguage": "{{ locale }}",
+  "mainEntity": [
+    {%- for qa in glossary.faq[locale] -%}
+    { "@type": "Question", "name": {{ qa.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ qa.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

@@ -9,6 +9,12 @@ og_description: "海纜只斷一半，網路就能用嗎？不一定：壅塞會
 og_image: "/assets/2026-MAR-27-rti-forum-coverage.jpg"
 image_alt: "紫色社群分享圖，背景是萊姆綠方點與白色弧線交織的格紋。左上角為 CRC 標誌，中央白色大字「海纜、流量與應對方案」，下方萊姆綠英文「Subsea Cables, Traffic, and Response Strategies」；左下萊姆綠標籤寫「三月 MAR 27」，右下寫「Rti 中央廣播電臺」與「數位韌性論壇｜Digital Resilience Forum」。"
 external_url: https://www.rti.org.tw/news?uid=3&pid=199456
+tags:
+  - 數位韌性
+  - 海纜
+  - 海底電纜
+  - 通訊韌性
+  - 台灣
 ---
 
 謝謝央廣對我們活動的詳細報導！幫大家劃重點：

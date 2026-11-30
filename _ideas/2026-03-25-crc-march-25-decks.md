@@ -15,6 +15,12 @@ deck_label_navigate: "← → 鍵切換投影片"
 deck_label_fullscreen: "全螢幕觀看"
 deck_label_mobile: "觀看互動講者"
 deck_label_mobile_hint: "建議於電腦或平板觀看以獲得最佳體驗"
+tags:
+  - 數位韌性
+  - 海纜
+  - 海底電纜
+  - 通訊韌性
+  - 台灣
 ---
 
 原始講者與素材公開於 <https://paulpengtw.github.io/crc-march-25-decks/> 。

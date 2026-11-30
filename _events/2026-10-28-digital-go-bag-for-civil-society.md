@@ -38,6 +38,13 @@ tags:
 - 公民社會
 - NPO Hub
 - 手冊發表
+- 數位韌性
+- 全社會韌性
+- Meshtastic
+- LoRa Mesh
+- 公民科技
+- 公民參與
+- 台灣
 ---
 
 ![活動海報。上方灰色橫帶由左至右是奔跑人形與斷裂鎖鏈的警示圖示，以及 Friedrich Naumann Foundation For Freedom（Taiwan / Global Innovation Hub）、DIGI RESITHON 與 CRC（Cyborg Resilience Co-lab 賽伯格韌性實驗室）的標誌。背景是雨霧中的山路，倒下的樹枝橫在路面上，上方是電線與電線桿。白色大字「》給公民社會 》的數位防災包」，下方紫色與萊姆綠字「手冊發表 × 通訊演練」；白線框內寫「2026/12/05(六) 13:00-17:00」與「NPO Hub 二樓（重慶南路三段2號）」。](/assets/2026-OCT-28-digital-go-bag-for-civil-society.jpg){: width="1638" height="2048"}

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Links from an item page to the topic pages (/topics/<id>/) its tags name (_data/glossary.yml),
+  so every post points at the topics it covers, and each topic page lists the post back. Renders nothing when no tag matches.
+{%- endcomment -%}
+{%- assign topic_locale = page.locale | default: site.lang -%}
+{%- assign topic_prefix = "" -%}{%- if topic_locale == "en-US" -%}{%- assign topic_prefix = "/en" -%}{%- endif -%}
+{%- capture topic_items -%}
+  {%- for term in site.data.glossary.terms -%}
+    {%- assign term_hit = false -%}
+    {%- for term_name in term.names -%}{%- if page.tags contains term_name -%}{%- assign term_hit = true -%}{%- endif -%}{%- endfor -%}
+    {%- if term_hit -%}<li><a href="{{ topic_prefix }}/topics/{{ term.id }}/">{{ term[topic_locale].name }}</a></li>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if topic_items != "" -%}
+<nav class="item__topics" aria-label="{{ site.data.i18n[topic_locale].glossary.topics }}"><p class="item__topics-label">{{ site.data.i18n[topic_locale].glossary.topics }}</p><ul>{{ topic_items }}</ul></nav>
+{%- endif -%}

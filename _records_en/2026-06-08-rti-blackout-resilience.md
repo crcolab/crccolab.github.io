@@ -10,6 +10,12 @@ og_image: /assets/2026-JUN-08-rti-blackout-resilience.jpg
 image_alt: "Purple social card over a lattice of lime square dots and white arcs. Top left, the CRC logo; in the centre the large white title “斷網與斷電情境下的通訊韌性” above the lime English title “Communications Resilience During Internet and Power Outages”; bottom left a lime tag reading “六月 JUN 8”; bottom right “Rti 中央廣播電臺” and “g0v Summit 2026 數位韌性軌｜Digital resilience track”."
 external_url: https://www.rti.org.tw/news?uid=3&pid=212792
 locale: en-US
+tags:
+  - communication resilience
+  - digital resilience
+  - civic tech
+  - civic participation
+  - Taiwan
 ---
 
 Special thanks to Rti for its coverage!

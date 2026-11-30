@@ -12,6 +12,16 @@ image: /assets/2026-APR-10-dset-forum-coverage.jpg
 image_width: 2048
 image_height: 2048
 locale: en-US
+tags:
+  - digital resilience
+  - communication resilience
+  - LEO satellites
+  - NGSO satellites
+  - submarine cable
+  - undersea cable
+  - defense resilience
+  - whole-of-society resilience
+  - Taiwan
 ---
 
 <!-- date 2026-04-10 is an estimate; the DSET article did not include a publish date. Placed between the 3/25 forum and the 4/20 Kuma article. -->
