@@ -21,6 +21,7 @@ tags:
   - 防衛韌性
   - 全社會韌性
   - 台灣
+  - 戰時斷網
 ---
 
 <!-- date 2026-04-10 is an estimate; the DSET article did not include a publish date. Placed between the 3/25 forum and the 4/20 Kuma article. -->

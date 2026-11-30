@@ -50,6 +50,7 @@ tags:
 - 公民科技
 - 公民參與
 - 台灣
+- 斷網
 ---
 
 [CRC](/) 的 [李梅君](/team/meichun/) 與 [彭宬](/team/cheng/) 受邀參與由[開放文化基金會（OCF）](https://ocf.tw/){: target="_blank" rel="noopener"}、[ARTICLE 19](https://www.article19.org/){: target="_blank" rel="noopener"} 與 [DSET](https://dset.tw/){: target="_blank" rel="noopener"} 合辦的活動：李梅君在第二場與菲律賓、南韓講者三方對談，彭宬則在第一場分享〈主機落地，萬事OK？海纜受損時，有機會讓數位服務還能通嗎？〉。以下為主辦單位公告的活動資訊與議程。

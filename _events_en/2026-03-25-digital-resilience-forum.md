@@ -42,6 +42,7 @@ tags:
 - whole-of-society resilience
 - civic tech
 - Taiwan
+- internet outage
 ---
 
 What happens when subsea cables go dark? Are subsea cables a false issue?

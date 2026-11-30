@@ -159,6 +159,50 @@ terms:
 
         CRC's [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/) handbook walks a team through mapping tasks and contact steps, picking offline channels, and building and testing a PACE communications plan; its full text is on the page and the PDF is free. At the [Digital Resilience International Hackathon 2026](/events/hackathon-2026/), co-hosted with OpenFun, we brought together practitioners from Ukraine and Myanmar to share how they communicate through shutdowns, and [Rti reported](/en/records/2026-06-08-rti-blackout-resilience/) on powering a home router from a car battery during a blackout.
 
+  - id: internet-outage
+    names: [斷網, 斷網韌性, 戰時斷網, 斷網降速, 網路中斷, 斷網備案, 斷網應變, Internet Outage, internet outage, internet outages, Outage Resilience, outage resilience, Internet Shutdown, internet shutdown, wartime internet outage]
+    zh-Hant:
+      name: 斷網
+      alt: [斷網韌性, 戰時斷網, 斷網降速, 網路中斷, Internet Outage]
+      def: >-
+        斷網是指網際網路或行動網路中斷、嚴重降速或只剩部分連線的狀態，原因可能是海纜受損、地震颱風、停電，或戰時遭攻擊與干擾（戰時斷網）。斷網韌性則是在斷網或斷網降速時，個人、家庭與組織仍能取得資訊、彼此聯絡並維持生活與工作的能力。
+      body: |
+        斷網很少是「全台一起斷光」。更常見的是分區限流、搶修、恢復又中斷：電信業者以衛星、微波或災害漫遊提供備援，但頻寬有限，網路時好時壞。天災就足以造成大範圍斷網：2024 年 4 月花蓮強震尖峰時有 172 座行動基地台受影響（[中央社](https://www.cna.com.tw/news/ahel/202404030090.aspx)），2025 年 7 月丹娜絲颱風更使逾 1,300 座基地台因斷電或毀損停止服務（[行政院](https://www.ey.gov.tw/Page/448DE008087A1971/d6215b19-fc53-4373-989b-80ef81bf8277)）。[海纜](/topics/submarine-cables/)受損則會讓國外服務變慢或連不上。
+
+        戰時斷網更難預測：電力與通訊設施可能成為攻擊目標，無線通訊也可能遭到干擾。CRC 把斷網拆成可以先準備的步驟：[家庭用數位防災包](/ideas/household-digital-go-bag/)從斷網四部曲講起；[《給公民社會的數位防災包》](/pub/cso-gobag/)帶團隊建立並測試通訊備案；[數位服務網路韌性依賴地圖](/pub/net-resil-report-2026/)（英文）在 50% 降速、國際斷線與島內分區三種情境下，追蹤台灣數位服務為何會失效；[「斷網防災包」簡報](/events/2026-08-30-greyzone-forum-slides/)整理了關鍵通訊受阻時的離線工具。想先練習一次，見[斷網演練與城鎮韌性演習](/topics/outage-drills/)。
+    en-US:
+      name: Internet Outage
+      question: "What Is an Internet Outage?"
+      alt: [Outage Resilience, Wartime Internet Outage, Throttling, 斷網]
+      def: >-
+        An internet outage is when the internet or mobile network goes down, slows to a crawl or only partly works, whether from damaged subsea cables, earthquakes and typhoons, power cuts, or attack and jamming in wartime. Outage resilience is the ability of people, households and organisations to keep getting information, reach each other and carry on living and working through it.
+      body: |
+        An outage is rarely an island-wide blackout. More often service is throttled by region, repaired, restored and cut again: carriers fall back on satellite, microwave or disaster roaming, but bandwidth is limited and connections come and go. Natural disasters alone can cause wide outages: at its peak the April 2024 Hualien earthquake affected 172 mobile base stations ([CNA](https://www.cna.com.tw/news/ahel/202404030090.aspx), in Chinese), and Typhoon Danas in July 2025 knocked more than 1,300 out of service through power loss or damage ([Executive Yuan](https://www.ey.gov.tw/Page/448DE008087A1971/d6215b19-fc53-4373-989b-80ef81bf8277), in Chinese). Damage to [submarine cables](/en/topics/submarine-cables/) makes overseas services slow or unreachable.
+
+        Wartime outages are harder to predict: power and telecom facilities can become targets, and radio can be jammed. CRC breaks outages into steps you can prepare for: the [Household Digital Go-Bag](/ideas/household-digital-go-bag/en/) starts from the four stages of an outage; the [Digital Go-Bag for Civil Society](/en/pub/cso-gobag/) walks a team through building and testing a communications plan; the [internet resilience dependency map](/pub/net-resil-report-2026/) traces why Taiwan's digital services fail under 50% Degradation, Global Cutoff and Island Partition; and the [Blackout Preparedness Kit slides](/en/events/2026-08-30-greyzone-forum-slides/) collect offline tools for when key communications fail. To practise first, see [outage drills and the Urban Resilience Exercise](/en/topics/outage-drills/).
+
+  - id: outage-drills
+    names: [斷網演練, 城鎮韌性演習, 城鎮韌性, 行動網路降速, 行動網路降速演習, 演習, 防災演練, 通訊演練, Outage Drill, outage drill, outage drills, Urban Resilience Exercise, urban resilience exercise, mobile network throttling, mobile network throttling drill, disaster drill, communications drill]
+    zh-Hant:
+      name: 斷網演練與城鎮韌性演習
+      alt: [城鎮韌性演習, 行動網路降速演習, 斷網演練, 城鎮韌性, Urban Resilience Exercise]
+      def: >-
+        斷網演練是在真的斷網前，先模擬網路中斷或降速，練習聯絡、取得資訊與切換備案。台灣的城鎮韌性演習自 2025 年起整合過去的萬安與民安演習，2026 年首度加入行動網路降速演習：8 月 10 日中部、8 月 13 日北部，下午 2 時 30 分起降速 30 分鐘。
+      body: |
+        2026 年的行動網路降速演習，模擬的是啟動災害漫遊與分級限流後頻寬不足的情境；語音通話、簡訊、災防告警與 110、119 都不受影響，以寬頻固網運作的 Wi-Fi 也照常（[中央社](https://www.cna.com.tw/news/aipl/202607210026.aspx)）。換句話說，這是一次成本很低的機會，讓每個人在真的斷網前，先確認自己的離線地圖、截圖與聯絡約定管不管用。城鎮韌性演習的其他背景，見[民防](/topics/civil-defense/)。
+
+        通訊與網路演練在國際上並非首創：日本非常通信協議會定期舉辦非常通信訓練（[指南](https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/pdf/4.pdf)），韓國 2025 年乙支演習的情境涵蓋通訊中斷與網路基礎設施破壞，北約 CCDCOE 每年舉辦 [Locked Shields](https://ccdcoe.org/locked-shields/) 網路防禦演習，芬蘭數位暨人口資料服務局每年舉辦全國性的 [TAISTO](https://dvv.fi/taisto) 演習。CRC 寫了[為什麼要進行「行動網路降速」演習？](/ideas/2026-07-22-mobile-network-throttling-drill/)與[你的 30 分鐘網路生存指南](/ideas/2026-07-28-30-minute-network-survival-guide/)；[《給公民社會的數位防災包》手冊發表](/events/2026-10-28-digital-go-bag-for-civil-society/)也帶大家用手冊表格與 Mesh 等工具，實際做一次通訊演練。
+    en-US:
+      name: Outage Drills and the Urban Resilience Exercise
+      question: "What Are Outage Drills and the Urban Resilience Exercise?"
+      alt: [Urban Resilience Exercise, Mobile Network Throttling Drill, Outage Drill, 城鎮韌性演習]
+      def: >-
+        An outage drill simulates the internet or mobile network failing or slowing before it really does, to practise reaching people, getting information and switching to fallbacks. Taiwan's Urban Resilience Exercise, which from 2025 merged the old Wan An and Min An drills, added mobile network throttling for the first time in 2026: 30 minutes from 2:30 pm on August 10 in central Taiwan and August 13 in the north.
+      body: |
+        The 2026 throttling drill simulated the bandwidth shortage after disaster roaming and tiered rate-limiting kick in; voice calls, SMS, disaster alerts and the 110 and 119 emergency numbers were unaffected, as was Wi-Fi on fixed broadband ([CNA](https://www.cna.com.tw/news/aipl/202607210026.aspx), in Chinese). In other words, it is a cheap chance for everyone to check, before a real outage, whether their offline maps, screenshots and contact arrangements work. For more on the exercise, see [civil defense](/en/topics/civil-defense/).
+
+        Communication and network drills are not new elsewhere: Japan's Emergency Communications Council runs regular emergency communications exercises ([guide](https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/pdf/4.pdf), in Japanese), South Korea's 2025 Ulchi exercise included communications failure and damage to network infrastructure, NATO CCDCOE runs [Locked Shields](https://ccdcoe.org/locked-shields/) every year, and Finland's Digital and Population Data Services Agency runs the national [TAISTO](https://dvv.fi/taisto) exercise each year. CRC wrote [why run a mobile-network throttling drill](/en/ideas/2026-07-22-mobile-network-throttling-drill/) and [your 30-minute network survival guide](/en/ideas/2026-07-28-30-minute-network-survival-guide/), and the [Digital Go-Bag for Civil Society launch](/en/events/2026-10-28-digital-go-bag-for-civil-society/) ran a hands-on communications drill with the handbook's worksheets and mesh tools.
+
   - id: submarine-cables
     names: [海纜, 海底電纜, Submarine Cables, submarine cables, submarine cable, Undersea Cables, undersea cables, undersea cable, Subsea Cables, subsea cables, subsea cable]
     zh-Hant:
@@ -255,6 +299,8 @@ faq:
       a: 資安重在防止系統被入侵與資料外洩；數位韌性則假設中斷終究會發生，關心的是網路、雲端或電力出事時，人與組織還能不能取得資訊、彼此聯絡、維持關鍵服務並快速恢復。資安是數位韌性的一部分，備援線路、離線準備與演練也是。
     - q: 海纜斷了，台灣會完全斷網嗎？
       a: 通常不會一次全斷。台灣有多條國際海纜，也有衛星與微波等備援，更常見的是部分海纜受損後網路變慢、國外服務連不上，或在搶修期間時好時壞。但若多條海纜同時受損，對外連線仍可能嚴重受限，因此家庭與組織都應事先準備離線方案。
+    - q: 行動網路降速演習時還能打電話、傳簡訊嗎？
+      a: 可以。2026 年城鎮韌性演習的行動網路降速只影響行動數據，語音通話、簡訊、災防告警與 110、119 都不受影響，以寬頻固網運作的 Wi-Fi 也照常。降速期間 LINE 等通訊軟體可能傳不出去，有急事改打電話或傳簡訊即可。
     - q: 一般團隊要怎麼開始準備通訊韌性？
       a: 先盤點斷網時最重要的任務與聯絡步驟，再依 PACE 原則排出主要、替代、應變與緊急四種聯絡方式，約好代號與切換時機，並實際演練一次。CRC 的《給公民社會的數位防災包》手冊附有可直接填寫的表格，可免費下載。
     - q: Meshtastic 合法嗎？需要執照嗎？
@@ -270,6 +316,8 @@ faq:
       a: Cybersecurity focuses on keeping systems from being breached and data from leaking. Digital resilience assumes disruption will happen and asks whether people and organisations can still get information, reach each other, keep essential services running and recover when the network, cloud or power fails. Cybersecurity is part of digital resilience, alongside backup links, offline preparation and drills.
     - q: If subsea cables are cut, will Taiwan lose the internet completely?
       a: Usually not all at once. Taiwan has several international cables plus satellite and microwave backup, so damage to some cables more often means slower connections, unreachable overseas services, or service that comes and goes during repairs. If several cables fail together, outside connectivity could still be severely limited, so households and organisations should prepare offline plans in advance.
+    - q: Can I still call and text during a mobile network throttling drill?
+      a: Yes. The throttling in Taiwan's 2026 Urban Resilience Exercise affected only mobile data; voice calls, SMS, disaster alerts and the 110 and 119 emergency numbers were unaffected, as was Wi-Fi on fixed broadband. Messaging apps such as LINE may not get through while it lasts, so call or text if something is urgent.
     - q: How can a team start building communication resilience?
       a: List the tasks and contact steps that matter most during an outage, then rank four ways to reach each other using the PACE principle (primary, alternate, contingency, emergency), agree on call signs and when to switch, and run a drill. CRC's Digital Go-Bag for Civil Society handbook includes worksheets to fill in and is free to download.
     - q: Is Meshtastic legal in Taiwan, and does it need a licence?

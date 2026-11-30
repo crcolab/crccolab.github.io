@@ -18,6 +18,7 @@ tags:
   - civic tech
   - civic participation
   - Taiwan
+  - internet outage
 ---
 
 > “It is precisely because the internet is so convenient that when it goes down, no one has a backup plan.”

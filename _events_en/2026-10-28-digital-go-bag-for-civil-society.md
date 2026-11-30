@@ -47,6 +47,7 @@ tags:
 - civic tech
 - civic participation
 - Taiwan
+- outage drill
 ---
 
 ![Event poster. A grey band across the top carries, from left to right, a warning icon of a running figure and a broken chain, then the logos of the Friedrich Naumann Foundation For Freedom (Taiwan / Global Innovation Hub), DIGI RESITHON and CRC (Cyborg Resilience Co-lab 賽伯格韌性實驗室). The background is a mountain road in rain and mist, with fallen branches lying across it beneath power lines and a utility pole. Large white text reads “》給公民社會 》的數位防災包”, with “手冊發表 × 通訊演練” in purple and lime below it. A white outlined box reads “2026/12/05(六) 13:00-17:00” and “NPO Hub 二樓（重慶南路三段2號）”.](/assets/2026-OCT-28-digital-go-bag-for-civil-society.jpg){: width="1638" height="2048"}

@@ -54,6 +54,7 @@ tags:
 - civic tech
 - civic participation
 - Taiwan
+- internet outage
 ---
 
 [CRC](/en/)’s [Meichun Lee](/en/team/meichun/) and [CHENG PENG](/en/team/cheng/) have been invited to an event co-hosted by the [Open Culture Foundation (OCF)](https://ocf.tw/){: target="_blank" rel="noopener"}, [ARTICLE 19](https://www.article19.org/){: target="_blank" rel="noopener"} and [DSET](https://dset.tw/){: target="_blank" rel="noopener"}. Meichun Lee joins speakers from the Philippines and South Korea for the Session 2 panel, and CHENG PENG speaks in Session 1 on “Is Hosting in Taiwan Enough? Can Digital Services Stay Up When the Internet Disrupt?” The event details and programme below are as published by the organisers.

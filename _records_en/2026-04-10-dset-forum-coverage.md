@@ -22,6 +22,7 @@ tags:
   - defense resilience
   - whole-of-society resilience
   - Taiwan
+  - wartime internet outage
 ---
 
 <!-- date 2026-04-10 is an estimate; the DSET article did not include a publish date. Placed between the 3/25 forum and the 4/20 Kuma article. -->

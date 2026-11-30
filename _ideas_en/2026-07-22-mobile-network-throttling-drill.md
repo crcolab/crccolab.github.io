@@ -29,6 +29,9 @@ tags:
   - whole-of-society resilience
   - submarine cable
   - undersea cable
+  - mobile network throttling drill
+  - outage drill
+  - internet outage
 about:
   - Digital resilience
   - Disaster preparedness and response

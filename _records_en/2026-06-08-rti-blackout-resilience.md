@@ -16,6 +16,7 @@ tags:
   - civic tech
   - civic participation
   - Taiwan
+  - internet outage
 ---
 
 Special thanks to Rti for its coverage!

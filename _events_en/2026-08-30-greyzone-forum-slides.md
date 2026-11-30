@@ -26,6 +26,8 @@ tags:
   - communication resilience
   - defense resilience
   - Taiwan
+  - internet outage
+  - wartime internet outage
 locale: en-US
 ---
 

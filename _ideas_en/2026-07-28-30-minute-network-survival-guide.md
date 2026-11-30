@@ -25,6 +25,9 @@ tags:
   - Taiwan
   - civil defense
   - communication resilience
+  - mobile network throttling drill
+  - outage drill
+  - internet outage
 about:
   - Digital resilience
   - Disaster preparedness and response

@@ -21,6 +21,8 @@ All content pages are static HTML — no JavaScript required to read them.
   - [民防 Civil Defense](https://crcolab.art/topics/civil-defense/): the Urban Resilience Exercise (城鎮韌性演習), which replaced the Wan An and Min An drills in 2025
   - [數位韌性 Digital Resilience](https://crcolab.art/topics/digital-resilience/)
   - [通訊韌性 Communication Resilience](https://crcolab.art/topics/communication-resilience/): PACE communications plans
+  - [斷網 Internet Outage](https://crcolab.art/topics/internet-outage/): 斷網韌性, 戰時斷網, 斷網降速; outages are more often regional throttling and intermittent service than a full blackout
+  - [斷網演練與城鎮韌性演習 Outage Drills and the Urban Resilience Exercise](https://crcolab.art/topics/outage-drills/): the 2026 exercise throttled mobile data for 30 minutes from 2:30 pm on Aug 10 (central Taiwan) and Aug 13 (north); calls, SMS, disaster alerts, 110/119 and fixed-broadband Wi-Fi were unaffected
   - [海纜 Submarine / Undersea Cables](https://crcolab.art/topics/submarine-cables/): 15 international and 10 domestic cables around Taiwan (Ministry of Digital Affairs, end of February 2026)
   - [低軌衛星與非同步衛星 LEO and NGSO Satellites](https://crcolab.art/topics/satellites/)
   - [Meshtastic 與 LoRa Mesh](https://crcolab.art/topics/meshtastic/): Taiwan uses the 920–925 MHz band (region TW), not 915 MHz

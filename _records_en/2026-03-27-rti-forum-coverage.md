@@ -16,6 +16,7 @@ tags:
   - undersea cable
   - communication resilience
   - Taiwan
+  - internet outage
 ---
 
 Thank you to Rti for its detailed coverage of our event! Here are the key points:

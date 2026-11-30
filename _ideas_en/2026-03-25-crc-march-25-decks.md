@@ -22,6 +22,7 @@ tags:
   - undersea cable
   - communication resilience
   - Taiwan
+  - internet outage
 ---
 
 Original slides and materials published at <https://paulpengtw.github.io/crc-march-25-decks/>.

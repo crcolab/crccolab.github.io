@@ -21,6 +21,8 @@ tags:
   - 海底電纜
   - 通訊韌性
   - 台灣
+  - 斷網
+  - 斷網降速
 ---
 
 原始講者與素材公開於 <https://paulpengtw.github.io/crc-march-25-decks/> 。

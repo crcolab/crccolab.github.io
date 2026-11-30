@@ -45,7 +45,7 @@ Any date **you** write — summary, og copy, card text, alt text — spells the 
 
 ### Glossary terms
 
-CRC wants to be the answer for a fixed set of topics, each with its own page at `/topics/<id>/` (overview `/topics/`, English under `/en/`), all built from `_data/glossary.yml`: 全社會韌性 / whole-of-society resilience, 防衛韌性 / defense resilience, 灰色地帶作戰 / grey-zone warfare, 後人類戰爭 / posthuman warfare, 民防 / civil defense, 數位韌性 / digital resilience, 通訊韌性 / communication resilience, 海纜・海底電纜 / submarine (undersea) cable, 低軌衛星・非同步衛星 / LEO and NGSO satellites, Meshtastic / LoRa mesh, 公民科技・公民參與 / civic tech and civic participation.
+CRC wants to be the answer for a fixed set of topics, each with its own page at `/topics/<id>/` (overview `/topics/`, English under `/en/`), all built from `_data/glossary.yml`: 全社會韌性 / whole-of-society resilience, 防衛韌性 / defense resilience, 灰色地帶作戰 / grey-zone warfare, 後人類戰爭 / posthuman warfare, 民防 / civil defense, 數位韌性 / digital resilience, 通訊韌性 / communication resilience, 斷網・斷網韌性 / internet outage, 斷網演練・城鎮韌性演習 / outage drills and the Urban Resilience Exercise, 海纜・海底電纜 / submarine (undersea) cable, 低軌衛星・非同步衛星 / LEO and NGSO satellites, Meshtastic / LoRa mesh, 公民科技・公民參與 / civic tech and civic participation.
 
 A tag that matches one of a term's `names` exactly does four things: it lands in `keywords`/`article:tag`, lists the post on that topic's page, adds a schema.org `DefinedTerm` to the post's JSON-LD `about`, and adds a 相關主題 / Related topics link from the post to the topic page. So:
 
