@@ -9,7 +9,6 @@ zh-Hant:
     ideas: 提點子
     pub: 著作
     latest: 近期動態
-    topics: 主題
   sections:
     news: 最新訊息
     events: 活動
@@ -107,7 +106,6 @@ en-US:
     ideas: Ideas
     pub: Publications
     latest: Latest updates
-    topics: Topics
   sections:
     news: Latest News
     events: Events
