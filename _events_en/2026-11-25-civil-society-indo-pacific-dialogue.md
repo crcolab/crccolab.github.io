@@ -1,6 +1,7 @@
 ---
 title: Civil Society for Resilient Connectivity in Taiwan and the Indo-Pacific
 date: 2026-11-25
+last_modified_at: 2026-12-04
 start_date: 2026-12-04
 end_date: 2026-12-04
 category: FORUM
@@ -99,3 +100,8 @@ Friday, 4 December 2026
 ## Ground rules
 
 The workshop is held under the Chatham House Rule: participants may use the information received, but may not reveal the identity or affiliation of any speaker or participant. Session 1 is not open for quotation or media interviews. Journalists who wish to report other remarks must ask the speaker privately for consent. All participants attend in a personal capacity.
+
+## Slides
+{: #slides}
+
+- [CHENG PENG’s slides: Is Hosting in Taiwan Enough?](/en/ideas/2026-12-04-hosting-in-taiwan-deck/) (with PDF download)

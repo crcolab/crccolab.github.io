@@ -47,7 +47,7 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
   JSON-LD `associatedMedia`) with optional `download_name` (saved filename) and `download_size`,
   `license` (URL, JSON-LD `license`), `authors` (list of {name, slug} for several JSON-LD
   Person authors; `author` stays the byline text), `fulltext` (an `_includes/` path to Markdown,
-  rendered as a collapsed 閱讀手冊全文 section under the body, so the page carries the PDF's text), plus JSON-LD `about`, `mentions` and `citations` — each a list of
+  rendered as a collapsed 閱讀手冊全文 section under the body, so the page carries the PDF's text; `fulltext_kind: slides` relabels it 閱讀投影片文字 for a deck, and `fulltext_lang` (e.g. `en`) marks its language when it differs from the page's), plus JSON-LD `about`, `mentions` and `citations` — each a list of
   strings or `{name, url}` mappings, entries without a name are dropped; `mentions`
   entries may set `type` (default `Organization`), `citations` entries a `publisher`
   and may use `title` in place of `name`)

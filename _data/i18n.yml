@@ -37,6 +37,7 @@ zh-Hant:
   download_pdf: 下載 PDF
   download_size: "（SIZE）"
   fulltext: 閱讀手冊全文
+  fulltext_slides: 閱讀投影片文字
   event_date_label: 活動
   signup: "報名 DATE活動"
   event_date_format: "YEAR 年MONTH DAY 日"
@@ -134,6 +135,7 @@ en-US:
   download_pdf: Download PDF
   download_size: " (SIZE)"
   fulltext: Read the full text
+  fulltext_slides: Read the slide text
   event_date_label: Event
   signup: "Register for the DATE event"
   event_date_format: "MONTH DAY, YEAR"
