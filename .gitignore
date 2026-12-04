@@ -12,8 +12,6 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
-docs/superpowers/*
-.superpowers/*
 
 # dotenv environment variable files
 .env
@@ -27,7 +25,6 @@ docs/superpowers/*
 
 # Local feature worktrees
 .worktrees/
-=======
 # Jekyll
 _site/
 .jekyll-cache/
@@ -38,3 +35,12 @@ vendor/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Internal files from the private paulpengtw/crccolab-internal repo, linked in by its
+# link.sh. They are symlinks, so no trailing slashes: a pattern ending in / skips them.
+/.agents
+/.claude/skills
+/docs
+/.superpowers
+/.impeccable
+/skills-lock.json

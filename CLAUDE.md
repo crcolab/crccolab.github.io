@@ -108,6 +108,14 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
   lists the terms (hand-written JSON, keep it in step). Bump the overview pages' `last_modified_at`
   when a term changes
 
+## Internal files
+
+Agent skills (including `publish-article`), Superpowers plans and specs, and agent state live in
+the private repo `paulpengtw/crccolab-internal`, not here. Clone it next to this checkout and run
+its `link.sh`, which symlinks `.claude/skills/*`, `.agents/`, `docs/`, `.superpowers/`, `.impeccable/`
+and `skills-lock.json` into place; `.gitignore` keeps them out of this public repo. Commit changes
+to those files in the private repo.
+
 ## Design system (must match across pages)
 
 | Token       | Value       |
