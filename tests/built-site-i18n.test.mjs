@@ -33,7 +33,10 @@ test('built home and section headers retain narrow-viewport reflow rules in both
     assert.match(section, /<header class="topbar">[\s\S]*class="locale-switcher"/);
   }
   assert.match(css, /@media \(max-width:520px\)[\s\S]*\.site-header__latest\{display:none\}/);
-  assert.match(css, /@media \(max-width:360px\)[\s\S]*\.site-header__actions\{[^}]*width:100%/);
+  assert.match(css, /\.site-header__actions\{[^}]*flex:none/);
+  for (const [home, label] of [[zhHome, '選單'], [enHome, 'Menu']]) {
+    assert.match(home, new RegExp(`<button class="site-menu-toggle" type="button" popovertarget="site-nav" aria-label="${label}">`));
+  }
   assert.match(sections, /@media \(max-width:360px\)[\s\S]*\.topbar__home\{[^}]*min-width:var\(--control-min\)/);
 });
 

@@ -1,7 +1,10 @@
 // Cyborg↔cyber glitch scheduler. Port of the pre-redesign cyborg-toggle.js
 // (git 7647d38) adapted to the split-mask wordmark.
 
-const MOTION_QUERY = matchMedia('(prefers-reduced-motion: reduce)');
+import { motionGate } from './motion.js';
+
+// Reduced-motion setting or the visitor's pause-motion toggle.
+const MOTION_QUERY = motionGate(matchMedia('(prefers-reduced-motion: reduce)'));
 
 // Timeline (all in ms). Total sequence = PHASE_1 + SPRAY_IN + HOLD + PHASE_3_STATIC + PHASE_3_FADE = 12000.
 const PHASE_1        = 500;    // opening static blink
@@ -17,6 +20,8 @@ const AUTO_MAX       = 20000;  // auto-fire maximum delay
 // Every scheduleGlitch() instance registers its abort() here so the module-level
 // motion-query listener can cancel all in-flight sequences at once.
 const abortHandles = new Set();
+// ...and its restart(), so sequences resume when motion is allowed again.
+const restartHandles = new Set();
 
 function scheduleGlitch(container, guard){
   let running = false;
@@ -103,13 +108,12 @@ function scheduleGlitch(container, guard){
   container.addEventListener('mouseenter', trigger);
   container.addEventListener('touchstart', trigger, {passive: true});
 
+  restartHandles.add(() => { if(!running && autoTimer === null) schedule(); });
   schedule();
   return abort;
 }
 
 export function initCyborgGlitch(){
-  if(MOTION_QUERY.matches) return;
-
   const heroWord   = document.querySelector('.hero__logotypes .glitch-word');
   const headerWord = document.querySelector('.site-header__brand .glitch-word');
   const heroTitle  = document.querySelector('.hero__title');
@@ -133,8 +137,9 @@ export function initCyborgGlitch(){
     io.observe(heroTitle);
   }
 
-  // React to prefers-reduced-motion flipping mid-session by aborting everything.
-  MOTION_QUERY.addEventListener?.('change', () => {
-    if(MOTION_QUERY.matches) for(const abort of abortHandles) abort();
+  // React to reduced motion or the pause toggle flipping mid-session: abort everything, or resume.
+  MOTION_QUERY.addEventListener('change', () => {
+    const handles = MOTION_QUERY.matches ? abortHandles : restartHandles;
+    for(const handle of handles) handle();
   });
 }

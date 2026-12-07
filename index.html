@@ -29,13 +29,15 @@ permalink: /
   })(window,document,'script','dataLayer','GTM-58VP9F9K');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Restore saved theme before first paint; data-cfasync keeps Cloudflare Rocket Loader from deferring it -->
+  <!-- Before first paint: restore the saved theme and motion pause, and opt into the auto-hiding mobile header; data-cfasync keeps Cloudflare Rocket Loader from deferring it -->
   <script data-cfasync="false">
     try {
       if (localStorage.getItem('crc-theme') === 'purple') {
         document.documentElement.classList.add('theme-purple');
       }
+      if (localStorage.getItem('crc-motion') === 'paused') document.documentElement.classList.add('motion-paused');
     } catch (e) {}
+    document.documentElement.classList.add('header-autohide');
   </script>
 
   <title>Cyborg Resilience Co-lab｜賽伯格韌性實驗室 CRC</title>
@@ -104,6 +106,7 @@ permalink: /
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  {% assign ui = site.data.i18n[page.locale] %}
 
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58VP9F9K"
@@ -141,7 +144,11 @@ permalink: /
         <span class="logotype logotype-en logotype-en--rest" aria-hidden="true"></span>
       </span>
     </a>
-    <nav class="site-nav">
+    <nav class="site-nav" id="site-nav" popover aria-label="{{ ui.navigation.label }}">
+      <div class="site-nav__head">
+        <svg class="crc-mark" viewBox="0 0 385.35 162.34" aria-hidden="true"><use href="#crc-mark"/></svg>
+        <button class="site-menu-toggle site-nav__close" type="button" popovertarget="site-nav" popovertargetaction="hide" aria-label="{{ ui.navigation.close_menu }}" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
       <a href="#about" class="site-nav__link">關於</a>
       <a href="#team" class="site-nav__link">團隊</a>
       <a href="/news/" class="site-nav__link">最新訊息</a>
@@ -152,8 +159,9 @@ permalink: /
     </nav>
     <div class="site-header__actions">
       {% include locale-switcher.html %}
-      <button class="theme-toggle" id="theme-toggle" aria-label="切換淺色／紫色主題" title="切換主題">◐</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="{{ ui.theme.purple }}" title="{{ ui.theme.purple }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="theme-toggle__half" d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
       <a class="crc-btn crc-btn--primary crc-btn--sm site-header__latest" href="#news">近期動態<span class="crc-btn__arrow" aria-hidden="true">↗</span></a>
+      <button class="site-menu-toggle" type="button" popovertarget="site-nav" aria-label="{{ ui.navigation.menu }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M4 12h16M4 17h10"/><rect x="18" y="5" width="4" height="4" rx="1"/><rect x="16" y="15" width="4" height="4" rx="1"/></svg></button>
     </div>
   </header>
 
@@ -205,6 +213,9 @@ permalink: /
           <span class="crc-marquee__item" aria-hidden="true"><span>藝術家 + 黑客 + 數位人權工作者 + 研究者</span><span class="crc-marquee__dot"></span></span>
         </div>
       </div>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="{{ ui.motion.pause }}" title="{{ ui.motion.pause }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="motion-toggle__pause"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></g><path class="motion-toggle__play" d="M8.5 6v12l9.5-6z"/></svg>
+      </button>
     </div>
   </section>
 
@@ -253,7 +264,7 @@ permalink: /
       </div>
 
       <div class="about__cta">
-        <a class="crc-btn crc-btn--ghost crc-btn--md" href="#news">最新訊息<span class="crc-btn__arrow" aria-hidden="true">↗</span></a>
+        <a class="crc-btn crc-btn--ghost crc-btn--md" href="#news">{{ ui.navigation.latest }}<span class="crc-btn__arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -405,14 +416,18 @@ permalink: /
     <div class="container">
       <div class="section__head">
         <h2 class="crc-heading">
-          <span class="crc-heading__zh">最新訊息</span>
+          <span class="crc-heading__zh">{{ ui.navigation.latest }}</span>
         </h2>
       </div>
 
       <div class="news__grid">
+        <div id="news-list" class="news__list"
+             data-api-url="/api/latest.json"
+             data-event-label="活動"
+             data-sections='[{"key":"news","label":"最新訊息","viewAll":"查看全部","href":"/news/"},{"key":"events","label":"活動","viewAll":"查看全部","href":"/events/"},{"key":"records","label":"媒體報導","viewAll":"查看全部","href":"/records/"},{"key":"ideas","label":"提點子","viewAll":"查看全部","href":"/ideas/"},{"key":"pub","label":"著作","viewAll":"查看全部","href":"/pub/"}]'>{% include home-latest.html locale=page.locale %}</div>
+
         <div class="news__aside">
           <div class="crc-card">
-            <span class="crc-card__bar" aria-hidden="true"></span>
             <div class="partner__tags">
               <span class="crc-tag"><span class="crc-tag__node" aria-hidden="true"></span>合作夥伴</span>
             </div>
@@ -433,7 +448,6 @@ permalink: /
           </div>
 
           <div class="crc-card">
-            <span class="crc-card__bar" aria-hidden="true"></span>
             <div class="partner__tags">
               <span class="crc-tag"><span class="crc-tag__node" aria-hidden="true"></span>贊助支持</span>
             </div>
@@ -453,11 +467,6 @@ permalink: /
             </div>
           </div>
         </div>
-
-        <div id="news-list" class="news__list"
-             data-api-url="/api/latest.json"
-             data-event-label="活動"
-             data-sections='[{"key":"news","label":"最新訊息","viewAll":"查看全部","href":"/news/"},{"key":"events","label":"活動","viewAll":"查看全部","href":"/events/"},{"key":"records","label":"媒體報導","viewAll":"查看全部","href":"/records/"},{"key":"ideas","label":"提點子","viewAll":"查看全部","href":"/ideas/"},{"key":"pub","label":"著作","viewAll":"查看全部","href":"/pub/"}]'>{% include home-latest.html locale=page.locale %}</div>
       </div>
     </div>
   </section>
@@ -481,6 +490,8 @@ permalink: /
           <a href="/news/">最新訊息</a>
           <a href="/events/">活動</a>
           <a href="/records/">媒體報導</a>
+          <a href="/ideas/">提點子</a>
+          <a href="/pub/">著作</a>
         </div>
         <div class="footer__col">
           <h4>連結</h4>
@@ -499,7 +510,6 @@ permalink: /
   <script type="module" src="/script.js"></script>
   {% include locale-suggest.html %}
   <script type="module" src="/assets/locale.js"></script>
-  {% assign ui = site.data.i18n[page.locale] %}
   <script src="/assets/consent.js" defer
     data-message="{{ ui.consent.message | escape }}"
     data-accept="{{ ui.consent.accept | escape }}"

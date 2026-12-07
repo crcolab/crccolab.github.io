@@ -1,4 +1,5 @@
 import { initSurveillanceHUD } from './animations/surveillance-hud.js';
+import { PAUSED_CLASS, motionGate, setMotionPaused } from './animations/motion.js';
 
 export function readHomeConfig(container) {
   const apiUrl = container?.dataset.apiUrl || '/api/latest.json';
@@ -42,23 +43,64 @@ export function escapeHtml(str){
 }
 
 // The team reel sits below the fold; with preload="none" nothing downloads until it nears the viewport.
-export function playWhenVisible(video, Observer = globalThis.IntersectionObserver){
+// With a motion gate it also stays on its poster while motion is paused or reduced, and follows the toggle.
+export function playWhenVisible(video, Observer = globalThis.IntersectionObserver, gate = null){
   if(!video) return;
-  const play = () => { video.play().catch(() => {}); };
-  if(typeof Observer !== 'function'){ play(); return; }
+  let near = false;
+  const sync = () => {
+    if(gate?.matches){ video.pause?.(); return; }
+    if(near) video.play().catch(() => {});
+  };
+  gate?.addEventListener('change', sync);
+  if(typeof Observer !== 'function'){ near = true; sync(); return; }
   const observer = new Observer(entries => {
     if(!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
-    play();
+    near = true;
+    sync();
   }, { rootMargin: '400px 0px' });
   observer.observe(video);
+}
+
+function initMotionToggle(){
+  const btn = document.getElementById('motion-toggle');
+  if(!btn) return;
+  const root = document.documentElement;
+  const paint = () => { btn.setAttribute('aria-pressed', String(root.classList.contains(PAUSED_CLASS))); };
+  paint();
+  btn.addEventListener('click', () => {
+    setMotionPaused(!root.classList.contains(PAUSED_CLASS));
+    paint();
+  });
+}
+
+// On narrow screens the header duplicates the hero lockup, so it waits off-screen (CSS, .header-autohide)
+// until the hero title has scrolled away, and hides again back at the top.
+export function revealHeaderPastHero(header, heroTitle, Observer = globalThis.IntersectionObserver){
+  if(!header) return;
+  if(!heroTitle || typeof Observer !== 'function'){ header.classList.toggle('is-revealed', true); return; }
+  new Observer(entries => {
+    const entry = entries[entries.length - 1];
+    header.classList.toggle('is-revealed', !entry.isIntersecting);
+  }).observe(heroTitle);
+}
+
+// The narrow-screen menu is a popover (Escape and outside taps close it natively). Also close it once a
+// destination is chosen, when keyboard focus leaves it, and when the screen widens past the inline nav.
+export function closeMenuOnLeave(menu, wideQuery){
+  if(!menu) return;
+  const close = () => { if(menu.matches(':popover-open')) menu.hidePopover(); };
+  // Let the link's own navigation (an in-page jump) run first: closing in the same task lands it short.
+  menu.addEventListener('click', event => { if(event.target.closest('a')) setTimeout(close); });
+  menu.addEventListener('focusout', event => { if(event.relatedTarget && !menu.contains(event.relatedTarget)) close(); });
+  wideQuery?.addEventListener('change', event => { if(!event.matches) close(); });
 }
 
 function initThemeToggle(){
   const btn = document.getElementById('theme-toggle');
   if(!btn) return;
   const root = document.documentElement;
-  const paint = () => { btn.textContent = root.classList.contains('theme-purple') ? '☀' : '◐'; };
+  const paint = () => { btn.setAttribute('aria-pressed', String(root.classList.contains('theme-purple'))); };
   paint();
   btn.addEventListener('click', () => {
     root.classList.toggle('theme-purple');
@@ -71,8 +113,11 @@ if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     loadNews();
     initSurveillanceHUD();
-    playWhenVisible(document.querySelector('.team__video'));
+    playWhenVisible(document.querySelector('.team__video'), undefined, motionGate(matchMedia('(prefers-reduced-motion: reduce)')));
+    initMotionToggle();
     initThemeToggle();
+    closeMenuOnLeave(document.getElementById('site-nav'), window.matchMedia('(max-width:900px)'));
+    revealHeaderPastHero(document.querySelector('.site-header'), document.querySelector('.hero__title'));
     import('./animations/cyborg-glitch.js').then(({ initCyborgGlitch }) => initCyborgGlitch());
   });
 }

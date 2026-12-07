@@ -1,4 +1,5 @@
 import { MEMBER_IDS, MEMBER_TRACKS } from './team-member-tracks.js';
+import { motionGate } from './motion.js';
 
 const rectIsNormalized = (rect) => (
   rect
@@ -366,7 +367,8 @@ export function initSurveillanceHUD() {
   let externalRequestGeneration = 0;
   let started = false;
   let isPresenting = false;
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Reduced-motion setting or the visitor's pause-motion toggle.
+  const motionQuery = motionGate(window.matchMedia('(prefers-reduced-motion: reduce)'));
   let teaserBag = [];
   let teaserWaitTimer = null;
   let teaserHideTimer = null;
@@ -551,7 +553,7 @@ export function initSurveillanceHUD() {
   function dismissMember() {
     const clearedActiveMember = clearActiveMember();
     if (!clearedActiveMember && !playback.ownsPause()) return;
-    if (!document.hidden) void playback.resumeIfOwned();
+    if (!document.hidden) void playback.resumeIfOwned(!motionQuery.matches);
     scheduleTeaser();
   }
 
@@ -788,7 +790,7 @@ export function initSurveillanceHUD() {
     } else {
       renderAt();
       if (playback.ownsPause()) {
-        void playback.resumeIfOwned();
+        void playback.resumeIfOwned(!motionQuery.matches);
       } else if (isPresenting) {
         requestNextFrame();
         scheduleTeaser();

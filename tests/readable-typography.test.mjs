@@ -332,7 +332,9 @@ test('meaningful shared components consume readable tokens', () => {
 
 test('shared headers reflow at narrow effective viewports without shrinking controls', () => {
   assert.match(css, /@media \(max-width:520px\)\{[\s\S]*?\.site-header\{[^}]*flex-wrap:wrap[^}]*\}[\s\S]*?\.site-header__latest\{display:none\}/);
-  assert.match(css, /@media \(max-width:360px\)\{[\s\S]*?\.site-header\{[^}]*padding-inline:8px[^}]*\}[\s\S]*?\.site-header__actions\{[^}]*width:100%[^}]*\}/);
+  assert.match(css, /@media \(max-width:360px\)\{[\s\S]*?\.site-header\{gap:8px\}/);
+  assert.match(css, /\.site-header__actions\{[^}]*flex:none/, 'header controls wrap to a new row instead of shrinking');
+  assert.match(css, /\.site-menu-toggle\{[^}]*min-width:var\(--control-min\)[^}]*min-height:var\(--control-min\)/);
   assert.match(sections, /@media \(max-width:360px\)\{[\s\S]*?\.topbar__inner\{[^}]*padding-inline:8px[^}]*\}[\s\S]*?\.topbar__home\{[^}]*min-width:var\(--control-min\)[^}]*\}/);
   assert.match(sections, /\.topbar__home,\.locale-switcher a[^}]*min-height:var\(--control-min\)/);
 });
