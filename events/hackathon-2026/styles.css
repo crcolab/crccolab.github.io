@@ -38,7 +38,7 @@ a{color:inherit}
   display:flex; align-items:center; justify-content:space-between; gap:18px;
 }
 .topbar__home{
-  display:inline-flex; align-items:baseline; gap:10px;
+  display:inline-flex; align-items:center; gap:10px; min-height:44px;
   text-decoration:none; color:var(--purple);
   font-weight:700; font-size:18px; letter-spacing:-0.01em;
 }
@@ -46,7 +46,7 @@ a{color:inherit}
 .topbar__back{display:inline-block; transition:transform .18s ease}
 .topbar__crumb{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:12px; color:rgba(26,33,35,.55);
+  font-size:14px; color:rgba(26,33,35,.55);
 }
 .topbar__crumb b{color:var(--purple)}
 @media (max-width:680px){
@@ -67,7 +67,7 @@ a{color:inherit}
 .hero__eyebrow{
   display:inline-flex; align-items:center; gap:10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  font-size:14px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--purple); margin:0 0 18px;
 }
 .hero__eyebrow .blink{
@@ -227,7 +227,7 @@ a{color:inherit}
 .about-grid p{margin:0 0 14px; font-size:16px; line-height:1.7}
 .about-grid p.mono-en{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:13px; opacity:.78; line-height:1.65;
+  font-size:14px; opacity:.78; line-height:1.65;
 }
 .facts{display:grid; gap:14px}
 .fact{
@@ -250,7 +250,7 @@ a{color:inherit}
   color:rgba(26,33,35,.55); margin:0 0 2px;
 }
 .fact .v{font-size:16px; font-weight:600; line-height:1.3}
-.fact .v small{font-weight:400; color:rgba(26,33,35,.6); display:block; font-size:13px}
+.fact .v small{font-weight:400; color:rgba(26,33,35,.6); display:block; font-size:14px}
 
 /* ---------- Day tabs ---------- */
 .day-tabs{
@@ -268,7 +268,7 @@ a{color:inherit}
 }
 .day-tabs button .pill-date{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:14claudpx; opacity:.8;
+  font-size:14px; opacity:.8;
   padding:3px 8px; border-radius:999px;
   background:rgba(255,255,255,.12);
 }
@@ -349,7 +349,7 @@ a{color:inherit}
 }
 .event__title .en{
   display:block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:13px; font-weight:500; color:rgba(26,33,35,.55);
+  font-size:14px; font-weight:500; color:rgba(26,33,35,.55);
   text-transform:none; letter-spacing:0;
   margin-top:6px;
 }
@@ -365,7 +365,7 @@ a{color:inherit}
   display:flex; flex-wrap:wrap; gap:8px 18px;
   margin-top:16px; padding-top:14px;
   border-top:1px dashed rgba(94,23,235,.25);
-  font-size:13px;
+  font-size:14px;
 }
 .event__meta .meta-item{
   display:inline-flex; align-items:center; gap:6px;
@@ -387,12 +387,13 @@ a{color:inherit}
   padding:5px 10px;
   border:1.5px solid rgba(94,23,235,.3);
   border-radius:999px;
-  font-size:12px; font-weight:600;
+  font-size:14px; font-weight:600;
   background:#fff; color:var(--ink);
 }
 .speakers .chip.host{
   background:var(--purple); color:#fff; border-color:var(--purple);
 }
+.speakers .chip small{font-size:1em}
 .speakers .chip.host::before{
   content:"MC"; font-family:ui-monospace,monospace;
   font-size:9px; letter-spacing:.1em;
@@ -453,7 +454,7 @@ a{color:inherit}
 }
 .room__name{font-size:17px; font-weight:600; margin:0 0 2px}
 .room__sub{
-  font-size:12px; opacity:.75;
+  font-size:14px; opacity:.75;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -466,7 +467,7 @@ a{color:inherit}
 .venue__map .addr-zh{font-size:15px; margin:0 0 4px}
 .venue__map .addr-en{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:12px; color:rgba(26,33,35,.6); margin:0 0 14px;
+  font-size:14px; color:rgba(26,33,35,.6); margin:0 0 14px;
 }
 .venue__map iframe{
   width:100%; height:240px; border:0; border-radius:10px; display:block;
@@ -474,7 +475,7 @@ a{color:inherit}
 }
 .venue__map .map-link{
   display:inline-flex; gap:8px; align-items:center;
-  margin-top:12px; font-size:13px; font-weight:600;
+  margin-top:12px; min-height:44px; font-size:14px; font-weight:600;
   color:var(--purple); text-decoration:none;
 }
 .venue__map .map-link:hover{text-decoration:underline}
@@ -499,7 +500,7 @@ a{color:inherit}
 .sponsor-card h4{margin:0; font-size:22px; color:var(--ink)}
 .sponsor-card .en{
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size:12px; color:rgba(26,33,35,.6); margin:0;
+  font-size:14px; color:rgba(26,33,35,.6); margin:0;
 }
 .sponsor-card .placeholder{
   margin-top:auto;
@@ -547,7 +548,7 @@ a{color:inherit}
 .cta-band h3{
   font-size:42px; line-height:1.05; margin:0 0 8px; letter-spacing:-.02em;
 }
-.cta-band p{margin:0; font-family:ui-monospace,monospace; font-size:13px; opacity:.85; letter-spacing:.06em}
+.cta-band p{margin:0; font-family:ui-monospace,monospace; font-size:14px; opacity:.85; letter-spacing:.06em}
 
 /* ---------- Footer ---------- */
 .footer{
@@ -558,7 +559,7 @@ a{color:inherit}
   display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
   align-items:center;
 }
-.footer a{color:inherit; text-decoration:none}
+.footer a{color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:44px}
 .footer a:hover{color:var(--purple)}
 
 /* ---------- Cube row ---------- */
@@ -793,7 +794,7 @@ a{color:inherit}
   .panel-poster__header{flex-direction:column; gap:10px}
   .panel-poster__footer{flex-direction:column; align-items:flex-start}
   .panel-poster__meta-date{font-size:14px}
-  .panel-poster__meta-date .time{font-size:11px}
+  .panel-poster__meta-date .time{font-size:14px}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1160,7 +1161,7 @@ a{color:inherit}
 }
 .offgrid-hosts__label{
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  font-size:13px; color:rgba(26,33,35,.55);
+  font-size:14px; color:rgba(26,33,35,.55);
   white-space:nowrap;
 }
 .offgrid-hosts__group{
@@ -1176,7 +1177,7 @@ a{color:inherit}
 }
 .offgrid-hosts__names{
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  font-size:clamp(12px,1.4vw,15px); font-weight:500;
+  font-size:clamp(14px,1.4vw,15px); font-weight:500;
   color:var(--purple); line-height:1.7;
 }
 

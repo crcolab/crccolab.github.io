@@ -297,6 +297,13 @@ export function createPlaybackLease(video) {
   };
 }
 
+// A tapped team name answers in the HUD, which on phones sits below the six cards: report whether
+// the HUD is cut off by the viewport (or tucked under the fixed header, topInset) so it can be shown.
+export function needsRevealOnPin(rect, viewportHeight, topInset = 0) {
+  if (!rect || !Number.isFinite(viewportHeight) || viewportHeight <= 0) return false;
+  return rect.top < topInset || rect.top + rect.height > viewportHeight;
+}
+
 export function initSurveillanceHUD() {
   const video = document.querySelector('.team__video');
   const hud = video?.closest('.crc-hud');
@@ -949,7 +956,15 @@ export function initSurveillanceHUD() {
       clearPendingExternalRequest();
       syncExternalPressedState();
       requestExternalActivation(id);
+      revealHud();
     });
+  }
+
+  function revealHud() {
+    // html's scroll-padding-top is the fixed header's height
+    const topInset = parseFloat(window.getComputedStyle?.(document.documentElement).scrollPaddingTop) || 0;
+    if (!needsRevealOnPin(hud.getBoundingClientRect(), window.innerHeight, topInset)) return;
+    hud.scrollIntoView?.({ block: 'nearest', behavior: motionQuery.matches ? 'auto' : 'smooth' });
   }
 
   function start() {

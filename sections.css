@@ -25,12 +25,22 @@
 /* ---------- item page ---------- */
 .item{max-width:760px}
 .item__title{font-family:var(--font-body);font-weight:900;
-  font-size:clamp(26px,4vw,40px);line-height:1.3;color:var(--text-primary);margin:14px 0 24px;
-  overflow-wrap:anywhere}
+  font-size:clamp(30px,4vw,40px);line-height:1.3;color:var(--text-primary);margin:14px 0 24px;
+  overflow-wrap:anywhere;text-wrap:balance}
 .item__image{max-width:100%;height:auto;border-radius:var(--radius-lg);margin:0 0 24px}
 .item__body{font-size:var(--fs-body);line-height:1.8;max-width:65ch;color:var(--text-primary)}
 .item__body p,.item__body li,.item__body blockquote{max-width:65ch}
 .item__body p{margin:0 0 1.2em}
+/* pull a word down beside a lone last word (Chrome, Safari); other browsers keep the default wrap */
+.item__body :is(p,li,blockquote){text-wrap:pretty}
+/* heading roles inside a post, one scale on every item page (and its full text): each step at least
+   1.2x the next, h4 set apart from body by weight; more space above a heading than below it */
+.item__body :is(h2,h3,h4){font-weight:700;color:var(--text-primary);letter-spacing:var(--ls-cjk);text-wrap:balance;
+  overflow-wrap:anywhere}
+.item__body h2{font-size:clamp(1.5rem,2.4vw,1.75rem);line-height:1.4;margin:2em 0 .6em}
+.item__body h3{font-size:clamp(1.25rem,1.8vw,1.375rem);line-height:1.45;margin:1.6em 0 .5em}
+.item__body h4{font-size:var(--fs-body);line-height:1.5;margin:1.4em 0 .4em}
+.item__body>:is(h2,h3,h4):first-child{margin-top:0}
 .item__body a{color:var(--crc-purple);overflow-wrap:anywhere;word-break:normal}
 .item__body a.crc-btn{color:var(--_fg);overflow-wrap:normal}
 .item__signup,.item__download{margin:0 0 24px}
@@ -42,11 +52,21 @@
 .item__fulltext>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--crc-purple);min-height:var(--control-min)}
 .item__fulltext>summary:focus-visible{outline:none;box-shadow:var(--ring)}
 .item__fulltext[open]>summary{border-bottom:1px solid var(--ink-100)}
+.item__fulltext-end{margin:0;padding:6px 18px 10px;border-top:1px solid var(--ink-100)}
+.item__fulltext-end a{display:inline-flex;align-items:center;gap:.4em;min-height:var(--control-min);
+  font-weight:700;color:var(--crc-purple);text-decoration:none}
+.item__fulltext-end a:hover{text-decoration:underline;text-underline-offset:3px}
+.item__fulltext-end a:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-sm)}
 .item__fulltext>.item__body{max-width:none;padding:8px 18px 4px}
-.item__fulltext h2{font-size:1.35em;line-height:1.4;margin:1.6em 0 .6em}
-.item__fulltext h3{font-size:1.15em;line-height:1.4;margin:1.4em 0 .5em}
-.item__fulltext h4{font-size:1em;margin:1.2em 0 .4em}
-.item__fulltext table{display:block;overflow-x:auto;border-collapse:collapse;font-size:var(--fs-supporting);margin:0 0 1.4em}
+.item__fulltext table{display:block;overflow-x:auto;border-collapse:collapse;font-size:var(--fs-supporting);margin:0 0 1.4em;
+  /* scroll cue: a soft edge shadow shows only on a side with more table to scroll to (the local
+     covers travel with the content and hide the fixed shadows at either end) */
+  background:
+    linear-gradient(to right,var(--surface-page) 30%,transparent) left/32px 100% no-repeat local,
+    linear-gradient(to left,var(--surface-page) 30%,transparent) right/32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(26,33,35,.2),transparent) left/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(26,33,35,.2),transparent) right/12px 100% no-repeat scroll}
+.item__fulltext table:focus-visible{outline:none;box-shadow:var(--ring)}
 .item__fulltext th,.item__fulltext td{padding:8px 10px;border:1px solid var(--ink-100);text-align:left;vertical-align:top;min-width:6em}
 .item__fulltext th{background:var(--surface-muted)}
 .item__backlink{margin-top:48px;font-family:var(--font-display)}
@@ -91,9 +111,10 @@
 .sections-footer__inner{max-width:1100px;margin:0 auto;padding:22px 24px;
   display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
   font-family:var(--font-display);letter-spacing:.05em;color:var(--text-secondary)}
-.sections-footer__inner nav{display:flex;gap:16px;flex-wrap:wrap}
+.sections-footer__inner nav{display:flex;gap:0 20px;flex-wrap:wrap}
+/* labels start at the box edge so a short one (團隊) lines up under the row above; the box stays 44px */
 .sections-footer__inner a{display:inline-flex;align-items:center;color:var(--crc-purple);text-decoration:none;text-transform:uppercase;
-  min-width:var(--control-min);justify-content:center}
+  min-width:var(--control-min);justify-content:flex-start}
 .sections-footer__inner a:hover{text-decoration:underline}
 
 .topbar__crumb,.sections-footer{font-size:var(--fs-label)}
@@ -108,23 +129,20 @@
 @media (max-width:360px){
   .topbar__inner{padding-inline:8px;gap:8px}
   .topbar__home{min-width:var(--control-min);justify-content:center}
-  .topbar__home span:last-child,.topbar .locale-switcher span{display:none}
+  /* the label leaves the layout but stays the link's accessible name; display:none would leave it nameless */
+  .topbar__home span:last-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .topbar .locale-switcher span{display:none}
   .topbar .locale-switcher{gap:0}
 }
 
-.member-profile__body{padding-block:32px}
-.member-profile__hero{position:relative;aspect-ratio:16/9;max-width:640px;margin-bottom:24px;background:#000;overflow:hidden}
+/* member profile: the item-page shell, title role and shared button and article-list patterns */
+.member-profile__hero{position:relative;aspect-ratio:16/9;max-width:640px;margin-bottom:28px;background:#000;overflow:hidden}
 .member-profile__photo{width:100%;height:100%;object-fit:cover;display:block}
-.member-profile__name{font-family:"Funnel Display",system-ui,sans-serif;font-size:32px;margin:0 0 8px}
-.member-profile__role{font-size:var(--fs-supporting);color:var(--text-secondary);margin:0 0 16px}
-.member-profile__bio-short{font-size:var(--fs-body);line-height:1.6;margin:0 0 24px}
-.member-profile__links{list-style:none;padding:0;margin:0 0 32px;display:flex;flex-wrap:wrap;gap:12px}
-.member-profile__links a{display:inline-flex;align-items:center;min-height:var(--control-min);padding:0 12px;border:1px solid currentColor;border-radius:8px;text-decoration:none;font-size:var(--fs-supporting)}
-.member-profile__long{margin-bottom:32px;line-height:1.7}
-.member-profile__ideas h2{font-family:"Funnel Display",system-ui,sans-serif;font-size:20px;margin:0 0 12px}
-.member-profile__ideas ul{list-style:none;padding:0;margin:0 0 32px}
-.member-profile__ideas li{margin-bottom:8px}
-.member-profile__ideas a{text-decoration:none;color:inherit}
+.item__title.member-profile__name{margin:0 0 6px}
+.member-profile__role{font-size:var(--fs-supporting);color:var(--text-secondary);margin:0 0 20px}
+.member-profile__bio-short{font-size:var(--fs-body);line-height:1.8;max-width:65ch;margin:0 0 24px;text-wrap:pretty}
+.member-profile__links{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:12px}
+.member-profile__long{font-size:var(--fs-body);line-height:1.8;max-width:65ch;margin:24px 0 0}
 
 .team-index__grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .team-index__card a{display:block;padding:16px;border:1px solid rgba(0,0,0,.15);border-radius:var(--radius-lg);text-decoration:none;color:inherit;background:#fff}

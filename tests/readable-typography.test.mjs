@@ -337,6 +337,14 @@ test('shared headers reflow at narrow effective viewports without shrinking cont
   assert.match(css, /\.site-menu-toggle\{[^}]*min-width:var\(--control-min\)[^}]*min-height:var\(--control-min\)/);
   assert.match(sections, /@media \(max-width:360px\)\{[\s\S]*?\.topbar__inner\{[^}]*padding-inline:8px[^}]*\}[\s\S]*?\.topbar__home\{[^}]*min-width:var\(--control-min\)[^}]*\}/);
   assert.match(sections, /\.topbar__home,\.locale-switcher a[^}]*min-height:var\(--control-min\)/);
+  assert.doesNotMatch(sections, /\.topbar__home span:last-child[^{]*\{[^}]*display:none/,
+    'the narrow back link keeps its label as an accessible name');
+  assert.match(sections, /\.topbar__home span:last-child\{[^}]*clip-path:inset\(50%\)/);
+});
+
+test('a long unbroken team member name wraps inside its card instead of widening the page', () => {
+  assert.match(css, /\.team-card__names\{[^}]*max-width:100%/);
+  assert.match(css, /\.team-card__name\{[^}]*overflow-wrap:anywhere/);
 });
 
 test('homepage header brand retains a 44px minimum target height', () => {
@@ -344,7 +352,7 @@ test('homepage header brand retains a 44px minimum target height', () => {
 });
 
 test('section footer links retain 44px minimum target dimensions', () => {
-  assert.match(sections, /\.sections-footer__inner a\{[^}]*min-width:var\(--control-min\)[^}]*justify-content:center/);
+  assert.match(sections, /\.sections-footer__inner a\{[^}]*min-width:var\(--control-min\)[^}]*justify-content:flex-start/);
   assert.match(sections, /\.topbar__home,\.locale-switcher a,\.sections-footer a\{min-height:var\(--control-min\)\}/);
 });
 
@@ -429,4 +437,46 @@ test('no page loads Noto Sans TC as a web font; Chinese text uses system CJK fon
     assert.doesNotMatch(html, /fonts\.googleapis\.com\/css2\?[^"']*Noto\+Sans\+TC/, page);
   }
   assert.match(css, /--font-body:[^;]*"PingFang TC"[^;]*"Microsoft JhengHei"/);
+});
+
+test('narrow homepage header keeps its controls on the first screen and holds back only the brand', () => {
+  assert.doesNotMatch(css, /\.header-autohide \.site-header:not\(\.is-revealed\)[^{]*\{[^}]*transform/,
+    'the header no longer slides off-screen over the hero');
+  assert.match(css, /\.header-autohide \.site-header:not\(\.is-revealed\) \.site-header__brand\{[^}]*visibility:hidden/);
+  assert.match(css, /\.header-autohide \.hero\{padding-top:84px\}/, 'the hero lockup starts below the controls');
+});
+
+test('hackathon page readable text meets the 14px label floor and its links are 44px targets', () => {
+  assert.doesNotMatch(hackathonCss, /font-size:\d+[a-z]+px/, 'no corrupted font-size values');
+  const decorative = /^\.(hud-card|sponsor-card \.placeholder|speakers \.chip\.host::before)/;
+  for (const [, selector, size] of hackathonCss.matchAll(/([^{}]+)\{[^}]*?font-size:(\d+)px/g)) {
+    const name = selector.trim().split('\n').pop().trim();
+    if (decorative.test(name)) continue;
+    assert.ok(Number(size) >= 14, name + ' is ' + size + 'px');
+  }
+  assert.match(hackathonCss, /\.offgrid-hosts__names\{[^}]*font-size:clamp\(14px/);
+  assert.match(hackathonCss, /\.venue__map \.map-link\{[^}]*min-height:44px/);
+  assert.match(hackathonCss, /\.footer a\{[^}]*min-height:44px/);
+  assert.match(hackathonCss, /\.topbar__home\{[^}]*min-height:44px/);
+});
+
+test('post heading roles step down from the title: h1 > h2 > h3 > body at every width', () => {
+  const clampPx = (expr, width) => {
+    const [min, fluid, max] = expr.split(',').map(part => part.trim());
+    const px = value => value.endsWith('rem') ? parseFloat(value) * 16 : value.endsWith('vw') ? parseFloat(value) * width / 100 : parseFloat(value);
+    return Math.min(px(max), Math.max(px(min), px(fluid)));
+  };
+  const size = selector => {
+    const match = sections.match(new RegExp(selector.replace(/[.]/g, '\\.') + '\\{[^}]*font-size:clamp\\(([^)]*)\\)'));
+    assert.ok(match, selector + ' sets a clamp() size');
+    return match[1];
+  };
+  const h1 = size('.item__title'), h2 = size('.item__body h2'), h3 = size('.item__body h3');
+  for (const width of [320, 390, 768, 1024, 1280, 1600]) {
+    const [a, b, c] = [clampPx(h1, width), clampPx(h2, width), clampPx(h3, width)];
+    assert.ok(a / b >= 1.2 && b / c >= 1.2 && c > 18, `at ${width}px: ${a} / ${b} / ${c}`);
+  }
+  assert.match(sections, /\.item__body h4\{font-size:var\(--fs-body\)/);
+  assert.match(sections, /\.item__body h2\{[^}]*margin:2em 0 \.6em/, 'more space above a heading than below');
+  assert.doesNotMatch(sections, /\.item__fulltext h[234]\{/, 'the full text uses the same heading scale');
 });

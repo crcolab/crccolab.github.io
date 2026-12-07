@@ -55,7 +55,7 @@ test('built locale section footers retain 44px link targets', async () => {
   for (const section of [zhSection, enSection]) {
     assert.match(section, /<footer class="sections-footer">[\s\S]*<nav/);
   }
-  assert.match(sections, /\.sections-footer__inner a\{[^}]*min-width:var\(--control-min\)[^}]*justify-content:center/);
+  assert.match(sections, /\.sections-footer__inner a\{[^}]*min-width:var\(--control-min\)[^}]*justify-content:flex-start/);
 });
 
 test('built locale section navigation retains supporting text and standalone targets', async () => {
@@ -878,4 +878,30 @@ test('sign-up buttons name the event date, so they stay true after the event', a
     }
     assert.ok(body.indexOf('crc-btn') > body.length / 4 && body.indexOf('crc-btn') < body.length * 3 / 4, `${page}: the middle button is not near the middle`);
   }
+});
+
+test('a collapsed full text ends with a link back to its summary that also closes it', async () => {
+  const page = await read('_site/pub/cso-gobag/index.html');
+  assert.match(page, /<details class="item__fulltext" id="fulltext">[\s\S]*<p class="item__fulltext-end"><a href="#fulltext" data-fulltext-close>收合全文<span aria-hidden="true">↑<\/span><\/a><\/p><\/details>/);
+  assert.match(page, /\[data-fulltext-close\][\s\S]*details\.open = false/);
+});
+
+test('member profiles use the item-page shell, the post title role and the shared article cards', async () => {
+  const sections = await read('_site/sections.css');
+  for (const path of ['_site/team/cheng/index.html', '_site/en/team/cheng/index.html']) {
+    const page = await read(path);
+    assert.match(page, /<main class="item-page member-profile"><article class="item container">/, path);
+    assert.match(page, /<h1 class="item__title member-profile__name">/, path);
+    assert.match(page, /<a class="crc-btn crc-btn--outline crc-btn--md" href="https:[^"]+" target="_blank" rel="noopener">[^<]+<span class="crc-btn__arrow" aria-hidden="true">↗<\/span><\/a>/, path);
+    assert.match(page, /<section class="topic__articles member-profile__ideas">[\s\S]*?<a class="crc-news crc-news--link"/, path);
+  }
+  assert.doesNotMatch(sections, /member-profile__name\{font-family:"Funnel Display"/, 'CJK names take the body family, not Funnel Display');
+});
+
+test('full-text tables that scroll sideways become keyboard-focusable and show an edge cue', async () => {
+  const sections = await read('_site/sections.css');
+  const page = await read('_site/pub/cso-gobag/index.html');
+  assert.match(page, /addEventListener\('toggle'[\s\S]*table\.scrollWidth > table\.clientWidth \+ 1\) table\.tabIndex = 0/);
+  assert.match(sections, /\.item__fulltext table\{[^}]*no-repeat local[^}]*no-repeat scroll/);
+  assert.match(sections, /\.item__fulltext table:focus-visible\{[^}]*box-shadow:var\(--ring\)/);
 });

@@ -21,6 +21,7 @@ import {
   isValidMemberTrack,
   initSurveillanceHUD,
   mapNormalizedRect,
+  needsRevealOnPin,
 } from '../animations/surveillance-hud.js';
 
 const approx = (actual, expected, epsilon = 1e-9) => {
@@ -909,6 +910,8 @@ const installControllerHarness = ({
 
   return {
     document,
+    window,
+    hud,
     externalControls,
     outside,
     overlay,
@@ -1939,5 +1942,34 @@ test('unexpected playback after pre-paused activation acquires an owned lease', 
     assert.equal(harness.video.playCalls, 1);
   } finally {
     harness.restore();
+  }
+});
+
+test('a pinned name reveals the HUD only when it is cut off or under the header', () => {
+  assert.equal(needsRevealOnPin({ top: 100, height: 200 }, 844, 88), false);
+  assert.equal(needsRevealOnPin({ top: 918, height: 200 }, 844, 88), true, 'below the fold');
+  assert.equal(needsRevealOnPin({ top: 700, height: 200 }, 844, 88), true, 'partly below the fold');
+  assert.equal(needsRevealOnPin({ top: 40, height: 200 }, 844, 88), true, 'under the fixed header');
+  assert.equal(needsRevealOnPin({ top: 918, height: 200 }, undefined), false, 'no viewport, no scroll');
+  assert.equal(needsRevealOnPin(null, 844), false);
+});
+
+test('tapping a team name scrolls an off-screen HUD into view, without smoothing under reduced motion', () => {
+  for (const reducedMotion of [false, true]) {
+    const harness = installControllerHarness({ reducedMotion });
+    const control = harness.externalControls.get('lulu');
+    const calls = [];
+    harness.window.innerHeight = 844;
+    harness.hud.getBoundingClientRect = () => ({ left: 0, top: 918, width: 358, height: 160 });
+    harness.hud.scrollIntoView = (options) => calls.push(options);
+
+    try {
+      control.dispatch('click');
+      assert.deepEqual(calls, [{ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' }]);
+      control.dispatch('click');
+      assert.equal(calls.length, 1, 'unpinning does not scroll');
+    } finally {
+      harness.restore();
+    }
   }
 });
