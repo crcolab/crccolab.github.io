@@ -1,5 +1,6 @@
 ---
-title: "Wandering Daughter’s Warfarring: The Complete Work"
+title: "Wandering Daughter’s Warfarring | Taking the Long Way: 2026 CREATORS Annual Exhibition"
+last_modified_at: 2026-12-13
 date: 2026-11-28
 start_date: 2026-11-28
 end_date: 2026-12-20
@@ -43,7 +44,7 @@ creators:
 - { name: Cheng Peng, slug: cheng }
 - { name: Rosa Kuo, slug: rosa-kuo }
 summary: "After a year of fieldwork and debates on posthuman warfare in C-LAB’s 2026 CREATORS program, CRC opens Wandering Daughter’s Warfarring as a complete exhibition: starting from the wandering daughter, it explores the grey zone between technology and power where AI, drones and digital warfare meet."
-og_title: "Wandering Daughter’s Warfarring, complete · Nov 28 – Dec 20, C-LAB Taipei"
+og_title: "Wandering Daughter’s Warfarring | Taking the Long Way · Nov 28 – Dec 20, C-LAB Taipei"
 og_description: "Now showing in Taking the Long Way: 2026 CREATORS Annual Exhibition. Starting from the wandering daughter, the work explores the grey zone between technology and power where AI, drones and digital warfare meet. Nov 28 – Dec 20, C-LAB C7 Art Space III, Taipei. Free entry, closed Mondays."
 image: /assets/2026-NOV-28-wandering-daughter-c-lab.jpg
 image_width: 2048

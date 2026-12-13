@@ -1,5 +1,6 @@
 ---
-title: 孤娘的無人機藝 完成體
+title: 孤娘的無人機藝｜繞一下：2026 CREATORS 年度展覽
+last_modified_at: 2026-12-13
 date: 2026-11-28
 start_date: 2026-11-28
 end_date: 2026-12-20
@@ -43,7 +44,7 @@ creators:
 - { name: 彭宬, slug: cheng }
 - { name: 郭景晏, slug: rosa-kuo }
 summary: CRC 加入 C-LAB 2026 CREATORS 計畫後，歷經田野、後人類戰爭討論與多階段創作，推出《孤娘的無人機藝》完整概念展覽：從孤娘出發，在 AI、無人機與數位戰爭的交會中，探討科技與權力之間的灰色地帶。
-og_title: 孤娘的無人機藝 完成體・十一月 28 日–十二月 20 日 空總 C-LAB
+og_title: 孤娘的無人機藝｜繞一下・十一月 28 日–十二月 20 日 空總 C-LAB
 og_description: 「繞一下：2026 CREATORS 年度展覽」展出中。從孤娘出發，在 AI、無人機與數位戰爭的交會中，探討科技與權力之間的灰色地帶。十一月 28 日至十二月 20 日，空總 C-LAB C7 通信分隊展演空間，免費入場，週一休館。
 image: /assets/2026-NOV-28-wandering-daughter-c-lab.jpg
 image_width: 2048
