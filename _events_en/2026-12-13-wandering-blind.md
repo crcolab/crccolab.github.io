@@ -1,5 +1,6 @@
 ---
 title: "Neon Genesis Daughters, Wandering Blind"
+last_modified_at: 2026-12-13
 date: 2026-12-13
 start_date: 2026-12-13
 end_date: 2026-12-13

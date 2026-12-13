@@ -1,5 +1,6 @@
 ---
-title: 新世紀姑娘的盲飛日常
+title: 新世紀孤娘的盲飛日常
+last_modified_at: 2026-12-13
 date: 2026-12-13
 start_date: 2026-12-13
 end_date: 2026-12-13
@@ -33,7 +34,7 @@ super_event:
     postal_code: "106"
     country: TW
 summary: 沒談過戀愛的人靠別人的描述想像戀愛，我們也靠新聞與社群想像戰爭。非視覺表演者許家峰來到《繞一下》展場，在《新世紀孤娘》裝置房間裡與觀眾一起盲飛，探索在灰色的日常中，我們究竟在感受什麼。
-og_title: 新世紀姑娘的盲飛日常・十二月 13 日 空總 C-LAB 通信分隊
+og_title: 新世紀孤娘的盲飛日常・十二月 13 日 空總 C-LAB 通信分隊
 og_description: 對於戰爭，我們也像沒談過戀愛的人，只能從別人的描述想像。非視覺表演者許家峰在《新世紀孤娘》裝置房間裡與觀眾一起盲飛。十二月 13 日（日）下午兩點，空總 C-LAB 通信分隊二樓。
 image: /assets/2026-DEC-13-wandering-blind.jpg
 image_width: 1080
@@ -53,7 +54,7 @@ tags:
 - 台灣
 ---
 
-【新世紀姑娘的盲飛日常 Neon Genesis Daughters, Wandering Blind】
+【新世紀孤娘的盲飛日常 Neon Genesis Daughters, Wandering Blind】
 
 你談過戀愛嗎？
 

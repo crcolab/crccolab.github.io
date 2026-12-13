@@ -1,5 +1,6 @@
 ---
 title: "Seething Tech, Cold-Blooded Vengeance: Feminist Workshop in Resilience"
+last_modified_at: 2026-12-13
 date: 2026-12-12
 start_date: 2026-12-12
 end_date: 2026-12-12
@@ -67,7 +68,7 @@ While the team’s [exhibition](/en/events/2026-11-28-wandering-daughter-c-lab/)
 
 *Seething Tech, Cold-Blooded Vengeance: Feminist Workshop in Resilience*
 
-▍Date and time｜Sat 12 Dec 2026, 14:00 – 17:00
+▍Date and time｜Sat 12 Dec 2026, 14:00 – 16:00
 
 ▍Venue｜D2 Multi-function Space, Kong Zong Cultural Base
 
