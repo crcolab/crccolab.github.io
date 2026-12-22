@@ -905,3 +905,23 @@ test('full-text tables that scroll sideways become keyboard-focusable and show a
   assert.match(sections, /\.item__fulltext table\{[^}]*no-repeat local[^}]*no-repeat scroll/);
   assert.match(sections, /\.item__fulltext table:focus-visible\{[^}]*box-shadow:var\(--ring\)/);
 });
+
+test('the network resilience report map is a zh/en pair and links only to pages published here', async () => {
+  const slug = 'pub/net-resil-report-2026/';
+  const zh = await read(`_site/${slug}index.html`);
+  const en = await read(`_site/en/${slug}index.html`);
+  for (const [page, lang, path] of [[zh, 'zh-Hant-TW', slug], [en, 'en', `en/${slug}`]]) {
+    assert.ok(page.includes(`<html lang="${lang}"`), path);
+    assert.ok(page.includes(`<link rel="canonical" href="https://crcolab.art/${path}">`), path);
+    assert.ok(page.includes(`hreflang="zh-Hant" href="https://crcolab.art/${slug}"`), path);
+    assert.ok(page.includes(`hreflang="en-US" href="https://crcolab.art/en/${slug}"`), path);
+    assert.doesNotMatch(page, /href="(?:\.\.\/|report|section-|solutions|glossary|trees-text|walk)/, path);
+    for (const [, asset] of page.matchAll(/(?:href|src|data-surface-data)="((?:\/pub\/net-resil-report-2026\/)?assets\/[^"]+)"/g)) {
+      await read(`_site/${asset.startsWith('/') ? asset.slice(1) : slug + asset}`);
+    }
+  }
+  assert.match(zh, /data-intro-scroll="main-page">前往地圖 [\s\S]*?<\/a>\s*<a class="i-btn" href="https:\/\/crcolab\.art\/pub\/net-resil-report-2026\/pdf">閱讀報告全文<\/a>/);
+  const data = await read(`_site/${slug}assets/surface-data.zh-TW.json`);
+  assert.doesNotMatch(data, /§|\.html/);
+  assert.equal(Object.keys(JSON.parse(data).leafPreviews).length, 27);
+});

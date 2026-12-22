@@ -1,526 +1,180 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-TW" data-surface-data="assets/surface-data.zh-TW.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How does your digital service’s internet resilience stand in Taiwan?｜CRC</title>
-  <meta name="description" content="Hosted on the island, a digital service still fails to load as shipped, because its names, certificates, clocks and embedded files answer from abroad. A dependency map of 13 top events over 26 shared dependencies, traced through 50% Degradation, Global Cutoff and Island Partition.">
+  <title>海纜受損時，有機會讓數位服務還能通嗎？｜CRC</title>
+  <meta name="description" content="就算把服務託管在島內，出廠預設狀態下依然載入失敗。因為網域名稱、憑證、時鐘與內嵌檔案，全都由境外回應。依賴地圖以 13 個頂端事件、26 項共同依賴，呈現 50% 降載、與國際斷纜、島內彼此斷聯三個斷網嚴重程度下的狀態。">
   <link rel="canonical" href="https://crcolab.art/pub/net-resil-report-2026/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://crcolab.art/pub/net-resil-report-2026/">
+  <link rel="alternate" hreflang="en-US" href="https://crcolab.art/en/pub/net-resil-report-2026/">
+  <link rel="alternate" hreflang="x-default" href="https://crcolab.art/pub/net-resil-report-2026/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Cyborg Resilience Co-lab">
   <meta property="og:site_name" content="Cyborg Resilience Co-lab">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crcolab.art/pub/net-resil-report-2026/">
-  <meta property="og:title" content="How does your digital service’s internet resilience stand in Taiwan?｜Cyborg Resilience Co-lab">
-  <meta property="og:description" content="主機落地，萬事OK？海纜受損時，有機會讓數位服務還能通嗎？">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="海纜受損時，有機會讓數位服務還能通嗎？｜Cyborg Resilience Co-lab">
+  <meta property="og:description" content="就算把服務託管在島內，出廠預設狀態下依然載入失敗。因為網域名稱、憑證、時鐘與內嵌檔案，全都由境外回應。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://crcolab.art/assets/2026-NOV-25-net-resil-report-2026.jpg">
-  <meta property="og:image:alt" content="強化台灣數位服務的網路韌性 — How does your digital service’s internet resilience stand in Taiwan? With the CRC logo, on a purple lattice.">
+  <meta property="og:image:alt" content="紫色格紋上的標題「強化台灣數位服務的網路韌性」與英文副標 How does your digital service’s internet resilience stand in Taiwan?，附 CRC 標誌。">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How does your digital service’s internet resilience stand in Taiwan?｜Cyborg Resilience Co-lab">
-  <meta name="twitter:description" content="主機落地，萬事OK？海纜受損時，有機會讓數位服務還能通嗎？">
+  <meta name="twitter:title" content="海纜受損時，有機會讓數位服務還能通嗎？｜Cyborg Resilience Co-lab">
+  <meta name="twitter:description" content="就算把服務託管在島內，出廠預設狀態下依然載入失敗。因為網域名稱、憑證、時鐘與內嵌檔案，全都由境外回應。">
   <meta name="twitter:image" content="https://crcolab.art/assets/2026-NOV-25-net-resil-report-2026.jpg">
-  <meta name="twitter:image:alt" content="強化台灣數位服務的網路韌性 — How does your digital service’s internet resilience stand in Taiwan? With the CRC logo, on a purple lattice.">
-  <link rel="stylesheet" href="assets/reader.css">
+  <meta name="twitter:image:alt" content="紫色格紋上的標題「強化台灣數位服務的網路韌性」與英文副標 How does your digital service’s internet resilience stand in Taiwan?，附 CRC 標誌。">
+  <link rel="stylesheet" href="assets/reader.zh-TW.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
   <style>
-    body {
-      background: var(--color-paper);
-      color: var(--color-ink);
-      min-height: 100vh;
-    }
-    .mock-page {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 72px 80px;
-      box-sizing: border-box;
-    }
-
-    /* ── Header ──────────────────────────────────────────────────────── */
-    .mock-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: 56px;
-      background: var(--color-paper);
-      border-bottom: 1px solid var(--color-rule);
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      padding: 0 72px;
-      max-width: 1440px;
-      margin: 0 auto;
-      box-sizing: border-box;
-    }
-    .mock-header-brand {
-      font: 600 14px/1 var(--font-display);
-      color: var(--color-ink);
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .mock-header-nav {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .mock-header-nav a {
-      font: 13px/1 var(--font-body);
-      color: var(--color-muted);
-      text-decoration: none;
-    }
-    .mock-header-nav a[aria-current="page"] {
-      color: var(--color-ink);
-      font-weight: 600;
-    }
-    /* Narrow screens: let the header wrap instead of breaking link text
-       into one letter per line (seen at 390 px, 2026-11-13). */
-    .mock-header a { white-space: nowrap; }
-    @media (max-width: 720px) {
-      .mock-header {
-        height: auto;
-        min-height: 56px;
-        flex-wrap: wrap;
-        gap: 8px 16px;
-        padding: 12px 16px;
+    body{background:var(--color-paper);color:var(--color-ink);min-height:100vh}
+    .mock-page{max-width:1440px;margin:0 auto;padding:0 72px 80px;box-sizing:border-box}
+    /* Hero */
+    .mock-hero{position:relative;padding:26px 0 50px}
+    .mock-hero h2{font:600 clamp(22px,2.4vw,36px)/1.2 var(--font-display);margin:0;min-height:calc(2 * 1.2em);display:flex;align-items:flex-end;text-wrap:balance;overflow-wrap:anywhere}
+    /* Shared panel */
+    .panel{background:var(--color-paper-2);border-radius:24px;box-shadow:0 2px 12px color-mix(in oklch,var(--color-ink) 7%,transparent);padding:16px;box-sizing:border-box}
+    /* Map wrapper */
+    .map-wrapper{position:relative;overflow-wrap:anywhere}
+    /* Main desk */
+    .mock-desk{position:relative;display:flex;flex-direction:row;align-items:flex-start;gap:48px;margin-bottom:28px}
+    /* Capabilities */
+    .cap-col{width:200px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+    .cap-card-large{background:var(--color-ink);color:var(--color-paper);font:600 15px/1.4 var(--font-display);border-radius:9px;padding:16px 14px;box-sizing:border-box}
+    #cap-col-active{display:block;width:100%;text-align:left;border:0;transition:background .15s}
+    button#cap-col-active:hover{background:color-mix(in oklch,var(--color-ink) 84%,var(--color-paper))}
+    .cap-card-small{display:block;background:var(--color-paper);color:var(--color-ink);border:1px solid var(--color-ink);border-radius:9px;padding:9px 12px;font:600 12px/1.3 var(--font-display);text-decoration:none;box-sizing:border-box;cursor:pointer;transition:background .15s}
+    .cap-card-small:hover{background:var(--color-paper-2)}
+    .cap-card-large--idle{background:transparent;color:var(--color-ink);border:1px solid var(--color-ink);display:block;width:100%;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+    .cap-card-large--idle:hover{background:var(--color-paper-2)}
+    .events-panel .cap-card-large--idle:hover{border-color:var(--color-accent)}
+    /* Events */
+    .events-panel{width:280px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+    .event-1a{background:var(--color-selected);border:2px solid var(--color-accent);border-radius:10px;overflow:hidden}
+    .here-bar{display:block;font:700 9px/1.2 var(--font-display);letter-spacing:.07em;text-transform:uppercase;color:var(--color-paper);background:var(--color-accent);padding:6px 14px}
+    :lang(zh) .event-1a .here-bar{font-size:12px;line-height:1;letter-spacing:normal;text-transform:none;padding:5.4px 14px}
+    .event-1a-body{padding:16px 14px 14px}
+    .event-1a-title{font:600 20px/1.3 var(--font-display);margin:0 0 14px}
+    .event-1a-gate{font:600 12px/1 var(--font-body);color:var(--color-muted);margin:0}
+    .small-events-group{background:var(--color-paper);border:1px solid var(--color-rule);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .sm-event-card{background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:7px;padding:8px 10px;cursor:pointer;transition:border-color .12s}
+    .sm-event-card:hover{border-color:var(--color-accent)}
+    .sm-event-name{font:600 11px/1.35 var(--font-display);margin:0 0 4px}
+    .sm-event-gate{font:11px/1 var(--font-body);color:var(--color-muted);margin:0}
+    /* Children */
+    .children-panel{width:296px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+    .child-card{background:var(--color-paper);border:1px solid var(--color-rule);border-radius:8px;padding:12px 13px;min-height:58px;display:flex;align-items:center;box-sizing:border-box;cursor:pointer;transition:border-color .12s}
+    .child-card:hover{border-color:var(--color-accent)}
+    .child-name{font:600 12px/1.35 var(--font-display);margin:0}
+    .child-card--opened{border:2px solid var(--color-accent)}
+    .child-card--leaf-selected{background:var(--color-selected);border-color:var(--color-accent)}
+    /* Opened gate */
+    .th-group{width:196px;flex-shrink:0;align-self:flex-start;background:var(--color-paper);border:1px solid var(--color-rule);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+    .th-child-card{background:var(--color-paper-2);border:1px solid var(--color-rule);border-radius:7px;padding:8px 10px;min-height:46px;display:flex;align-items:center;cursor:pointer;transition:border-color .12s}
+    .th-child-card:hover{border-color:var(--color-accent)}
+    .th-child-card--leaf-selected{background:var(--color-selected);border-color:var(--color-accent)}
+    .th-child-card--band-opened{border:2px solid var(--color-accent)}
+    .th-child-name{font:600 11px/1.35 var(--font-display);margin:0}
+    /* Band */
+    .base-trees-band{background:var(--color-paper-2);border-radius:16px;box-shadow:0 2px 8px color-mix(in oklch,var(--color-ink) 5%,transparent);padding:16px 20px 20px;margin-bottom:28px;display:flex;gap:20px;align-items:flex-start}
+    .base-trees-label{font:600 11px/1.3 var(--font-display);color:var(--color-muted);white-space:nowrap;padding-top:14px;flex-shrink:0}
+    .base-trees-row{flex:1;display:flex;gap:20px;align-items:flex-start}
+    .base-tree-col{flex:1;display:flex;flex-direction:column;gap:8px}
+    .base-tree-card{background:var(--color-paper);border:1px solid var(--color-rule);border-radius:8px;padding:11px 13px;font:600 13px/1.35 var(--font-display);box-sizing:border-box}
+    .base-tree-card--opened{border:2px solid var(--color-accent);background:var(--color-selected)}
+    .base-tree-child{background:var(--color-paper);border:1px solid var(--color-rule);border-radius:6px;padding:7px 10px;font:600 11px/1.35 var(--font-display);box-sizing:border-box;margin-left:20px;cursor:pointer;transition:border-color .12s}
+    .base-tree-child:hover{border-color:var(--color-accent)}
+    .base-tree-child--leaf-selected{background:var(--color-selected);border-color:var(--color-accent)}
+    .base-tree-child--opened{border:2px solid var(--color-accent)}
+    .base-tree-col--off>*{opacity:.45}
+    .base-tree-col--off .base-tree-child{cursor:default;border-color:var(--color-rule)}
+    /* Reading pane */
+    .reading-pane{position:static;max-height:none;overflow:visible;border:0;border-top:1px solid var(--color-rule);padding:20px 0 0}
+    .pane-dock{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:10px 40px;box-sizing:border-box}
+    .pane-id{display:flex;flex-direction:column;gap:4px;flex:1 1 400px;max-width:760px}
+    .pane-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+    .pane-main{display:flex;flex-direction:column;gap:10px;min-width:240px}
+    .pane-heading{font:600 20px/1.3 var(--font-display);margin:0;text-wrap:balance;overflow-wrap:anywhere}
+    .pane-action{display:inline-block;font:600 13px/1.3 var(--font-body);color:var(--color-accent);text-decoration:none}
+    .pane-stratum{font:600 10px/1.2 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted);margin:0}
+    .pane-rungs{display:flex;gap:8px;flex-wrap:wrap}
+    .pane-rung-link{font:12px/1 var(--font-body);color:var(--color-accent);text-decoration:none;border:1px solid var(--color-accent);border-radius:4px;padding:3px 8px;white-space:nowrap}
+    .pane-body{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 40px;padding-bottom:64px}
+    /* Feedback: beside the dependency's text, opens a prefilled GitHub issue */
+    .pane-issue{flex:0 1 260px;margin:16px 0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 18px;border:1px solid var(--color-rule);border-radius:10px;background:var(--color-surface)}
+    .pane-issue p{font:14px/1.5 var(--font-body);color:var(--color-muted);margin:0}
+    .pane-issue a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--color-ink);border-radius:99px;font:600 13px/1 var(--font-display);color:var(--color-ink);text-decoration:none}
+    .pane-issue a:hover{border-color:var(--color-accent);color:var(--color-accent)}
+    .pane-issue a:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+    @media (max-width:1100px){.pane-issue{margin-left:0}}
+    .pane-preview{font:14px/1.6 var(--font-body);color:var(--color-muted);margin:16px 0 0;max-width:640px}
+    .pane-preview p{margin:0 0 .75em}
+    .pane-preview a,.map-note a{color:var(--color-accent)}
+    .out{display:inline;margin-left:.15em;vertical-align:-.05em}
+    @media (min-width: 769px){
+      .reading-pane--docked{position:sticky;top:auto;bottom:0;z-index:20;margin-inline:-72px;padding:0;border-top:0;container:map-dock / scroll-state}
+      .reading-pane--docked .pane-dock{background:var(--color-paper);border-top:1px solid var(--color-rule);box-shadow:0 -10px 24px -12px color-mix(in oklch,var(--color-ink) 28%,transparent);padding:14px 72px 16px;max-height:30vh;overflow-y:auto}
+      .reading-pane--docked .pane-heading{font-size:22px}
+      .reading-pane--docked .pane-links{position:sticky;bottom:0;background:var(--color-paper)}
+      @container map-dock scroll-state(stuck: none){
+        .reading-pane--docked .pane-dock{box-shadow:none}
       }
-      .mock-header-nav { flex-wrap: wrap; gap: 8px 16px; }
     }
-
-    /* ── Hero ────────────────────────────────────────────────────────── */
-    .mock-hero {
-      padding: 32px 0 24px;
+    /* Levels (owner, 2026-11-25) */
+    .lv{position:absolute;right:0;bottom:12px;display:flex;align-items:center;gap:12px;font:13px/1 var(--font-body)}
+    .lv-seg{display:flex;height:30px;box-sizing:border-box;border:1px solid var(--color-ink);border-radius:var(--radius-control)}
+    .lv-seg label{display:flex;align-items:center;padding:0 10px;cursor:pointer;white-space:nowrap;transition:background .15s}
+    .lv-seg label:first-child{border-radius:5px 0 0 5px}
+    .lv-seg label:last-child{border-radius:0 5px 5px 0}
+    .lv-seg label+label{border-left:1px solid var(--color-ink)}
+    .lv-seg label:hover,.lv select:hover{background:var(--color-paper-2)}
+    .lv-seg input{position:absolute;opacity:0;pointer-events:none}
+    .lv-seg label:has(:checked){background:var(--color-ink);color:var(--color-paper)}
+    .lv-seg label:has(:focus-visible),.lv :is(select,button):focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+    .lv select{font:12px/1 var(--font-body);color:var(--color-ink);background:var(--color-paper);border:1px solid var(--color-ink);border-radius:var(--radius-control);height:30px;padding:0 8px;cursor:pointer;transition:background .15s}
+    .lv button{font:inherit;color:var(--color-muted);background:none;border:0;padding:8px 0;text-decoration:underline var(--color-rule);text-underline-offset:3px;cursor:pointer}
+    .lv button:hover{color:var(--color-ink)}
+    .st{display:flex;align-items:center;gap:5px;height:14px;margin-top:5px;font:10.5px/14px var(--font-body);color:var(--color-muted);white-space:nowrap}
+    .st svg,.pane-st svg{flex:none;width:11px;height:11px;color:var(--color-ink)}
+    [data-s=L] svg{color:var(--color-status-lost)}
+    :is([data-s=D],[data-s=C],[data-s=P]) svg{color:var(--color-status-degraded)}
+    :is([data-s=NS],[data-s=EA]) svg{color:var(--color-muted)}
+    .st code,.pane-st code,.pane-def code{font:.92em var(--font-mono)}
+    .st2{height:28px;margin-top:8px;font:10.5px/14px var(--font-body);color:var(--color-muted)}
+    .g-row{display:flex;align-items:center;justify-content:space-between;gap:8px;height:14px}
+    .st2 .st,.g-row .st{margin:0}
+    .lv-off{opacity:.45}
+    .lv-fade :is(.st,.st2,.pane-lv,.pane-def){animation:map-vt-in var(--dur-micro) var(--ease-out)}
+    .lv-fade .lv-off{animation:lv-off var(--dur-micro) var(--ease-out)}
+    @keyframes lv-off{
+      from{opacity:1}
     }
-    .mock-hero h2 {
-      font: 600 clamp(22px, 2.4vw, 36px)/1.2 var(--font-display);
-      margin: 0 0 8px;
-    }
-
-    /* ── Shared panel ────────────────────────────────────────────────── */
-    .panel {
-      background: var(--color-paper-2);
-      border-radius: 24px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-      padding: 16px;
-      box-sizing: border-box;
-    }
-
-    /* ── Map wrapper — SVG lives here, spans map + band ─────────────── */
-    .map-wrapper {
-      position: relative;
-    }
-
-    /* ── Main desk ───────────────────────────────────────────────────── */
-    .mock-desk {
-      position: relative;
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 48px;
-      margin-bottom: 28px;
-    }
-
-    /* ── Capability column (leftmost) ────────────────────────────────── */
-    .cap-col {
-      width: 200px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* Large solid-ink capability card (active) */
-    .cap-card-large {
-      background: var(--color-ink);
-      color: var(--color-paper);
-      font: 600 15px/1.4 var(--font-display);
-      border-radius: 9px;
-      padding: 16px 14px;
-      box-sizing: border-box;
-    }
-
-    /* Small outlined capability cards (inactive, clickable) */
-    .cap-card-small {
-      display: block;
-      background: var(--color-paper);
-      color: var(--color-ink);
-      border: 1px solid var(--color-ink);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font: 600 12px/1.3 var(--font-display);
-      text-decoration: none;
-      box-sizing: border-box;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .cap-card-small:hover {
-      background: var(--color-paper-2);
-    }
-
-    /* Idle large capability card — same shape as .cap-card-large, plain background */
-    .cap-card-large--idle {
-      background: transparent;
-      color: var(--color-ink);
-      border: 1px solid var(--color-ink);
-      display: block;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .cap-card-large--idle:hover {
-      background: var(--color-paper-2);
-    }
-
-    /* ── Events panel (2nd column) ───────────────────────────────────── */
-    .events-panel {
-      width: 280px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Selected top event LARGE card */
-    .event-1a {
-      background: var(--color-selected);
-      border: 2px solid var(--color-accent);
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-    }
-    .event-1a::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 16px;
-      background: var(--color-accent);
-      opacity: 0;
-      pointer-events: none;
-      z-index: -1;
-      animation: breathe 1.8s cubic-bezier(0.4,0,0.2,1) infinite;
-    }
-    @keyframes breathe {
-      0%,100% { opacity: 0; }
-      50%      { opacity: 0.22; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .event-1a::after { animation: none; opacity: 0; }
-    }
-    .here-bar {
-      display: block;
-      font: 700 9px/1.2 var(--font-display);
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      color: #fff;
-      background: var(--color-accent);
-      padding: 6px 14px;
-    }
-    .event-1a-body {
-      padding: 16px 14px 22px;
-    }
-    .event-1a-title {
-      font: 600 20px/1.3 var(--font-display);
-      margin: 0 0 14px;
-    }
-    .event-1a-gate {
-      font: 600 12px/1 var(--font-body);
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* Sibling events small group */
-    .small-events-group {
-      background: var(--color-paper);
-      border: 1px solid var(--color-rule);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sm-event-card {
-      background: var(--color-paper-2);
-      border: 1px solid var(--color-rule);
-      border-radius: 7px;
-      padding: 8px 10px;
-      cursor: pointer;
-      transition: border-color 0.12s;
-    }
-    .sm-event-card:hover {
-      border-color: var(--color-accent);
-    }
-    .sm-event-name {
-      font: 600 11px/1.35 var(--font-display);
-      margin: 0 0 4px;
-    }
-    .sm-event-gate {
-      font: 11px/1 var(--font-body);
-      color: var(--color-muted);
-      margin: 0;
-    }
-
-    /* ── Children panel (3rd column) ─────────────────────────────────── */
-    .children-panel {
-      width: 296px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .child-card {
-      background: var(--color-paper);
-      border: 1px solid var(--color-rule);
-      border-radius: 8px;
-      padding: 12px 13px;
-      min-height: 58px;
-      display: flex;
-      align-items: center;
-      box-sizing: border-box;
-      cursor: pointer;
-      transition: border-color 0.12s;
-    }
-    .child-card:hover {
-      border-color: var(--color-accent);
-    }
-    .child-name {
-      font: 600 12px/1.35 var(--font-display);
-      margin: 0;
-    }
-    .child-card--opened {
-      border: 2px solid var(--color-accent);
-    }
-    .child-card--leaf-selected {
-      background: var(--color-selected);
-      border-color: var(--color-accent);
-    }
-    /* ── Opened-gate sub-group (4th column) ──────────────────────────── */
-    .th-group {
-      width: 196px;
-      flex-shrink: 0;
-      align-self: flex-start;
-      background: var(--color-paper);
-      border: 1px solid var(--color-rule);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-sizing: border-box;
-    }
-    .th-child-card {
-      background: var(--color-paper-2);
-      border: 1px solid var(--color-rule);
-      border-radius: 7px;
-      padding: 8px 10px;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      transition: border-color 0.12s;
-    }
-    .th-child-card:hover {
-      border-color: var(--color-accent);
-    }
-    .th-child-card--leaf-selected {
-      background: var(--color-selected);
-      border-color: var(--color-accent);
-    }
-    .th-child-card--band-opened {
-      border: 2px solid var(--color-accent);
-    }
-    .th-child-name {
-      font: 600 11px/1.35 var(--font-display);
-      margin: 0;
-    }
-
-    /* ── Shared base trees band ──────────────────────────────────────── */
-    .base-trees-band {
-      background: var(--color-paper-2);
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      padding: 16px 20px 20px;
-      margin-bottom: 28px;
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-    }
-    .base-trees-label {
-      font: 600 11px/1.3 var(--font-display);
-      color: var(--color-muted);
-      white-space: nowrap;
-      padding-top: 14px;
-      flex-shrink: 0;
-    }
-    .base-trees-row {
-      flex: 1;
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-    }
-    .base-tree-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .base-tree-card {
-      background: var(--color-paper);
-      border: 1px solid var(--color-rule);
-      border-radius: 8px;
-      padding: 11px 13px;
-      font: 600 13px/1.35 var(--font-display);
-      box-sizing: border-box;
-    }
-    .base-tree-card--opened {
-      border: 2px solid var(--color-accent);
-      background: var(--color-selected);
-    }
-    .base-tree-child {
-      background: var(--color-paper);
-      border: 1px solid var(--color-rule);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font: 600 11px/1.35 var(--font-display);
-      box-sizing: border-box;
-      margin-left: 20px;
-      cursor: pointer;
-      transition: border-color 0.12s;
-    }
-    .base-tree-child:hover {
-      border-color: var(--color-accent);
-    }
-    .base-tree-child--leaf-selected {
-      background: var(--color-selected);
-      border-color: var(--color-accent);
-    }
-
-    /* ── Reading pane — full width below map ─────────────────────────── */
-    .reading-pane {
-      border-top: 1px solid var(--color-rule);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: row;
-      gap: 48px;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      padding-bottom: 64px;
-    }
-    .pane-main {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 240px;
-    }
-    .pane-heading {
-      font: 600 20px/1.3 var(--font-display);
-      margin: 0;
-    }
-    .pane-action {
-      display: inline-block;
-      font: 600 13px/1 var(--font-body);
-      color: var(--color-accent);
-      text-decoration: none;
-    }
-    .pane-stratum {
-      font: 600 10px/1.2 var(--font-display);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--color-muted);
-      margin: 0;
-    }
-    .pane-rungs {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .pane-rung-link {
-      font: 12px/1 var(--font-body);
-      color: var(--color-accent);
-      text-decoration: none;
-      border: 1px solid var(--color-accent);
-      border-radius: 4px;
-      padding: 3px 8px;
-    }
-    .pane-preview {
-      font: 14px/1.6 var(--font-body);
-      color: var(--color-muted);
-      margin: 8px 0 0;
-      max-width: 640px;
-    }
-    .pane-preview p { margin: 0 0 0.75em; }
-    .pane-preview a { color: var(--color-accent); }
-    /* Feedback: a side column in the reading pane that opens a prefilled GitHub issue (2026-11-27). */
-    .pane-issue {
-      flex: 0 1 260px;
-      margin-left: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 16px 18px;
-      border: 1px solid var(--color-rule);
-      border-radius: 10px;
-      background: var(--color-surface);
-    }
-    .pane-issue p {
-      font: 14px/1.5 var(--font-body);
-      color: var(--color-muted);
-      margin: 0;
-    }
-    .pane-issue a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid var(--color-ink);
-      border-radius: 99px;
-      font: 600 13px/1 var(--font-display);
-      color: var(--color-ink);
-      text-decoration: none;
-    }
-    .pane-issue a:hover { border-color: var(--color-accent); color: var(--color-accent); }
-    .pane-issue a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-    /* Once it wraps below the dependency, it starts at the left edge with the text. */
-    @media (max-width: 1100px) { .pane-issue { margin-left: 0; } }
-
-    /* Loading state (legacy, unused — skeleton replaces it) */
-    /* ── Loading skeleton layout ─────────────────────────────────────── */
-    .skel-page {
-      padding-top: 32px;
-    }
-    /* Hero title bar */
-    .skel-hero {
-      margin-bottom: 24px;
-    }
-    /* Map-shaped skeleton desk: mirrors .mock-desk layout */
-    .skel-desk {
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 48px;
-      margin-bottom: 28px;
-    }
-    .skel-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    /* Reading-pane skeleton */
-    .skel-pane {
-      border-top: 1px solid var(--color-rule);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .pane-st{display:flex;align-items:center;gap:6px;margin:4px 0 0;font:600 14px/1.3 var(--font-body)}
+    .pane-st span{font-weight:400;color:var(--color-muted)}
+    .pane-q{display:block;quotes:'“' '”';font:italic 14px/1.5 var(--font-body);margin:6px 0 0;max-width:760px}
+    .pane-note,.pane-def{font:13px/1.5 var(--font-body);color:var(--color-muted);margin:6px 0 0;max-width:760px}
+    .pane-def{margin-top:16px}
+    /* Quiet empty slots */
+    .slot{background:transparent;border:1px dashed var(--color-rule);border-radius:8px;box-sizing:border-box}
+    /* In place of the map: no scripts, or its data did not load */
+    .map-note{padding:48px 0;max-width:60ch;font:16px/1.6 var(--font-body)}
+    .map-note h2{font:600 22px/1.3 var(--font-display);margin:0 0 8px}
+    .map-note p{margin:0 0 16px}
+    .map-note-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+    /* Loading skeleton */
+    .skel-page{padding-top:32px}
+    .skel-hero{margin-bottom:24px}
+    .skel-desk{display:flex;flex-direction:row;align-items:flex-start;gap:48px;margin-bottom:28px}
+    .skel-col{display:flex;flex-direction:column;gap:8px}
+    .skel-pane{border-top:1px solid var(--color-rule);padding-top:20px;display:flex;flex-direction:column;gap:10px}
     /* Map intro */
-    .intro{max-width:1440px;margin:0 auto;padding:0 72px;box-sizing:border-box}
+    .intro{position:relative;max-width:1440px;margin:0 auto;padding:0 72px;box-sizing:border-box}
+    .i-lang{position:absolute;top:20px;right:72px;margin:0;font:15px/1.5 var(--font-body)}
+    @media (max-width:720px){.i-lang{right:20px}}
     .intro a{color:var(--color-ink);text-decoration-color:var(--color-accent);text-underline-offset:3px}
     .intro a:hover,.i-link:hover{color:var(--color-accent)}
     .intro h2{font:600 clamp(28px,3vw,44px)/1.12 var(--font-display);text-wrap:balance;margin:0 0 24px;max-width:22ch}
@@ -579,7 +233,6 @@
     .m-pane{border-top:1px solid var(--color-rule);padding-top:12px}
     .m-pt{font:600 18px/1.2 var(--font-display);margin:0 0 6px}
     .m-px{font:13px/1.55 var(--font-body);color:var(--color-muted);margin:0 0 12px}
-    .m-rung{display:inline-block;margin:0 4px 6px 0;font:12px/1 var(--font-body);color:var(--color-accent);border:1px solid;border-radius:4px;padding:3px 8px}
     .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--color-accent);color:var(--color-paper);font:600 12px/1 var(--font-display);flex-shrink:0}
     .mc>.num{position:absolute;top:-11px;right:-11px}
     .m-try{position:absolute;right:32px;bottom:22px;font:var(--text-small)/1 var(--font-body);color:var(--color-accent)}
@@ -587,36 +240,76 @@
     .i-steps li{display:grid;grid-template-columns:22px 1fr;column-gap:12px;align-content:start}
     .i-steps h3{font-size:17px;margin:0 0 6px}
     .i-steps p{font:15px/1.55 var(--font-body);margin:0;grid-column:2}
-    #main-page{scroll-margin-top:56px}
-    @media (max-width:720px){.intro{padding:0 20px}.i-sec{padding:56px 0}.i-open,.i-levels,.mini,.i-steps{grid-template-columns:1fr;min-height:0}}
+    #main-page{scroll-margin-top:56px;overflow-anchor:none}
+    @media (max-width:720px){
+      .intro{padding:0 20px}
+      .i-sec{padding:56px 0}
+      .i-open,.i-levels,.mini,.i-steps{grid-template-columns:1fr;min-height:0}
+    }
+    /* Map motion */
+    :root[data-map-surface]::view-transition-old(root),:root[data-map-surface]::view-transition-new(root){animation:none}
+    :root[data-map-surface]::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+    :root[data-map-surface]::view-transition-old(*),:root[data-map-surface]::view-transition-new(*){height:100%;object-fit:none;object-position:left top;overflow:clip}
+    :root[data-map-surface]::view-transition-old(*.map-panel),:root[data-map-surface]::view-transition-new(*.map-panel){object-fit:fill}
+    :root[data-map-surface]::view-transition-group(*.map-panel){z-index:1}
+    :root[data-map-surface]::view-transition-group(*.map-card){z-index:2}
+    :root[data-map-surface]::view-transition-group(map-lines){z-index:3;animation:none}
+    :root[data-map-surface]::view-transition-group(map-dock){z-index:4}
+    :root[data-map-surface]::view-transition-old(*.map-card){animation:none;opacity:0}
+    :root[data-map-surface]::view-transition-new(*.map-card){animation:none}
+    :root[data-map-surface]::view-transition-new(*):only-child{animation:map-vt-in 180ms cubic-bezier(.16,1,.3,1) both}
+    :root[data-map-surface]::view-transition-old(*):only-child{opacity:1;animation:map-vt-out 90ms cubic-bezier(.2,0,0,1) both}
+    :root[data-map-surface]::view-transition-old(map-lines){animation:map-vt-out 120ms cubic-bezier(.4,0,1,1) both}
+    :root[data-map-surface]::view-transition-new(map-lines){animation:map-vt-in 200ms cubic-bezier(.16,1,.3,1) 200ms both}
+    :root[data-map-surface]::view-transition-new(map-dock):only-child{animation:map-vt-dock-in 320ms cubic-bezier(.16,1,.3,1) both}
+    :root[data-map-surface]::view-transition-old(map-dock):only-child{animation:map-vt-dock-out 200ms cubic-bezier(.4,0,1,1) both}
+    @keyframes map-vt-in{
+      from{opacity:0}
+    }
+    @keyframes map-vt-out{
+      to{opacity:0}
+    }
+    @keyframes map-vt-dock-in{
+      from{transform:translateY(100%)}
+    }
+    @keyframes map-vt-dock-out{
+      to{transform:translateY(100%)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      :root[data-map-surface]::view-transition-group(*){animation-duration:0s}
+      :root[data-map-surface]::view-transition-new(map-dock):only-child{animation:map-vt-in 160ms both}
+      :root[data-map-surface]::view-transition-old(map-dock):only-child{animation:map-vt-out 120ms both}
+    }
   </style>
 </head>
 <body><span id="cap-reach-and-communicate" class="source-alias" tabindex="-1"></span><span id="cap-store-and-retrieve-data" class="source-alias" tabindex="-1"></span><span id="cap-authenticate-and-transact" class="source-alias" tabindex="-1"></span><span id="cap-operate-and-deploy" class="source-alias" tabindex="-1"></span>
 
-<!-- map-intro:start · An introduction above the map (2026-11-25). Report claims are the report's own
-     sentences, each linked to its section; the step names come from the Dec 4 deck "Is Hosting in
-     Taiwan Enough?". The title is the owner's (2026-11-25). No section signs (§) on this page. -->
+<!-- The zh-TW index of the network resilience report's reader (network-resilience-report, 2026-12-23), ported
+     by hand: no reader header or Help layer, and no links to report pages that are not published here (they are
+     plain text). No section signs (§) on this page. The English page is /en/pub/net-resil-report-2026/. -->
 <div class="intro" id="intro">
+  <p class="i-lang"><a href="/en/pub/net-resil-report-2026/" hreflang="en-US" lang="en">English</a></p>
   <section class="i-open" aria-labelledby="intro-title">
     <div>
-      <h1 class="i-title" id="intro-title">How does your digital service’s internet resilience stand in Taiwan?</h1>
-      <p class="i-lead">Hosted on the island, it still fails to load as shipped, because its names, certificates, clocks and embedded files answer from abroad.</p>
+      <h1 class="i-title" id="intro-title">海纜受損時，有機會讓數位服務還能通嗎？</h1>
+      <p class="i-lead">就算把服務託管在島內，出廠預設狀態下依然載入失敗。因為網域名稱、憑證、時鐘與內嵌檔案，全都由境外回應。</p>
       <p class="i-row">
-        <a class="i-btn" href="#main-page" data-intro-scroll="main-page">Go to the map <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
-        <a href="#intro-read" data-intro-scroll="intro-read">How to read the map</a>
+        <a class="i-btn" href="#main-page" data-intro-scroll="main-page">前往地圖 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+        <a class="i-btn" href="https://crcolab.art/pub/net-resil-report-2026/pdf">閱讀報告全文</a>
+        <a href="#intro-read" data-intro-scroll="intro-read">如何閱讀地圖</a>
       </p>
       <div class="i-cred">
-        <p class="i-row"><span class="i-muted">Supported by</span><a href="https://twnic.tw/"><img src="assets/logos/twnic-logo.svg" alt="TWNIC"></a></p>
-        <p class="i-row"><span class="i-muted">Presented by</span><a href="https://crcolab.art/"><img src="assets/logos/crc-logo-black.svg" alt="Cyborg Resilience Co-lab"></a><a href="https://openfun.tw/"><img src="assets/logos/openfun-logo-black.svg" alt="OpenFun"></a></p>
+        <p class="i-row"><span class="i-muted">支持單位</span><a href="https://twnic.tw/"><img src="assets/logos/twnic-logo.svg" alt="TWNIC"></a></p>
+        <p class="i-row"><span class="i-muted">發布單位</span><a href="https://crcolab.art/"><img src="assets/logos/crc-logo-black.svg" alt="Cyborg Resilience Co-lab"></a><a href="https://openfun.tw/"><img src="assets/logos/openfun-logo-black.svg" alt="OpenFun"></a></p>
       </div>
     </div>
-    <figure class="sig" id="intro-sig" aria-label="A service hosted in Taiwan with four dependencies that answer from abroad: DNS resolution, TLS/PKI and trust, Time holds, and CDN and third-party embeds. At Global Cutoff each is cut at the coast.">
+    <figure class="sig" id="intro-sig" aria-label="託管在台灣的服務，有四項由境外回應的依賴：DNS 解析、TLS/PKI 與信任、時間維持，以及 CDN 與第三方嵌入內容。與國際斷纜時，每一項都在海岸線被切斷。">
       <svg viewBox="0 0 620 420" aria-hidden="true">
         <rect class="sea" x="340" y="0" width="280" height="420" rx="0"/>
         <line class="coast" x1="340" y1="0" x2="340" y2="420"/>
-        <text class="t-sub" x="16" y="408">Taiwan</text>
-        <text class="t-sub" x="604" y="408" text-anchor="end">Abroad</text>
-        <text class="t-lab lvl" x="604" y="26" text-anchor="end">Global Cutoff</text>
+        <text class="t-sub" x="16" y="408">台灣</text>
+        <text class="t-sub" x="604" y="408" text-anchor="end">境外</text>
+        <text class="t-lab lvl" x="604" y="26" text-anchor="end">與國際斷纜</text>
 
         <path class="ln" style="--i:0" pathLength="1" d="M 72 210 C 170 210, 170 72, 250 72 H 340"/>
         <path class="ln" style="--i:1" pathLength="1" d="M 72 210 C 170 210, 170 164, 250 164 H 340"/>
@@ -635,28 +328,28 @@
         <rect class="cut" style="--i:2" x="335" y="241" width="10" height="30" rx="3"/>
         <rect class="cut" style="--i:3" x="335" y="333" width="10" height="30" rx="3"/>
 
-        <text class="t-name" x="358" y="58">DNS resolution</text>
-        <text class="t-sub" x="358" y="96">names</text>
-        <text class="t-name" x="358" y="150">TLS/PKI and trust</text>
-        <text class="t-sub" x="358" y="188">certificates</text>
-        <text class="t-name" x="358" y="242">⇒ Time holds</text>
-        <text class="t-sub" x="358" y="280">clocks</text>
-        <text class="t-name" x="358" y="334">CDN and third-party embeds</text>
-        <text class="t-sub" x="358" y="372">embedded files</text>
+        <text class="t-name" x="358" y="58">DNS 解析</text>
+        <text class="t-sub" x="358" y="96">網域名稱</text>
+        <text class="t-name" x="358" y="150">TLS/PKI 與信任</text>
+        <text class="t-sub" x="358" y="188">憑證</text>
+        <text class="t-name" x="358" y="242">⇒ 時間維持</text>
+        <text class="t-sub" x="358" y="280">時鐘</text>
+        <text class="t-name" x="358" y="334">CDN 與第三方嵌入內容</text>
+        <text class="t-sub" x="358" y="372">內嵌檔案</text>
 
         <circle class="hub" cx="60" cy="210" r="13"/>
-        <text class="t-lab" x="20" y="252">Your service</text>
-        <text class="t-sub" x="20" y="272">hosted in Taiwan</text>
+        <text class="t-lab" x="20" y="252">你的服務</text>
+        <text class="t-sub" x="20" y="272">託管在台灣</text>
       </svg>
     </figure>
   </section>
 
   <section class="i-sec" aria-labelledby="intro-links">
-    <h2 id="intro-links">The island’s links out break every year</h2>
-    <p class="i-p">At the end of February 2026, 15 international and 10 domestic submarine cables served Taiwan. Over the past four years, cables within 24 nautical miles of Taiwan suffered seven to eight incidents a year on average. A cable repair takes weeks to months, because the repair waits for a ship: about 32 days for an international cable and about 110 days for a domestic cable.</p>
-    <p class="i-src">From Cables, landing stations, and power, after a MODA press release of April 7, 2026 and 李又如, Open Culture Foundation, September 8, 2026.</p>
+    <h2 id="intro-links">台灣的連外線路每年都在斷</h2>
+    <p class="i-p">截至 2026 年 2 月底，服務台灣的海纜有 15 條國際海纜與 10 條國內海纜。過去四年，台灣周遭 24 海浬內的海纜平均每年發生 7 至 8 起事故。海纜修復需要數週到數個月，因為工程得等修纜船到位：國際海纜約 32 天，國內海纜約 110 天。</p>
+    <p class="i-src">出自〈海纜、登陸站與電力〉，依據數位發展部 2026 年 4 月 7 日新聞稿，以及開放文化基金會李又如（2026 年 9 月 8 日）。</p>
 
-    <p class="i-p" style="margin-top:48px">The report defines three disruption levels by their effect, not their cause. The three levels form an escalation ladder: each level includes every effect of the level below it. The report anchors its analysis on 50% Degradation. The disruption ladder</p>
+    <p class="i-p" style="margin-top:48px">本報告依影響而非成因，定義三個斷網嚴重程度。這三級構成升級階梯：每個斷網嚴重程度都包含其下方斷網嚴重程度的所有影響。本報告以 50% 降載為分析錨點。</p>
     <ol class="i-levels">
       <li>
         <svg viewBox="0 0 260 150" aria-hidden="true">
@@ -666,12 +359,12 @@
           <path class="ln" d="M 50 36 H 160"/><path class="ln" d="M 50 114 H 160"/>
           <path class="ln" stroke-width="2" d="M 160 36 H 246"/><path class="ln" stroke-width="2" d="M 160 114 H 246"/>
           <circle class="stn" cx="50" cy="36" r="6"/><circle class="stn" cx="50" cy="114" r="6"/>
-          <text class="t-sub" x="4" y="40">North</text><text class="t-sub" x="4" y="118">South</text>
-          <text class="t-sub" x="254" y="144" text-anchor="end">Abroad</text>
+          <text class="t-sub" x="4" y="40">北部</text><text class="t-sub" x="4" y="118">南部</text>
+          <text class="t-sub" x="254" y="144" text-anchor="end">境外</text>
         </svg>
-        <h3>50% Degradation</h3>
-        <p>The island loses approximately 50% of its foreign-routed bandwidth, the bandwidth that connects it to the global internet.</p>
-        <p class="i-muted">Looks like a brownout (slow, lossy service).</p>
+        <h3>50% 降載</h3>
+        <p>全島喪失約 50% 的連外頻寬，也就是台灣通往全球網際網路的頻寬。</p>
+        <p class="i-muted">看起來像服務水準降低（服務緩慢且伴隨封包遺失）。</p>
       </li>
       <li>
         <svg viewBox="0 0 260 150" aria-hidden="true">
@@ -682,12 +375,12 @@
           <path class="dead" d="M 166 36 H 246"/><path class="dead" d="M 166 114 H 246"/>
           <rect class="cut" x="155" y="24" width="10" height="24" rx="2"/><rect class="cut" x="155" y="102" width="10" height="24" rx="2"/>
           <circle class="stn" cx="50" cy="36" r="6"/><circle class="stn" cx="50" cy="114" r="6"/>
-          <text class="t-sub" x="4" y="40">North</text><text class="t-sub" x="4" y="118">South</text>
-          <text class="t-sub" x="254" y="144" text-anchor="end">Abroad</text>
+          <text class="t-sub" x="4" y="40">北部</text><text class="t-sub" x="4" y="118">南部</text>
+          <text class="t-sub" x="254" y="144" text-anchor="end">境外</text>
         </svg>
-        <h3>Global Cutoff</h3>
-        <p>Takes the conditions of 50% Degradation and removes the remaining foreign-routed bandwidth.</p>
-        <p class="i-muted">Looks like a hard edge (international traffic stops outright).</p>
+        <h3>與國際斷纜</h3>
+        <p>延續 50% 降載的條件，讓剩餘連外頻寬全數歸零。</p>
+        <p class="i-muted">看起來像國際連線斷光光（國際流量全面中止）。</p>
       </li>
       <li>
         <svg viewBox="0 0 260 150" aria-hidden="true">
@@ -699,93 +392,93 @@
           <path class="dead" d="M 166 36 H 246"/><path class="dead" d="M 166 114 H 246"/>
           <rect class="cut" x="155" y="24" width="10" height="24" rx="2"/><rect class="cut" x="155" y="102" width="10" height="24" rx="2"/>
           <circle class="stn" cx="50" cy="36" r="6"/><circle class="stn" cx="50" cy="114" r="6"/>
-          <text class="t-sub" x="4" y="40">North</text><text class="t-sub" x="4" y="118">South</text>
-          <text class="t-sub" x="254" y="144" text-anchor="end">Abroad</text>
+          <text class="t-sub" x="4" y="40">北部</text><text class="t-sub" x="4" y="118">南部</text>
+          <text class="t-sub" x="254" y="144" text-anchor="end">境外</text>
         </svg>
-        <h3>Island Partition</h3>
-        <p>Adds the loss of north–south connectivity inside Taiwan to that total global loss.</p>
-        <p class="i-muted">Looks like a split between north and south.</p>
+        <h3>島內彼此斷聯</h3>
+        <p>在連外盡失之上，再疊加台灣南北向連線中斷。</p>
+        <p class="i-muted">看起來像島內無法彼此連線。</p>
       </li>
     </ol>
   </section>
 
   <section class="i-sec" id="intro-read" aria-labelledby="intro-read-title">
-    <h2 id="intro-read-title">What does my service sit on?</h2>
-    <p class="i-p">The map below answers that with four fault trees, one per capability, holding 13 top events over 26 shared dependencies. A fault tree is a diagram of the faults that can cause one failure.</p>
+    <h2 id="intro-read-title">我的服務架在什麼上面？</h2>
+    <p class="i-p">下方地圖用四張故障樹回答這個問題：每項能力各一張，包含 13 個頂端事件，建立在 26 項共同依賴之上。故障樹用來圖解哪些故障會釀成單一失效。</p>
 
-    <a class="mini" href="./?cap=cap-reach-and-communicate&amp;at=event-1a-your-users-load-your-service&amp;leaf=occ-1a-your-users-load-your-service-dns-resolution" aria-label="Open this example on the map: Reach and communicate, Your users load your service, DNS resolution">
+    <a class="mini" href="./?cap=cap-reach-and-communicate&amp;at=event-1a-your-users-load-your-service&amp;leaf=occ-1a-your-users-load-your-service-dns-resolution" aria-label="在地圖上開啟這個範例：觸及與通訊、使用者能載入你的服務、DNS 解析">
       <div class="mc">
         <span class="num" aria-hidden="true">1</span>
-        <div class="m-cap on">Reach and communicate</div>
-        <div class="m-cap">Store and retrieve data</div>
-        <div class="m-cap">Authenticate and transact</div>
-        <div class="m-cap">Operate and deploy</div>
+        <div class="m-cap on">觸及與通訊</div>
+        <div class="m-cap">儲存與取用資料</div>
+        <div class="m-cap">驗證與交易</div>
+        <div class="m-cap">維運與部署</div>
       </div>
       <div class="mc">
         <span class="num" aria-hidden="true">2</span>
         <div class="m-ev">
-          <span class="here-bar">You are here</span>
-          <div class="m-evt">Your users load your service</div>
+          <span class="here-bar">你在這裡</span>
+          <div class="m-evt">使用者能載入你的服務</div>
           <div class="m-gate"><span class="num" aria-hidden="true">3</span>AND</div>
         </div>
       </div>
       <div class="mc">
         <span class="num" aria-hidden="true">4</span>
-        <div class="m-ch">Delivery path</div>
-        <div class="m-ch">⇒ Time holds (certificate validity)</div>
-        <div class="m-ch">Access networks and address translation</div>
-        <div class="m-ch on">DNS resolution</div>
-        <div class="m-ch">TLS/PKI and trust</div>
-        <div class="m-ch">CDN and third-party embeds (render-critical assets)</div>
-        <div class="m-ch">Geo and media licensing (location and media features)</div>
+        <div class="m-ch">傳遞路徑</div>
+        <div class="m-ch">⇒ 時間維持（憑證有效性）</div>
+        <div class="m-ch">接取網路與位址轉換</div>
+        <div class="m-ch on">DNS 解析</div>
+        <div class="m-ch">TLS/PKI 與信任</div>
+        <div class="m-ch">CDN 與第三方嵌入內容（呈現關鍵資源）</div>
+        <div class="m-ch">地理與媒體授權（位置與媒體功能）</div>
       </div>
       <div class="mc">
         <div class="m-pane">
-          <p class="m-pt">DNS resolution</p>
-          <p class="m-px">When name resolution fails, three top events fail with it: Your users load your service, Your cloud-hosted data is readable and writable, and Online checkout approves.</p>
+          <p class="m-pt">DNS 解析</p>
+          <p class="m-px">一旦名稱解析失效，三個頂端事件會跟著失效：「使用者能載入你的服務」、「你託管於雲端的資料可讀寫」，以及「線上結帳獲得核准」。</p>
         </div>
       </div>
-      <span class="m-try">Open this example on the map →</span>
+      <span class="m-try">在地圖上開啟這個範例 →</span>
     </a>
 
     <ol class="i-steps">
-      <li><span class="num" aria-hidden="true">1</span><div><h3>Pick a capability</h3></div><p>The map starts from four: reach and communicate, store and retrieve data, authenticate and transact, operate and deploy.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><div><h3>Pick a top event</h3></div><p>A top event is a capability that the users or the team of a service need.</p></li>
-      <li><span class="num" aria-hidden="true">3</span><div><h3>Read its gate</h3></div><p>Below the top event, a gate states whether every child must hold (<code>AND</code>) or any one child suffices (<code>OR</code>).</p></li>
-      <li><span class="num" aria-hidden="true">4</span><div><h3>Open a dependency</h3></div><p>A leaf names one shared dependency and points to the section that grounds it. Three base trees recur under every capability. They are drawn once and referenced with ⇒.</p></li>
+      <li><span class="num" aria-hidden="true">1</span><div><h3>選擇一項能力</h3></div><p>地圖從四項能力出發：觸及與通訊、儲存與取用資料、驗證與交易、維運與部署。</p></li>
+      <li><span class="num" aria-hidden="true">2</span><div><h3>選擇一個頂端事件</h3></div><p>頂端事件代表服務使用者或團隊所需的能力。</p></li>
+      <li><span class="num" aria-hidden="true">3</span><div><h3>判讀它的閘</h3></div><p>在頂端事件下方，閘會標明必須所有子節點都成立（<code>AND</code>），或是任一子節點成立即可（<code>OR</code>）。</p></li>
+      <li><span class="num" aria-hidden="true">4</span><div><h3>開啟一項依賴</h3></div><p>葉節點標示一項共同依賴，並指向作為依據的章節。三張基礎樹在每項能力下都會重複出現；它們只繪製一次，並以 ⇒ 參照。</p></li>
     </ol>
 
     <div class="i-row" style="margin-top:0">
-      <a class="i-btn" href="#main-page" data-intro-scroll="main-page">Start from a capability <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+      <a class="i-btn" href="#main-page" data-intro-scroll="main-page">從一項能力開始 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
     </div>
   </section>
 </div>
-<!-- map-intro:end -->
 
-<!-- Page wrapper -->
 <main class="mock-page" id="main-page">
-  <!-- Loading skeleton: replaces the old text "Loading dependency map…" -->
-  <div class="skel-page" id="loading-skel" aria-busy="true" aria-label="Loading dependency map">
-    <!-- Hero title bar -->
+
+  <noscript><style>#loading-skel{display:none}</style><p class="map-note">依賴地圖需要 JavaScript。</p></noscript>
+
+  <div class="skel-page" id="loading-skel" aria-busy="true" aria-label="正在載入依賴地圖">
+
     <div class="skel-hero">
       <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:32px;width:320px;max-width:80%;"></div>
     </div>
-    <!-- Map desk skeleton -->
+
     <div class="skel-desk">
-      <!-- Capability column: 4 blocks -->
+
       <div class="skel-col" style="width:200px;flex-shrink:0;">
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:56px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:40px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:40px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:40px;"></div>
       </div>
-      <!-- Events column: one large card + two small -->
+
       <div class="skel-col" style="width:280px;flex-shrink:0;">
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:110px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:52px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:52px;"></div>
       </div>
-      <!-- Conditions column: ~6 condition-card-sized blocks -->
+
       <div class="skel-col" style="width:296px;flex-shrink:0;">
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:58px;"></div>
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:58px;"></div>
@@ -795,7 +488,7 @@
         <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:58px;"></div>
       </div>
     </div>
-    <!-- Reading pane skeleton -->
+
     <div class="skel-pane">
       <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:24px;width:260px;max-width:60%;"></div>
       <div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:16px;width:480px;max-width:90%;"></div>
@@ -808,8 +501,9 @@
 <script>
 (function () {
 'use strict';
-if (/\/index\.html$/.test(location.pathname)) {
-  history.replaceState(history.state, '', location.pathname.replace(/\/index\.html$/, '/') + location.search + location.hash);
+// The address bar never shows index.html: /pub/…/index.html reads as /pub/…/.
+function cleanPath() {
+  return location.pathname.replace(/\/index\.html$/, '/');
 }
 
 // ── Constants ──────────────────────────────────────────────────────────────
@@ -817,15 +511,15 @@ var ACCENT = 'var(--color-accent)';
 var INK    = 'var(--color-ink)';
 var NS     = 'http://www.w3.org/2000/svg';
 
-var STRATUM_LABELS = { P: 'Physical', N: 'Network', A: 'Application infrastructure', H: 'Human-organizational' };
+var STRATUM_LABELS = {"P":"實體","N":"網路","A":"應用基礎設施","H":"人與組織"};
 
 // ── Data / state ───────────────────────────────────────────────────────────
 var DATA = null;           // surface-data.json
-var GATES_BY_ID = {};      // { gateId: gate }
-var CAPS_BY_ID  = {};      // { capId: cap }
+var GATES_BY_ID = Object.create(null);  // { gateId: gate } (no prototype: ids come from URLs)
+var CAPS_BY_ID  = Object.create(null);  // { capId: cap }
 var STATE = { capId: null, at: [], leafOccId: null };
 
-var IDLE_TITLE = "Start from one digital service’s capability to find its dependencies under network disruption";
+var IDLE_TITLE = "從一項數位服務的能力出發，找出它在網路中斷時的依賴";
 
 // ── URL state helpers ──────────────────────────────────────────────────────
 // The map keeps its place in the history entry ({ map: "cap=…&at=…&leaf=…" }), not in the
@@ -837,20 +531,34 @@ function mapSearch() {
   if (hs && typeof hs.map === 'string') return '?' + hs.map;
   return location.search;
 }
-// The address bar never shows index.html: /pub/…/index.html reads as /pub/…/.
-function cleanPath() {
-  return location.pathname.replace(/\/index\.html$/, '/');
-}
 function writeState(qs, push) {
   history[push ? 'pushState' : 'replaceState']({ map: qs }, '', cleanPath() + location.hash);
 }
 
 function parseState() {
+  return parseSearch(mapSearch());
+}
+
+// A query (?cap=…&at=…&leaf=…&lvl=…&pos=…) from the address bar, the history entry or a map link
+// in the reading pane, read the same way. The level and posture ride along as given; unknown values
+// are dropped by canonicalState().
+function parseSearch(search) {
+  var s = parsePlace(search);
+  var params = new URLSearchParams(search);
+  if (params.get('lvl')) s.lvl = params.get('lvl');
+  if (params.get('pos')) s.pos = params.get('pos');
+  return s;
+}
+
+// The place part of a query. Ids the current data does not know are dropped first, so a stale
+// link degrades to the nearest place instead of the first capability.
+function parsePlace(search) {
   if (!DATA) return { capId: null, at: [], leafOccId: null };
-  var params = new URLSearchParams(mapSearch());
+  var params = new URLSearchParams(search);
   var rawCap = params.get('cap');
-  var rawAt  = (params.get('at') || '').split(',').filter(Boolean);
+  var rawAt  = (params.get('at') || '').split(',').filter(function (id) { return !!GATES_BY_ID[id]; });
   var rawLeaf = params.get('leaf') || null;
+  if (rawLeaf && !leafParent(rawLeaf)) rawLeaf = null;
 
   // Resolve capability
   var cap = rawCap && CAPS_BY_ID[rawCap]
@@ -890,13 +598,14 @@ function parseState() {
     : cap.events[0];
 
   // Rest of at-path
-  var rest = rawAt.slice(1).filter(function(id) { return !!GATES_BY_ID[id]; });
+  var rest = rawAt.slice(1);
   var at = eventId ? [eventId].concat(rest) : [];
 
-  // Handle bare base-tree deep link: ?at=base-b1-... (rawAt[0] is a base tree, not an event)
+  // Handle bare base-tree deep link: ?at=base-b1-... (rawAt[0] is a base tree, or a gate inside
+  // one, not an event); canonicalState() routes it through a ⇒ card.
   if (rawAt.length >= 1 && rawAt[0] && at[1] === undefined) {
     var rawAt0Gate = GATES_BY_ID[rawAt[0]];
-    if (rawAt0Gate && rawAt0Gate.base && cap.events.indexOf(rawAt[0]) < 0) {
+    if (rawAt0Gate && (rawAt0Gate.base || BASE_OF[rawAt[0]]) && cap.events.indexOf(rawAt[0]) < 0) {
       at = [at[0], rawAt[0]];
     }
   }
@@ -933,7 +642,14 @@ function stateToParams(s) {
   if (s.capId) p.set('cap', s.capId);
   if (s.at && s.at.length) p.set('at', s.at.join(','));
   if (s.leafOccId) p.set('leaf', s.leafOccId);
+  if (s.lvl) p.set('lvl', s.lvl);
+  if (s.pos) p.set('pos', s.pos);
   return p.toString();
+}
+
+// Two states show the same place (capability, path and leaf), whatever their level and posture.
+function samePlace(a, b) {
+  return !!a && !!b && a.capId === b.capId && (a.at || []).join() === (b.at || []).join() && a.leafOccId === b.leafOccId;
 }
 
 function inferCap(gateId) {
@@ -952,82 +668,168 @@ function inferCap(gateId) {
   return DATA.capabilities[0] || null;
 }
 
-// ── Path completion ────────────────────────────────────────────────────────
-// Returns a normalised at-array so that a visible card always references any
-// base-tree that is part of the path. Called in render() before using STATE.at.
+// ── Path model (owner, 2026-11-25) ─────────────────────────────────────────
+// at = [top event, desk gate?, base tree?, band gate?]. A desk gate is a nested gate under the
+// top event and opens the 4th column. A base tree is drawn once, in the band ("drawn once and
+// referenced with ⇒"), so opening one accents its band card instead of repeating it in a 4th
+// column. A band gate is a gate inside a base tree and expands inline in the band. The path
+// always runs through the ⇒ card that references the open base tree, so one bright line leads
+// from the top event to the selected card.
+var PARENT_OF = Object.create(null);   // occurrence id → id of the gate that lists it
+var BASE_OF = Object.create(null);     // id of a gate inside a base tree → that base tree's id
+
+function isRef(c, id) {
+  return (c.kind === 'gate' || c.kind === 'transfer') && c.target === id;
+}
+
+function splitAt(at) {
+  var p = { event: at[0] || null, desk: null, tree: null, bandGate: null };
+  for (var i = 1; i < at.length; i++) {
+    var g = GATES_BY_ID[at[i]];
+    if (!g) continue;
+    if (g.base) p.tree = g.id;
+    else if (BASE_OF[g.id]) p.bandGate = g.id;
+    else p.desk = g.id;
+  }
+  if (p.bandGate && !p.tree) p.tree = BASE_OF[p.bandGate];
+  return p;
+}
+
+// How a top event reaches a base tree: [] through its own ⇒ card, [gate] through a ⇒ card of
+// one of its nested gates (`prefer`, the open one, first), or null if it does not reference it.
+function refVia(eventId, treeId, prefer) {
+  var eg = GATES_BY_ID[eventId];
+  if (!eg) return null;
+  function holds(gid) {
+    var g = GATES_BY_ID[gid];
+    return !!g && !g.base && eg.children.some(function (c) { return isRef(c, gid); })
+      && g.children.some(function (c) { return isRef(c, treeId); });
+  }
+  if (prefer && holds(prefer)) return [prefer];
+  if (eg.children.some(function (c) { return isRef(c, treeId); })) return [];
+  for (var i = 0; i < eg.children.length; i++) {
+    if (eg.children[i].target && holds(eg.children[i].target)) return [eg.children[i].target];
+  }
+  return null;
+}
+
+// Returns a normalised at-array whose open base tree (if any) is reached through a ⇒ card on
+// the path: under this top event if it references the tree, else under the first top event
+// (this capability first) that does. Called in render() before using STATE.at.
 function normalizeAt(at, cap) {
   if (!at || at.length < 2) return at;
-  var eventGate = GATES_BY_ID[at[0]];
-  if (!eventGate) return at;
-
-  var at1Gate = GATES_BY_ID[at[1]];
-  if (!at1Gate || !at1Gate.base) return at; // at[1] is not a base tree — nothing to fix
-
-  var baseTreeId = at[1];
-
-  // Case A: event has a direct transfer/gate child pointing to the base tree → valid
-  for (var i = 0; i < eventGate.children.length; i++) {
-    var c = eventGate.children[i];
-    if ((c.kind === 'gate' || c.kind === 'transfer') && c.target === baseTreeId) return at;
+  var p = splitAt(at);
+  if (!p.tree) return at;
+  var tail = [p.tree].concat(p.bandGate ? [p.bandGate] : []);
+  var via = refVia(p.event, p.tree, p.desk);
+  if (via) return [p.event].concat(via, tail);
+  var evs = eventsFirst(cap);
+  for (var ei = 0; ei < evs.length; ei++) {
+    via = refVia(evs[ei], p.tree, null);
+    if (via) return [evs[ei]].concat(via, tail);
   }
+  return at;
+}
 
-  // Case B: find the first nested gate (child of the event) whose children reference the base tree
-  for (var i = 0; i < eventGate.children.length; i++) {
-    var c = eventGate.children[i];
-    if (c.kind !== 'gate' && c.kind !== 'transfer') continue;
-    var ng = GATES_BY_ID[c.target];
-    if (!ng) continue;
-    for (var j = 0; j < ng.children.length; j++) {
-      var nc = ng.children[j];
-      if ((nc.kind === 'gate' || nc.kind === 'transfer') && nc.target === baseTreeId) {
-        return [at[0], c.target, baseTreeId];
-      }
+// Every top event id, this capability's first.
+function eventsFirst(cap) {
+  var caps = DATA.capabilities.filter(function (c) { return c !== cap; });
+  return (cap ? [cap] : []).concat(caps).reduce(function (a, c) { return a.concat(c.events); }, []);
+}
+
+// The id of the gate that lists this leaf occurrence, or null if the id is not a leaf.
+function leafParent(id) {
+  var g = GATES_BY_ID[PARENT_OF[id]];
+  return g && g.children.some(function (c) { return c.id === id && c.kind === 'leaf'; }) ? g.id : null;
+}
+
+// The path for a selected leaf: it ends at the leaf's own parent (the top event, the open desk
+// gate, or the base tree or band gate that holds it), so the bright line reaches the leaf. A leaf
+// held under another top event (a stale history entry) moves the path there.
+function canonicalAt(at, leaf, cap) {
+  if (!at || !at.length) return at;
+  var p = splitAt(at);
+  var par = leaf ? PARENT_OF[leaf] : null;
+  var pg = par ? GATES_BY_ID[par] : null;
+  var eg = GATES_BY_ID[p.event];
+  if (pg && par === p.event) return [p.event];
+  if (pg && eg && !pg.base && !BASE_OF[par] && eg.children.some(function (c) { return isRef(c, par); })) return [p.event, par];
+  if (pg && (pg.base || BASE_OF[par])) at = [p.event].concat(p.desk ? [p.desk] : [], [par]);
+  else if (pg) {
+    var evs = eventsFirst(cap);
+    if (evs.indexOf(par) >= 0) return [par];
+    for (var i = 0; i < evs.length; i++) {
+      if (GATES_BY_ID[evs[i]].children.some(function (c) { return isRef(c, par); })) return [evs[i], par];
     }
   }
+  return normalizeAt(at, cap);
+}
 
-  // Case C: nothing under this event references the base tree — find another event
-  var caps = DATA.capabilities.slice();
-  // prefer current cap first
-  if (cap) caps.sort(function(a, b) { return a.id === cap.id ? -1 : b.id === cap.id ? 1 : 0; });
-  for (var ci = 0; ci < caps.length; ci++) {
-    var cp = caps[ci];
-    for (var ei = 0; ei < cp.events.length; ei++) {
-      var eg = GATES_BY_ID[cp.events[ei]];
-      if (!eg) continue;
-      // direct child
-      for (var chi = 0; chi < eg.children.length; chi++) {
-        var ec = eg.children[chi];
-        if ((ec.kind === 'gate' || ec.kind === 'transfer') && ec.target === baseTreeId) {
-          return [eg.id, baseTreeId];
-        }
-      }
-      // via nested gate
-      for (var chi = 0; chi < eg.children.length; chi++) {
-        var ec = eg.children[chi];
-        if (ec.kind !== 'gate' && ec.kind !== 'transfer') continue;
-        var ng2 = GATES_BY_ID[ec.target];
-        if (!ng2) continue;
-        for (var nci = 0; nci < ng2.children.length; nci++) {
-          var nc = ng2.children[nci];
-          if ((nc.kind === 'gate' || nc.kind === 'transfer') && nc.target === baseTreeId) {
-            return [eg.id, ec.target, baseTreeId];
-          }
-        }
-      }
-    }
+// Any state (a deep link, a stored history entry, a map link, a click) becomes the nearest one
+// the current data can show. The level and posture (owner, 2026-11-25) keep only values §4.6.1
+// has; a level with no posture takes the first, Foreign-hosted, the starting point of the
+// report's short answer. They are left off the state when unset, so a place without them is
+// written as before.
+function canonicalState(s) {
+  var o = canonicalPlace(s);
+  var L = DATA && DATA.levels;
+  if (!L || !s) return o;
+  function known(list, k) { return list.some(function (x) { return x.key === k; }); }
+  var lvl = s.lvl && known(L.levels, s.lvl) ? s.lvl : null;
+  var pos = s.pos && known(L.postures, s.pos) ? s.pos : null;
+  if (lvl && !pos) pos = L.postures[0].key;
+  if (lvl) o.lvl = lvl;
+  if (pos) o.pos = pos;
+  return o;
+}
+
+// The place part: unknown ids are dropped, an unknown capability is the idle map, the path ends
+// at the selected leaf's parent, and a leaf the map would not show is dropped rather than leaving
+// an empty dock.
+function canonicalPlace(s) {
+  var cap = s && s.capId ? CAPS_BY_ID[s.capId] : null;
+  if (!cap) return { capId: null, at: [], leafOccId: null };
+  function owner(id) {
+    return cap.events.indexOf(id) >= 0 ? cap : DATA.capabilities.filter(function (c) { return c.events.indexOf(id) >= 0; })[0];
   }
-
-  return at; // no fix found, return unchanged
+  var at = (s.at || []).filter(function (id) { return !!GATES_BY_ID[id]; });
+  if (!at.length || !owner(at[0])) return { capId: cap.id, at: [], leafOccId: null };
+  cap = owner(at[0]);
+  var leaf = s.leafOccId && leafParent(s.leafOccId) ? s.leafOccId : null;
+  at = canonicalAt(at, leaf, cap);
+  cap = owner(at[0]) || cap;
+  if (leaf) {
+    var p = splitAt(at);
+    var found = findLeafPreview(leaf, [p.event, p.desk, p.bandGate].map(function (id) { return GATES_BY_ID[id]; })
+      .concat(DATA.gates.filter(function (g) { return g.base; })));
+    if (!found || !found.preview) leaf = null;
+  }
+  return { capId: cap.id, at: at, leafOccId: leaf };
 }
 
 // ── Navigation ─────────────────────────────────────────────────────────────
+// Every state the map shows comes through here, canonical, and is written to the history entry
+// (pushed for a reader's step, replaced on arrival and on Back/Forward).
 function navigate(newState, push) {
-  STATE = newState;
-  writeState(stateToParams(newState), push);
-  doRender();
+  var prev = STATE;
+  STATE = canonicalState(newState);
+  writeState(stateToParams(STATE), push);
+  // A level or posture change alone keeps every card where it is (owner, 2026-11-25).
+  doRender(samePlace(prev, STATE));
 }
 
-function doRender() {
+var FADE = 0;
+function doRender(levelOnly) {
+  var main = document.getElementById('main-page');
+  if (levelOnly) {
+    // Statuses change in place with a short fade; no named-card transition, so nothing moves.
+    main.classList.add('lv-fade');
+    render();
+    clearTimeout(FADE);
+    FADE = setTimeout(function () { main.classList.remove('lv-fade'); }, 240);
+    return;
+  }
+  main.classList.remove('lv-fade');
   if (typeof document.startViewTransition === 'function') {
     // A newer render skips the running one; that rejection is expected (#290).
     document.startViewTransition(render).ready.catch(function () {});
@@ -1041,10 +843,212 @@ function esc(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function makeDivHTML(cls, id, content, attrs) {
-  var idAttr = id ? ' id="' + esc(id) + '"' : '';
-  var extraAttrs = attrs ? ' ' + attrs : '';
-  return '<div class="' + esc(cls) + '"' + idAttr + extraAttrs + '>' + content + '</div>';
+// ── Levels and postures (owner, 2026-11-25) ────────────────────────────────
+// Every status is the capability-loss matrix's own (scripts/decision/matrix.py --map-json, as
+// shipped), carried in DATA.levels by build/map-levels.ts with the words §4.6.1 uses. The map
+// computes nothing: a node the alignment (build/map-alignment.ts) does not list has no status.
+var LV = null;
+
+// One mark family, one stroke: holds is an open ring, the degraded family half-filled (clock adds
+// a hand, local only a split line), lost filled, and unknown (not stated, edge autonomy) dashed.
+function mark(s) {
+  var half = /^[DCP]$/.test(s) ? '<path d="M6 1.4a4.6 4.6 0 0 0 0 9.2z" fill="currentColor" stroke="none"/>' : '';
+  var extra = s === 'C' ? '<path d="M6 6 8.7 3.4"/>' : s === 'P' ? '<path d="M6 0v12"/>' : '';
+  return '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'
+    + '<circle cx="6" cy="6" r="4.6"' + (s === 'L' ? ' fill="currentColor"' : '') + (s === 'NS' || s === 'EA' ? ' stroke-dasharray="2.2 1.7"' : '') + '/>'
+    + half + extra + '</svg>';
+}
+
+// The status of a matrix node at the chosen level and posture: [code, marks] or null.
+function lvCode(key) {
+  var row = LV && STATE.lvl && key && LV.cells[STATE.pos] && LV.cells[STATE.pos][STATE.lvl];
+  var m = row && row[key] && /^(NS|EA|[HDCPL])(.*)$/.exec(row[key]);
+  return m ? [m[1], m[2]] : null;
+}
+
+// A word as §4.6.1 writes it; English on the zh-TW map (not yet translated) shows as code.
+function lvWord(w) {
+  return w.en ? '<code lang="en">' + esc(w.t) + '</code>' : esc(w.t);
+}
+
+function lvText(w) {
+  return w.en ? '<span lang="en">' + esc(w.t) + '</span>' : esc(w.t);
+}
+
+// A card's status line. It is always there (empty with no level), so a level never moves a card.
+function st(key) {
+  var c = lvCode(key);
+  if (!c) return '<span class="st"></span>';
+  return '<span class="st" data-s="' + c[0] + '">' + mark(c[0]) + '<span>' + lvWord(LV.words[c[0]]) + esc(c[1].replace(/b/g, '')) + '</span></span>';
+}
+
+function skipped(key) {
+  return !!(LV && STATE.lvl && key && LV.skip[STATE.pos].indexOf(key) >= 0);
+}
+
+// A top event's status: on the current card two reserved lines, which can say that the posture
+// skips the event; elsewhere the status beside the gate word, or nothing.
+function evtSt(gateId, large) {
+  var key = LV && LV.gate[gateId];
+  if (large) return '<div class="st2">' + (skipped(key) ? esc(LV.ui.skip) : st(key)) + '</div>';
+  return skipped(key) ? '<span class="st"></span>' : st(key);
+}
+
+function occSt(c) {
+  return st(LV && LV.occ[c.id]);
+}
+
+// A posture branch of an OR gate that the chosen posture does not take recedes.
+function offBranch(c, parentId) {
+  var tag = LV && STATE.pos && LV.tag[c.id];
+  var taken = tag && LV.taken[STATE.pos][LV.gate[parentId]];
+  return !!taken && taken.indexOf(tag) < 0;
+}
+
+function lvControl() {
+  if (!LV) return '';
+  var h = '<div class="lv" id="lv"><div class="lv-seg" role="radiogroup" aria-label="' + esc(LV.ui.level) + '">';
+  LV.levels.forEach(function (l) { h += '<label><input type="radio" name="lvl" value="' + esc(l.key) + '">' + esc(l.label) + '</label>'; });
+  h += '</div><select id="lv-pos" aria-label="' + esc(LV.ui.posture) + '"><option value="">' + esc(LV.ui.posture) + '</option>';
+  LV.postures.forEach(function (p) { h += '<option value="' + esc(p.key) + '">' + esc(p.label) + '</option>'; });
+  return h + '</select><button type="button" id="lv-clear">' + esc(LV.ui.clear) + '</button></div>';
+}
+
+function syncLv() {
+  var box = document.getElementById('lv');
+  if (!box) return;
+  box.querySelectorAll('input').forEach(function (i) { i.checked = i.value === STATE.lvl; });
+  document.getElementById('lv-pos').value = STATE.pos || '';
+  document.getElementById('lv-clear').style.visibility = STATE.lvl || STATE.pos ? '' : 'hidden';
+}
+
+function setLv(lvl, pos) {
+  var s = { capId: STATE.capId, at: STATE.at, leafOccId: STATE.leafOccId };
+  if (lvl) s.lvl = lvl;
+  if (pos) s.pos = pos;
+  navigate(s, true);
+}
+
+// The answer for a selected leaf at the chosen level: its status, the Chapter 3 fragment the
+// status rests on (English, as quoted by the matrix), §4.6.1's note for a † or ‡ cell or the
+// both-halves raise, and (in the excerpt) §4.6.1's definition of the status word.
+function lvPane(occ) {
+  var key = LV && LV.occ[occ.id], c = lvCode(key);
+  if (!c) return null;
+  var pick = function (list, k) { return list.filter(function (x) { return x.key === k; })[0]; };
+  var q = LV.frag[key] && LV.frag[key][STATE.lvl];
+  var h = '<div class="pane-lv"><p class="pane-st" data-s="' + c[0] + '">' + mark(c[0]) + lvWord(LV.words[c[0]]) + esc(c[1].replace(/b/g, ''))
+    + '<span>' + esc(pick(LV.levels, STATE.lvl).label) + ' · ' + esc(pick(LV.postures, STATE.pos).label) + '</span></p>';
+  if (q) h += '<q class="pane-q" lang="en">' + esc(q) + '</q>';
+  if (c[1].indexOf('†') >= 0) h += '<p class="pane-note">' + lvText(LV.notes.assumed) + '</p>';
+  if (c[1].indexOf('‡') >= 0) h += '<p class="pane-note">' + lvText(LV.notes.inh) + '</p>';
+  if (c[1].indexOf('b') >= 0) h += '<p class="pane-note">' + lvText(LV.notes.both) + '</p>';
+  var w = LV.words[c[0]], zh = /^zh/.test(document.documentElement.lang) && !w.en;
+  return {
+    dock: h + '</div>',
+    def: '<p class="pane-def">' + lvWord(w) + (zh ? '：' : ': ') + lvText(LV.defs[c[0]]) + '</p>',
+  };
+}
+
+// A ⇒ in a transfer label is its own span, so the glossary marks the glyph and not the card a
+// reader clicks (owner, 2026-11-25). The label's text is unchanged (verbatim from the report).
+function labelHtml(c) {
+  var t = esc(c.label);
+  return c.kind === 'transfer' ? t.replace('⇒', '<span class="xfer">⇒</span>') : t;
+}
+
+// A card in an opened gate's column (the 4th column, or a band gate's inline column).
+function thCard(tc, extraCls, parentId) {
+  return '<div class="th-child-card' + extraCls + (offBranch(tc, parentId) ? ' lv-off' : '') + '"'
+    + ' id="opened-occ-' + esc(tc.id) + '"'
+    + ' data-occ-id="' + esc(tc.id) + '"'
+    + ' data-vt="' + (tc.target ? 'col4-' + esc(tc.target) : 'occ4-' + esc(tc.id)) + '"'
+    + ' data-kind="' + esc(tc.kind) + '"'
+    + ' data-target="' + esc(tc.target) + '">'
+    + '<div><p class="th-child-name">' + labelHtml(tc) + '</p>' + occSt(tc) + '</div>'
+    + '</div>';
+}
+
+// A quiet empty slot (owner, 2026-11-25): a still dashed outline the size of the card it
+// stands for. Slots are not named for the view transition; they ride inside their panel.
+function slot(height, radius, extraStyle) {
+  return '<div class="slot" style="height:' + height + 'px;border-radius:' + radius + 'px;' + (extraStyle || '') + '"></div>';
+}
+
+function bandSlots() {
+  var html = '';
+  for (var bi = 0; bi < 3; bi++) {
+    html += '<div class="base-tree-col">';
+    html += slot(42, 8, 'margin-bottom:8px;');
+    html += '<div style="margin-left:20px;display:flex;flex-direction:column;gap:6px;">';
+    for (var bci = 0; bci < (bi === 1 ? 3 : 2); bci++) html += slot(32, 6);
+    html += '</div></div>';
+  }
+  return html;
+}
+
+function childSlots() {
+  var html = '';
+  for (var i = 0; i < 6; i++) html += slot(58, 8);
+  return html;
+}
+
+// ── View-transition names (owner, 2026-11-25) ──────────────────────────────
+// Each card is named from its identity (capability, gate or occurrence id) so a click morphs
+// the same card from its old place to its new one. Names must be unique in a snapshot: the
+// band claims its cards first, and any duplicate after that is left unnamed.
+function vtIdent(s) {
+  return String(s).replace(/[^A-Za-z0-9_-]/g, '_');
+}
+
+function nameForTransition() {
+  var used = {};
+  // `cls` is the element's view-transition-class: map-card for cards (they swap to the new
+  // snapshot at once and ride above the panels), map-panel for panel backgrounds.
+  function name(el, n, cls) {
+    if (!el) return;
+    if (n && !used[n]) {
+      used[n] = true;
+      el.style.viewTransitionName = n;
+      el.style.viewTransitionClass = cls || '';
+    } else {
+      el.style.viewTransitionName = '';
+      el.style.viewTransitionClass = '';
+    }
+  }
+  // The title is not named: it does not move, so it swaps at once with the page (root).
+  name(document.getElementById('conn-svg'), 'map-lines');
+  // Panels are named too, so their backgrounds resize with the cards instead of snapping.
+  // Empty-slot outlines are not named: they ride inside their panel's snapshot.
+  var panels = [['events-panel', 'map-p-events'], ['children-panel', 'map-p-children'],
+    ['opened-col', 'map-p-opened'], ['band-open-col', 'map-p-band-open'], ['base-trees-band', 'map-p-band']];
+  for (var pi = 0; pi < panels.length; pi++) name(document.getElementById(panels[pi][0]), panels[pi][1], 'map-panel');
+  name(document.querySelector('#events-panel .small-events-group'), 'map-p-siblings', 'map-panel');
+  name(document.querySelector('#base-trees-band .base-trees-label'), 'map-band-label', 'map-card');
+  var pane = document.getElementById('reading-pane');
+  name(pane, pane && pane.classList.contains('reading-pane--docked') ? 'map-dock' : '', 'map-card');
+  var els = Array.prototype.slice.call(document.querySelectorAll('#band-row [data-vt]'))
+    .concat(Array.prototype.slice.call(document.querySelectorAll('#map-container [data-vt]')));
+  // Cards are named by what they show (capability, gate or leaf target), so a leaf shared by two
+  // top events slides to its new row. When two cards show the same target, the second falls back
+  // to its occurrence id; a name that is still taken is left off.
+  for (var i = 0; i < els.length; i++) {
+    var vn = 'mv-' + vtIdent(els[i].getAttribute('data-vt'));
+    if (used[vn] && els[i].dataset.occId) vn = 'mv-occ-' + vtIdent(els[i].dataset.occId);
+    name(els[i], vn, 'map-card');
+  }
+}
+
+// The capability column: the current capability as the large ink card, the other three small.
+// While a top event is open the large card is a button back to the capability-only state.
+function capColumn(cap, back) {
+  var tag = back ? 'button' : 'div';
+  var h = '<' + tag + ' class="cap-card-large" id="cap-col-active"' + (back ? ' data-cap-id="' + esc(cap.id) + '"' : '')
+    + ' data-vt="cap-' + esc(cap.id) + '"><span id="cap-' + esc(cap.id) + '"></span>' + esc(cap.title) + '</' + tag + '>';
+  DATA.capabilities.forEach(function (c) {
+    if (c !== cap) h += '<button class="cap-card-small" id="cap-' + esc(c.id) + '" data-cap-id="' + esc(c.id) + '" data-vt="cap-' + esc(c.id) + '">' + esc(c.title) + '</button>';
+  });
+  document.getElementById('cap-col').innerHTML = h;
 }
 
 // ── Capability-only state ──────────────────────────────────────────────────
@@ -1055,58 +1059,38 @@ function renderCapabilityOnly() {
   // Hero: capability title
   document.querySelector('#hero-title').textContent = cap.title;
 
-  // Capability column: chosen cap as solid-ink large card, others small
-  var capHtml = '<div class="cap-card-large" id="cap-col-active"><span id="cap-' + esc(cap.id) + '"></span>' + esc(cap.title) + '</div>';
-  var others = DATA.capabilities.filter(function(c) { return c.id !== cap.id; });
-  for (var oi = 0; oi < others.length; oi++) {
-    var oc = others[oi];
-    capHtml += '<button class="cap-card-small" id="cap-' + esc(oc.id) + '" data-cap-id="' + esc(oc.id) + '">' + esc(oc.title) + '</button>';
-  }
-  document.getElementById('cap-col').innerHTML = capHtml;
+  capColumn(cap, false);
 
   // Events panel: all events as plain idle-style cards — no selection, no glow
   var eventsHtml = '';
   for (var ei = 0; ei < cap.events.length; ei++) {
     var eg = GATES_BY_ID[cap.events[ei]];
     if (!eg) continue;
-    eventsHtml += '<button class="cap-card-large cap-card-large--idle" data-event-id="' + esc(eg.id) + '">'
+    eventsHtml += '<button class="cap-card-large cap-card-large--idle" data-event-id="' + esc(eg.id) + '" data-vt="evt-' + esc(eg.id) + '">'
       + '<p style="margin:0 0 4px">' + esc(eg.title) + '</p>'
-      + '<p class="sm-event-gate" style="margin:0">' + esc(eg.operator) + '</p>'
+      + '<div class="g-row"><p class="sm-event-gate" style="margin:0">' + esc(eg.operator) + '</p>' + evtSt(eg.id) + '</div>'
       + '</button>';
   }
   document.getElementById('events-panel').innerHTML = eventsHtml;
 
-  // Children panel: skeleton
-  var skelHtml = '';
-  for (var csi = 0; csi < 6; csi++) {
-    skelHtml += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:58px;"></div>';
-  }
-  document.getElementById('children-panel').innerHTML = skelHtml;
+  // Children panel: quiet empty slots
+  document.getElementById('children-panel').innerHTML = childSlots();
 
   // Opened col: hidden
   var openedColEl = document.getElementById('opened-col');
   openedColEl.innerHTML = '';
   openedColEl.style.display = 'none';
 
-  // Band: skeleton (same as idle)
-  var bandRow = document.getElementById('band-row');
-  var bandSkel = '';
-  for (var bi = 0; bi < 3; bi++) {
-    bandSkel += '<div class="base-tree-col">';
-    bandSkel += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:42px;margin-bottom:8px;"></div>';
-    bandSkel += '<div style="margin-left:20px;display:flex;flex-direction:column;gap:6px;">';
-    for (var bci = 0; bci < (bi === 1 ? 3 : 2); bci++) {
-      bandSkel += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:32px;"></div>';
-    }
-    bandSkel += '</div>';
-    bandSkel += '</div>';
-  }
-  bandRow.innerHTML = bandSkel;
+  // Band: quiet empty slots (same as idle)
+  document.getElementById('band-row').innerHTML = bandSlots();
 
-  // Reading pane: skeleton
-  renderReadingPane(null, null, null, []);
+  // Reading pane: empty slots
+  renderReadingPane(null);
 
-  // Connectors drawn in requestAnimationFrame
+  // Connectors are drawn now, so the transition's new snapshot already holds them;
+  // the frame callback refreshes them once layout has settled.
+  nameForTransition();
+  drawConnectors();
   requestAnimationFrame(drawConnectors);
 }
 
@@ -1120,116 +1104,59 @@ function renderIdle() {
   var idleCapHtml = '';
   for (var ii = 0; ii < DATA.capabilities.length; ii++) {
     var ic = DATA.capabilities[ii];
-    idleCapHtml += '<button class="cap-card-large cap-card-large--idle" id="cap-' + esc(ic.id) + '" data-cap-id="' + esc(ic.id) + '">' + esc(ic.title) + '</button>';
+    idleCapHtml += '<button class="cap-card-large cap-card-large--idle" id="cap-' + esc(ic.id) + '" data-cap-id="' + esc(ic.id) + '" data-vt="cap-' + esc(ic.id) + '">' + esc(ic.title) + '</button>';
   }
   document.getElementById('cap-col').innerHTML = idleCapHtml;
 
-  // Events panel: skeleton (1 large + 2 small)
+  // Events panel: quiet empty slots (1 large + 2 small)
   document.getElementById('events-panel').innerHTML =
-    '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:110px;"></div>'
-    + '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:52px;"></div>'
-    + '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:52px;"></div>';
+    slot(110, 10) + slot(52, 7) + slot(52, 7);
 
-  // Children panel: 6 condition-card-sized skeletons
-  var idleChSkel = '';
-  for (var ici = 0; ici < 6; ici++) {
-    idleChSkel += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:58px;"></div>';
-  }
-  document.getElementById('children-panel').innerHTML = idleChSkel;
+  // Children panel: 6 condition-card-sized slots
+  document.getElementById('children-panel').innerHTML = childSlots();
 
   // Opened col: hidden
   var idleOcEl = document.getElementById('opened-col');
   idleOcEl.innerHTML = '';
   idleOcEl.style.display = 'none';
 
-  // Band: skeleton placeholders (3 columns, each with a card bar + 2-3 child bars)
-  var idleBRow = document.getElementById('band-row');
-  var idleBSkel = '';
-  for (var ibi = 0; ibi < 3; ibi++) {
-    idleBSkel += '<div class="base-tree-col">';
-    idleBSkel += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:42px;margin-bottom:8px;"></div>';
-    idleBSkel += '<div style="margin-left:20px;display:flex;flex-direction:column;gap:6px;">';
-    for (var ibci = 0; ibci < (ibi === 1 ? 3 : 2); ibci++) {
-      idleBSkel += '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:32px;"></div>';
-    }
-    idleBSkel += '</div>';
-    idleBSkel += '</div>';
-  }
-  idleBRow.innerHTML = idleBSkel;
+  // Band: quiet empty slots (3 columns, each with a card outline + 2-3 child outlines)
+  document.getElementById('band-row').innerHTML = bandSlots();
 
-  // Reading pane: skeleton bars
-  renderReadingPane(null, null, null, []);
+  // Reading pane: empty slots
+  renderReadingPane(null);
 
-  // No connectors in idle state
-  requestAnimationFrame(function() {
-    var idleDimG  = document.getElementById('conn-dim');
-    var idleBrG   = document.getElementById('conn-bright');
-    if (idleDimG)  idleDimG.innerHTML  = '';
-    if (idleBrG)   idleBrG.innerHTML   = '';
-  });
+  // No connectors in idle state (cleared now, before the transition's new snapshot)
+  nameForTransition();
+  drawConnectors();
 }
 
 // ── Main render ────────────────────────────────────────────────────────────
 function render() {
+  syncLv();
   // Idle landing state: no capability selected
   if (!STATE.capId) { renderIdle(); return; }
 
   // Capability-only state: cap selected but no event chosen
   if (STATE.at.length === 0) { renderCapabilityOnly(); return; }
 
-  var cap = STATE.capId ? CAPS_BY_ID[STATE.capId] : DATA.capabilities[0];
-
-  // Path completion: normalise at so a visible card references any base-tree in the path
-  var normalizedAt = normalizeAt(STATE.at, cap);
-  if (normalizedAt !== STATE.at) {
-    STATE.at = normalizedAt;
-    writeState(stateToParams(STATE), false);
-  }
-
+  // STATE is canonical (navigate): the path ends at the selected leaf's parent and reaches an
+  // open base tree through the ⇒ card that references it.
+  var cap = CAPS_BY_ID[STATE.capId];
   var at  = STATE.at || [];
-  // (c) Leaf-wins normalization: clean up URLs where both a leaf and a base-tree
-  // at[2] are selected and the leaf belongs to gate at[1]. replaceState so the
-  // address bar shows the canonical form.
-  if (STATE.leafOccId && at.length > 2 && at[2]) {
-    var rnAt2Gate = GATES_BY_ID[at[2]];
-    if (rnAt2Gate && rnAt2Gate.base) {
-      var rnAt1Gate = GATES_BY_ID[at[1]];
-      if (rnAt1Gate) {
-        for (var rni = 0; rni < rnAt1Gate.children.length; rni++) {
-          if (rnAt1Gate.children[rni].id === STATE.leafOccId) {
-            at = at.slice(0, 2);
-            STATE.at = at;
-            writeState(stateToParams(STATE), false);
-            break;
-          }
-        }
-      }
-    }
-  }
-  var eventGate = at[0] ? GATES_BY_ID[at[0]] : (cap ? GATES_BY_ID[cap.events[0]] : null);
-  var openedChildGateId = at[1] || null;  // gate ID of opened child (via at[1])
-  var openedGate = openedChildGateId ? GATES_BY_ID[openedChildGateId] : null;
-  // base-tree opened via a transfer in the opened nested gate (at[2])
-  var bandFromNestedId = (at.length > 2 && at[2] && GATES_BY_ID[at[2]] && GATES_BY_ID[at[2]].base) ? at[2] : null;
+  var path = splitAt(at);
+  var eventGate = path.event ? GATES_BY_ID[path.event] : (cap ? GATES_BY_ID[cap.events[0]] : null);
+  var openedGate = path.desk ? GATES_BY_ID[path.desk] : null;  // desk gate: the 4th column
+  var bandGate = path.bandGate ? GATES_BY_ID[path.bandGate] : null;  // inline in the band
   var leafOccId = STATE.leafOccId;
 
-  // Restore the opened column to the desk before replacing the base-tree band.
-  // A previous render may have mounted it inside that band.
-  var openedColEl = document.getElementById('opened-col');
-  var mapContainerEl = document.getElementById('map-container');
-  var childrenPanelEl = document.getElementById('children-panel');
-  if (openedColEl && mapContainerEl && childrenPanelEl) {
-    mapContainerEl.insertBefore(openedColEl, childrenPanelEl.nextSibling);
-    openedColEl.style.marginTop = '';
-  }
-
-  // Find which occurrence in the current event's children is opened (kind=gate/transfer with target=openedChildGateId)
+  // The event's opened card: the open desk gate, else its own ⇒ card to the open base tree.
   var openedChildOcc = null;
-  if (openedGate && eventGate) {
+  var openedChildTarget = path.desk || path.tree;
+  if (openedChildTarget && eventGate) {
     for (var i = 0; i < eventGate.children.length; i++) {
-      var c = eventGate.children[i];
-      if ((c.kind === 'gate' || c.kind === 'transfer') && c.target === openedChildGateId) {
-        openedChildOcc = c;
+      if (isRef(eventGate.children[i], openedChildTarget)) {
+        openedChildOcc = eventGate.children[i];
         break;
       }
     }
@@ -1239,27 +1166,17 @@ function render() {
   document.querySelector('#hero-title') && (document.querySelector('#hero-title').textContent = eventGate ? eventGate.title : '');
 
   // ── Capability column
-  var capHtml = '';
-  if (cap) {
-    capHtml += '<div class="cap-card-large" id="cap-col-active"><span id="cap-' + esc(cap.id) + '"></span>' + esc(cap.title) + '</div>';
-    var others = DATA.capabilities.filter(function(c) { return c.id !== cap.id; });
-    if (others.length) {
-      for (var oi = 0; oi < others.length; oi++) {
-        var oc = others[oi];
-        capHtml += '<button class="cap-card-small" id="cap-' + esc(oc.id) + '" data-cap-id="' + esc(oc.id) + '">' + esc(oc.title) + '</button>';
-      }
-    }
-  }
-  document.getElementById('cap-col').innerHTML = capHtml;
+  capColumn(cap, true);
 
   // ── Events panel
   var eventsHtml = '';
   if (eventGate) {
-    eventsHtml += '<div class="event-1a" id="event-col-active">'
-      + '<span class="here-bar">YOU ARE HERE</span>'
+    eventsHtml += '<div class="event-1a" id="event-col-active" data-vt="evt-' + esc(eventGate.id) + '">'
+      + '<span class="here-bar">你在這裡</span>'
       + '<div class="event-1a-body">'
       + '<p class="event-1a-title">' + esc(eventGate.title) + '</p>'
       + '<p class="event-1a-gate">' + esc(eventGate.operator) + '</p>'
+      + evtSt(eventGate.id, true)
       + '</div></div>';
     var siblings = cap ? cap.events.filter(function(eid) { return eid !== eventGate.id; }) : [];
     if (siblings.length) {
@@ -1267,9 +1184,9 @@ function render() {
       for (var si = 0; si < siblings.length; si++) {
         var sg = GATES_BY_ID[siblings[si]];
         if (!sg) continue;
-        eventsHtml += '<div class="sm-event-card" data-event-id="' + esc(sg.id) + '">'
+        eventsHtml += '<div class="sm-event-card" data-event-id="' + esc(sg.id) + '" data-vt="evt-' + esc(sg.id) + '">'
           + '<p class="sm-event-name">' + esc(sg.title) + '</p>'
-          + '<p class="sm-event-gate">' + esc(sg.operator) + '</p>'
+          + '<div class="g-row"><p class="sm-event-gate">' + esc(sg.operator) + '</p>' + evtSt(sg.id) + '</div>'
           + '</div>';
       }
       eventsHtml += '</div>';
@@ -1287,11 +1204,11 @@ function render() {
       var cls = 'child-card';
       if (isOpened) cls += ' child-card--opened';
       if (isLeafSelected) cls += ' child-card--leaf-selected';
-      var label = child.label;
       // Stratum shown in the reading pane; keep the card title-only for full width.
-      var inner = '<p class="child-name">' + esc(label) + '</p>';
+      var inner = '<div><p class="child-name">' + labelHtml(child) + '</p>' + occSt(child) + '</div>';
       childrenHtml += '<div class="' + cls + '" id="child-occ-' + esc(child.id) + '"'
         + ' data-occ-id="' + esc(child.id) + '"'
+        + ' data-vt="' + (child.target ? 'node-' + esc(child.target) : 'occ-' + esc(child.id)) + '"'
         + ' data-kind="' + esc(child.kind) + '"'
         + ' data-target="' + esc(child.target) + '">'
         + inner + '</div>';
@@ -1299,24 +1216,16 @@ function render() {
   }
   document.getElementById('children-panel').innerHTML = childrenHtml;
 
-  // ── Opened-gate 4th column
+  // ── Opened-gate 4th column: a nested gate of the top event. A base tree never opens here;
+  // it is drawn once, in the band (owner, 2026-11-25).
   var openedColEl = document.getElementById('opened-col');
   if (openedGate && openedGate.children.length) {
     var thHtml = '';
     for (var ti = 0; ti < openedGate.children.length; ti++) {
       var tc = openedGate.children[ti];
       var isLeafSel = tc.kind === 'leaf' && tc.id === leafOccId;
-      var isBandOpened = bandFromNestedId && (tc.kind === 'gate' || tc.kind === 'transfer') && tc.target === bandFromNestedId;
-      var thCls = 'th-child-card' + (isLeafSel ? ' th-child-card--leaf-selected' : '') + (isBandOpened ? ' th-child-card--band-opened' : '');
-      var tlabel = tc.label;
-      // transfer labels already contain ⇒ from the source
-      thHtml += '<div class="' + thCls + '"'
-        + ' id="opened-occ-' + esc(tc.id) + '"'
-        + ' data-occ-id="' + esc(tc.id) + '"'
-        + ' data-kind="' + esc(tc.kind) + '"'
-        + ' data-target="' + esc(tc.target) + '">'
-        + '<p class="th-child-name">' + esc(tlabel) + '</p>'
-        + '</div>';
+      var isBandOpened = path.tree && isRef(tc, path.tree);
+      thHtml += thCard(tc, (isLeafSel ? ' th-child-card--leaf-selected' : '') + (isBandOpened ? ' th-child-card--band-opened' : ''), openedGate.id);
     }
     openedColEl.innerHTML = thHtml;
     openedColEl.style.display = '';
@@ -1325,7 +1234,8 @@ function render() {
     openedColEl.style.display = 'none';
   }
 
-  // ── Band: always show base trees (gates where base===true), sorted by alias B1/B2/B3
+  // ── Band: always show base trees (gates where base===true), sorted by alias B1/B2/B3.
+  // Trees the top event does not reference recede and take no clicks (owner, 2026-11-25).
   var bandRow = document.getElementById('band-row');
   var baseTrees = DATA.gates.filter(function(g) { return g.base; });
   baseTrees.sort(function(a, b) {
@@ -1335,111 +1245,65 @@ function render() {
   var bandHtml = '';
   for (var bi = 0; bi < baseTrees.length; bi++) {
     var bt = baseTrees[bi];
-    var isOpenedTree = openedChildGateId === bt.id || bandFromNestedId === bt.id;
-    var btCls = 'base-tree-card' + (isOpenedTree ? ' base-tree-card--opened' : '');
-    bandHtml += '<div class="base-tree-col">';
-    bandHtml += '<div class="' + btCls + '" id="band-' + esc(bt.id) + '">' + esc(bt.title) + '</div>';
+    var live = !!eventGate && refVia(eventGate.id, bt.id, null) !== null;
+    var btCls = 'base-tree-card' + (path.tree === bt.id ? ' base-tree-card--opened' : '');
+    bandHtml += '<div class="base-tree-col' + (live ? '' : ' base-tree-col--off') + '">';
+    bandHtml += '<div class="' + btCls + '" id="band-' + esc(bt.id) + '" data-vt="gate-' + esc(bt.id) + '">' + esc(bt.title) + st(LV && LV.gate[bt.id]) + '</div>';
     for (var bci = 0; bci < bt.children.length; bci++) {
       var btc = bt.children[bci];
       var isLeafSel2 = btc.kind === 'leaf' && btc.id === leafOccId;
-      var btcCls = 'base-tree-child' + (isLeafSel2 ? ' base-tree-child--leaf-selected' : '');
+      var isGateOpen = !!bandGate && path.tree === bt.id && isRef(btc, bandGate.id);
+      var btcCls = 'base-tree-child' + (isLeafSel2 ? ' base-tree-child--leaf-selected' : '') + (isGateOpen ? ' base-tree-child--opened' : '');
       bandHtml += '<div class="' + btcCls + '"'
         + ' id="band-' + esc(bt.id) + '-' + bci + '"'
-        + ' data-occ-id="' + esc(btc.id) + '"'
+        + (live ? ' data-occ-id="' + esc(btc.id) + '"' : '')
+        + ' data-vt="' + (btc.target ? 'node-' + esc(btc.target) : 'occ-' + esc(btc.id)) + '"'
         + ' data-kind="' + esc(btc.kind) + '"'
         + ' data-target="' + esc(btc.target) + '">'
-        + esc(btc.label) + '</div>';
+        + labelHtml(btc) + occSt(btc) + '</div>';
+      // A gate opened inside a base tree expands inline, right below its card.
+      if (isGateOpen) {
+        bandHtml += '<div id="band-open-col" class="th-group" style="margin-left:40px">';
+        for (var bgi = 0; bgi < bandGate.children.length; bgi++) {
+          var bgc = bandGate.children[bgi];
+          bandHtml += thCard(bgc, bgc.kind === 'leaf' && bgc.id === leafOccId ? ' th-child-card--leaf-selected' : '', bandGate.id);
+        }
+        bandHtml += '</div>';
+      }
     }
     bandHtml += '</div>';
   }
   bandRow.innerHTML = bandHtml;
 
-  // When a nested gate is opened from a shared base tree, place its children
-  // directly below that gate's occurrence in the base-tree band. A direct
-  // click on a base-tree child has only [event, gate] in at, so derive the
-  // containing base tree from the child's target in that case.
-  if (openedColEl && openedColEl.style.display !== 'none') {
-    var openedBaseTree = bandFromNestedId ? GATES_BY_ID[bandFromNestedId] : null;
-    var openedBaseChildIndex = -1;
-
-    if (openedBaseTree) {
-      for (var obci = 0; obci < openedBaseTree.children.length; obci++) {
-        var openedBaseChild = openedBaseTree.children[obci];
-        if ((openedBaseChild.kind === 'gate' || openedBaseChild.kind === 'transfer') && openedBaseChild.target === openedChildGateId) {
-          openedBaseChildIndex = obci;
-          break;
-        }
-      }
-    }
-
-    if (!openedBaseTree && openedChildGateId) {
-      for (var bti = 0; bti < DATA.gates.length && !openedBaseTree; bti++) {
-        var candidateBaseTree = DATA.gates[bti];
-        if (!candidateBaseTree.base) continue;
-        for (var cbci = 0; cbci < candidateBaseTree.children.length; cbci++) {
-          var candidateBaseChild = candidateBaseTree.children[cbci];
-          if ((candidateBaseChild.kind === 'gate' || candidateBaseChild.kind === 'transfer') && candidateBaseChild.target === openedChildGateId) {
-            openedBaseTree = candidateBaseTree;
-            openedBaseChildIndex = cbci;
-            break;
-          }
-        }
-      }
-    }
-
-    if (openedBaseTree && openedBaseChildIndex >= 0) {
-      var openedBaseChildEl = document.getElementById('band-' + openedBaseTree.id + '-' + openedBaseChildIndex);
-      if (openedBaseChildEl) {
-        openedBaseChildEl.insertAdjacentElement('afterend', openedColEl);
-        openedColEl.style.marginTop = '0px';
-      }
-    }
-  }
-
   // ── Reading pane
-  renderReadingPane(leafOccId, eventGate, openedGate, baseTrees);
+  renderReadingPane(leafOccId, [eventGate, openedGate, bandGate].concat(baseTrees));
 
-  // ── SVG connectors
+  // ── View-transition names, then SVG connectors. Drawing now puts the final lines (and the
+  // opened column's alignment) in the transition's new snapshot instead of a jump after it;
+  // the frame callback refreshes them once layout has settled.
+  nameForTransition();
+  drawConnectors();
   requestAnimationFrame(drawConnectors);
 }
 
-function findLeafPreview(leafOccId, eventGate, openedGate, baseTrees) {
+function findLeafPreview(leafOccId, gates) {
   if (!leafOccId) return null;
-  // Search eventGate children
-  if (eventGate) {
-    for (var i = 0; i < eventGate.children.length; i++) {
-      var c = eventGate.children[i];
+  // Only a leaf the map shows: under the top event, the open gates or a base tree.
+  for (var gi = 0; gi < gates.length; gi++) {
+    var g = gates[gi];
+    if (!g) continue;
+    for (var i = 0; i < g.children.length; i++) {
+      var c = g.children[i];
       if (c.id === leafOccId && c.kind === 'leaf') {
         return { occ: c, preview: DATA.leafPreviews[c.target] || null };
-      }
-    }
-  }
-  // Search openedGate children
-  if (openedGate) {
-    for (var i = 0; i < openedGate.children.length; i++) {
-      var c = openedGate.children[i];
-      if (c.id === leafOccId && c.kind === 'leaf') {
-        return { occ: c, preview: DATA.leafPreviews[c.target] || null };
-      }
-    }
-  }
-  // Search band base tree children
-  if (baseTrees) {
-    for (var bi = 0; bi < baseTrees.length; bi++) {
-      var bt = baseTrees[bi];
-      for (var i = 0; i < bt.children.length; i++) {
-        var c = bt.children[i];
-        if (c.id === leafOccId && c.kind === 'leaf') {
-          return { occ: c, preview: DATA.leafPreviews[c.target] || null };
-        }
       }
     }
   }
   return null;
 }
 
-function skeletonBar(w, h) {
-  return '<div data-slot="skeleton" class="bg-accent animate-pulse rounded-md" style="height:' + h + 'px;width:' + w + ';max-width:100%;"></div>';
+function slotBar(w, h) {
+  return '<div class="slot" style="height:' + h + 'px;width:' + w + ';max-width:100%;border-radius:6px;"></div>';
 }
 
 // ── Feedback ───────────────────────────────────────────────────────────────
@@ -1450,43 +1314,91 @@ var ISSUE_NEW = 'https://github.com/crcolab/crccolab.github.io/issues/new';
 function issueHtml(leafTitle) {
   var qs = stateToParams(STATE);
   var place = location.origin + cleanPath() + (qs ? '?' + qs : '');
-  var title = '[Network resilience map] ' + (leafTitle ? leafTitle + ': ' : '');
-  var body = 'Page: ' + place + '\n'
-    + (leafTitle ? 'Dependency: ' + leafTitle + '\n' : '')
-    + '\nWhat is wrong, unclear or missing?\n\n';
+  var title = '[網路韌性依賴地圖] ' + (leafTitle ? leafTitle + '：' : '');
+  var body = '頁面：' + place + '\n'
+    + (leafTitle ? '依賴：' + leafTitle + '\n' : '')
+    + '\n哪裡有錯、不清楚或缺漏？\n\n';
   var href = ISSUE_NEW + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-  return '<aside class="pane-issue" aria-label="Feedback">'
-    + '<p>' + (leafTitle ? 'Spot an error in this dependency, or one the map is missing?' : 'Spot an error, or a dependency the map is missing?') + '</p>'
-    + '<a href="' + esc(href) + '" target="_blank" rel="noopener">Open an issue on GitHub'
+  return '<aside class="pane-issue" aria-label="意見回饋">'
+    + '<p>' + (leafTitle ? '這項依賴有錯，或地圖漏了哪項依賴？' : '發現錯誤，或地圖漏了哪項依賴？') + '</p>'
+    + '<a href="' + esc(href) + '" target="_blank" rel="noopener">到 GitHub 開 issue'
     + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>'
     + '</aside>';
 }
 
-function renderReadingPane(leafOccId, eventGate, openedGate, baseTrees) {
+function renderReadingPane(leafOccId, gates) {
   var pane = document.getElementById('reading-pane');
-  var found = findLeafPreview(leafOccId, eventGate, openedGate, baseTrees);
+  var body = document.getElementById('pane-body');
+  var found = findLeafPreview(leafOccId, gates || []);
   if (!found || !found.preview) {
-    // No leaf selected: show skeleton bars instead of the placeholder text
+    // No leaf selected: quiet empty slots in flow, not docked
+    pane.classList.remove('reading-pane--docked');
     pane.innerHTML = '<div class="pane-main">'
-      + skeletonBar('260px', 24)
-      + skeletonBar('480px', 16)
-      + skeletonBar('420px', 16)
-      + skeletonBar('380px', 16)
-      + '</div>'
-      + issueHtml(null);
+      + slotBar('260px', 24) + slotBar('480px', 16) + slotBar('420px', 16) + slotBar('380px', 16)
+      + '</div>';
+    body.innerHTML = issueHtml(null);
     return;
   }
   var occ = found.occ;
   var preview = found.preview;
   var stratum = occ.stratum ? STRATUM_LABELS[occ.stratum] || occ.stratum : '';
 
-
-  pane.innerHTML = '<div class="pane-main">'
-    + (stratum ? '<p class="pane-stratum">' + esc(stratum) + '</p>' : '')
+  // The answer's top row docks to the viewport's bottom edge (owner, 2026-11-25).
+  var lv = lvPane(occ);
+  pane.classList.add('reading-pane--docked');
+  pane.innerHTML = '<div class="pane-dock">'
+    + '<div class="pane-id">'
+    + (stratum ? '<p class="pane-stratum" data-stratum="' + esc(occ.stratum) + '">' + esc(stratum) + '</p>' : '')
     + '<h2 class="pane-heading">' + esc(preview.title) + '</h2>'
-    + '<div class="pane-preview">' + (preview.previewHtml || '') + '</div>'
+    + (lv ? lv.dock : '')
     + '</div>'
+    + '</div>';
+  body.innerHTML = '<div class="pane-text">' + (lv ? lv.def : '') + '<div class="pane-preview">' + (preview.previewHtml || '') + '</div></div>'
     + issueHtml(preview.title);
+  // A link that leaves the map (to the report or another site) ends in a small drawn arrow; a
+  // link to another place on this map stays plain and opens in place (mapLinkSearch below).
+  var links = body.querySelectorAll('.pane-preview a[href]');
+  for (var li = 0; li < links.length; li++) {
+    if (mapLinkSearch(links[li]) === null) links[li].insertAdjacentHTML('beforeend', OUT_ICON);
+  }
+}
+
+// lucide arrow-up-right, drawn in the link's own colour.
+var OUT_ICON = '<svg class="out" width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>';
+
+// The query of a link that points back into this map page (index.html, in either locale, with
+// ?cap, ?at or ?leaf), or null for a link that leaves it.
+function mapLinkSearch(a) {
+  var u;
+  try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return null; }
+  function page(p) { return p.replace(/index\.html$/, ''); }
+  if (u.origin !== location.origin || page(u.pathname) !== page(location.pathname)) return null;
+  return /[?&](cap|at|leaf)=/.test(u.search) ? u.search : null;
+}
+
+// A map link (a reading-pane preview, the introduction's example) opens its place in place: no
+// page load, the map shows from its top as on arrival, and Back returns to the previous place.
+// Modified clicks keep the browser's own behaviour (a new tab or window).
+document.addEventListener('click', function (e) {
+  if (!DATA || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+  if (!a || a.target || !a.closest('#main-page, #intro')) return;
+  var search = mapLinkSearch(a);
+  if (search === null) return;
+  e.preventDefault();
+  // The map lands where a deep link puts it (its top below the header), never on the intro.
+  var main = document.getElementById('main-page');
+  if (!a.closest('#main-page') || main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'start' });
+  var next = canonicalState(keepLv(parseSearch(search)));
+  if (stateToParams(next) !== stateToParams(STATE)) navigate(next, true);
+});
+
+// A step to another place keeps the level and posture the reader chose (a link that names its
+// own keeps those).
+function keepLv(s) {
+  if (!s.lvl && STATE.lvl) s.lvl = STATE.lvl;
+  if (!s.pos && STATE.pos) s.pos = STATE.pos;
+  return s;
 }
 
 // ── Click handling ─────────────────────────────────────────────────────────
@@ -1494,18 +1406,18 @@ document.getElementById('main-page').addEventListener('click', function(e) {
   if (!DATA) return;
   var target = e.target;
   while (target && target !== this) {
-    // Capability card (inactive → capability-only state)
+    // Capability card (another one, or the current one while a top event is open → capability-only state)
     if (target.dataset && target.dataset.capId) {
       var newCap = CAPS_BY_ID[target.dataset.capId];
       if (newCap) {
-        navigate({ capId: newCap.id, at: [], leafOccId: null }, true);
+        navigate(keepLv({ capId: newCap.id, at: [], leafOccId: null }), true);
       }
       return;
     }
     // Sibling event card
     if (target.dataset && target.dataset.eventId) {
       var eid = target.dataset.eventId;
-      navigate({ capId: STATE.capId, at: [eid], leafOccId: null }, true);
+      navigate(keepLv({ capId: STATE.capId, at: [eid], leafOccId: null }), true);
       return;
     }
     // Child occurrence card (in children panel or opened col or band)
@@ -1513,37 +1425,20 @@ document.getElementById('main-page').addEventListener('click', function(e) {
       var occId = target.dataset.occId;
       var kind  = target.dataset.kind;
       var tgt   = target.dataset.target;
+      var clickCap = CAPS_BY_ID[STATE.capId];
       if (kind === 'leaf') {
-        // General rule: selecting a leaf truncates at to the leaf's own parent.
-        // Parent is the top event (at[0]) if the leaf is a direct child of it,
-        // or the opened nested gate (at[1]) if the leaf belongs to that gate.
-        // Anything after the parent (opened base tree, transfer, deeper gate) is dropped
-        // so only one bright path is highlighted.
-        var leafAt = STATE.at.slice();
-        var evtG = leafAt[0] ? GATES_BY_ID[leafAt[0]] : null;
-        if (evtG) {
-          var foundInEvt = false;
-          for (var lki = 0; lki < evtG.children.length; lki++) {
-            if (evtG.children[lki].id === occId) { foundInEvt = true; break; }
-          }
-          if (foundInEvt) {
-            leafAt = [leafAt[0]];
-          } else if (leafAt.length > 1 && leafAt[1]) {
-            var ngG = GATES_BY_ID[leafAt[1]];
-            if (ngG && !ngG.base) {
-              for (var lki = 0; lki < ngG.children.length; lki++) {
-                if (ngG.children[lki].id === occId) { leafAt = [leafAt[0], leafAt[1]]; break; }
-              }
-            }
-          }
-        }
-        navigate({ capId: STATE.capId, at: leafAt, leafOccId: occId }, true);
+        // Selecting a leaf ends the path at the leaf's own parent: the top event, the open
+        // nested gate, or (for a band leaf) the base tree reached through its ⇒ card, so the
+        // bright line leads to the leaf and nowhere else.
+        navigate(keepLv({ capId: STATE.capId, at: canonicalAt(STATE.at, occId, clickCap), leafOccId: occId }), true);
         return;
       }
       if (kind === 'gate' || kind === 'transfer') {
-        // (b) Opening a gate/transfer clears the leaf (already: leafOccId: null).
-        var newAt = [STATE.at[0], tgt].filter(Boolean);
-        navigate({ capId: STATE.capId, at: newAt, leafOccId: null }, true);
+        // Opening a gate or ⇒ clears the leaf. A card under the top event replaces the open
+        // gate; a card in the 4th column or the band keeps it, so the path runs through it.
+        var desk = splitAt(STATE.at).desk;
+        var newAt = target.closest('#children-panel') || !desk ? [STATE.at[0], tgt] : [STATE.at[0], desk, tgt];
+        navigate(keepLv({ capId: STATE.capId, at: normalizeAt(newAt.filter(Boolean), clickCap), leafOccId: null }), true);
         return;
       }
     }
@@ -1582,6 +1477,37 @@ function drawMapToBand(g, srcRight, srcMidY, laneX, gutterY, tgtMidX, tgtTop, st
   g.appendChild(makePath(d, stroke, sw, op, arrow));
 }
 
+// Gates as structure (owner, 2026-11-25). An AND gate is one bracket over the feet of all its
+// children: every one must hold. An OR gate forks a separate branch to each child from one
+// point: any one suffices. Both are drawn from the rendered positions, in ink; the accent
+// stays on the clicked path.
+function bracket(g, x, kids) {
+  if (kids.length < 2) return;
+  var top = kids[0].midY, bot = top;
+  for (var i = 1; i < kids.length; i++) { top = Math.min(top, kids[i].midY); bot = Math.max(bot, kids[i].midY); }
+  g.appendChild(makePath('M ' + (x + 5) + ',' + (top - 3) + ' H ' + x + ' V ' + (bot + 3) + ' H ' + (x + 5), INK, 2.25, 0.5, null));
+}
+
+// The fork: from the parent's right edge (x0, y0) to the fork point (fx, y0), then one curve to
+// each child. With no x0 the fork point is at (fx, y0) itself (a band gate, below its card).
+function fanOr(dimG, brightG, x0, y0, fx, kids) {
+  var dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('cx', fx); dot.setAttribute('cy', y0); dot.setAttribute('r', 2.75);
+  dot.setAttribute('fill', INK); dot.setAttribute('opacity', 0.5);
+  dimG.appendChild(dot);
+  if (x0 !== null) seg(dimG, x0, y0, fx, y0, INK, 1.5, 0.12, null);
+  for (var i = 0; i < kids.length; i++) {
+    var k = kids[i];
+    var vertical = x0 === null;
+    var d = 'M ' + fx + ',' + y0 + ' C ' + (vertical ? fx + ',' + k.midY : (fx + k.left) / 2 + ',' + y0) + ' ' + (vertical ? fx : (fx + k.left) / 2) + ',' + k.midY + ' ' + k.left + ',' + k.midY;
+    dimG.appendChild(makePath(d, INK, 1.5, 0.3, 'arr-off'));
+    if (k.isOnPath) {
+      if (x0 !== null) seg(brightG, x0, y0, fx, y0, ACCENT, 2, null, null);
+      brightG.appendChild(makePath(d, ACCENT, 2, null, 'arr-on'));
+    }
+  }
+}
+
 function drawConnectors() {
   // Idle state: clear connectors and skip
   if (!STATE.capId) {
@@ -1606,7 +1532,7 @@ function drawConnectors() {
 
   // Align opened-col vertically to the opened child occurrence card
   var openedColEl = document.getElementById('opened-col');
-  if (openedColEl && openedColEl.style.display !== 'none' && !openedColEl.closest('.base-tree-col')) {
+  if (openedColEl && openedColEl.style.display !== 'none') {
     openedColEl.style.marginTop = '0px';
     void openedColEl.offsetHeight;
     // Find the child card marked --opened in the children panel
@@ -1669,6 +1595,8 @@ function drawConnectors() {
 
   var capR   = r('cap-col-active');
   var evtR   = r('event-col-active');
+  var eventGate = GATES_BY_ID[STATE.at[0]];
+  var openedGateOp = (GATES_BY_ID[splitAt(STATE.at).desk] || {}).operator;
   if (capR && evtR) {
     var trunkX = (capR.right + evtR.left) / 2;
     // dim: cap → trunk → event
@@ -1704,9 +1632,15 @@ function drawConnectors() {
       var trunkTop2 = allYs[0], trunkBot2 = allYs[0];
       for (var ci = 1; ci < allYs.length; ci++) { if (allYs[ci] < trunkTop2) trunkTop2 = allYs[ci]; if (allYs[ci] > trunkBot2) trunkBot2 = allYs[ci]; }
 
-      seg(dimG, evtR.right, evtR.midY, trunkX2, evtR.midY, INK, 1.5, 0.12, null);
-      seg(dimG, trunkX2, trunkTop2, trunkX2, trunkBot2, INK, 1.5, 0.12, null);
-      for (var ci = 0; ci < childData.length; ci++) seg(dimG, trunkX2, childData[ci].midY, childData[ci].left, childData[ci].midY, INK, 1.5, 0.12, 'arr-off');
+      if (eventGate && eventGate.operator === 'OR') {
+        fanOr(dimG, brightG, evtR.right, evtR.midY, trunkX2, childData);
+        childData = [];
+      } else {
+        seg(dimG, evtR.right, evtR.midY, trunkX2, evtR.midY, INK, 1.5, 0.12, null);
+        seg(dimG, trunkX2, trunkTop2, trunkX2, trunkBot2, INK, 1.5, 0.12, null);
+        for (var ci = 0; ci < childData.length; ci++) seg(dimG, trunkX2, childData[ci].midY, childData[ci].left, childData[ci].midY, INK, 1.5, 0.12, 'arr-off');
+        bracket(dimG, trunkX2, childData);
+      }
 
       var brightYs = [evtR.midY];
       for (var ci = 0; ci < childData.length; ci++) if (childData[ci].isOnPath) brightYs.push(childData[ci].midY);
@@ -1732,17 +1666,23 @@ function drawConnectors() {
       for (var ti = 0; ti < thEls.length; ti++) {
         var tel = thEls[ti];
         var tb = tel.getBoundingClientRect();
-        thData.push({ left: tb.left - wrapperRect.left, midY: tb.top - wrapperRect.top + tb.height / 2, isLeafSel: tel.classList.contains('th-child-card--leaf-selected') });
+        thData.push({ left: tb.left - wrapperRect.left, midY: tb.top - wrapperRect.top + tb.height / 2, isLeafSel: tel.classList.contains('th-child-card--leaf-selected') || tel.classList.contains('th-child-card--band-opened') });
       }
       if (thData.length) {
         var trunkX3 = (ocRight + thData[0].left) / 2;
         var tYs = [ocMidY]; for (var ti = 0; ti < thData.length; ti++) tYs.push(thData[ti].midY);
         var tTop = tYs[0], tBot = tYs[0];
         for (var ti = 1; ti < tYs.length; ti++) { if (tYs[ti] < tTop) tTop = tYs[ti]; if (tYs[ti] > tBot) tBot = tYs[ti]; }
-        seg(dimG, ocRight, ocMidY, trunkX3, ocMidY, INK, 1.5, 0.12, null);
-        seg(dimG, trunkX3, tTop, trunkX3, tBot, INK, 1.5, 0.12, null);
-        for (var ti = 0; ti < thData.length; ti++) seg(dimG, trunkX3, thData[ti].midY, thData[ti].left, thData[ti].midY, INK, 1.5, 0.12, 'arr-off');
-        // bright for selected leaf in opened col
+        if (openedGateOp === 'OR') {
+          fanOr(dimG, brightG, ocRight, ocMidY, trunkX3, thData.map(function (d) { return { left: d.left, midY: d.midY, isOnPath: d.isLeafSel }; }));
+          thData = [];
+        } else {
+          seg(dimG, ocRight, ocMidY, trunkX3, ocMidY, INK, 1.5, 0.12, null);
+          seg(dimG, trunkX3, tTop, trunkX3, tBot, INK, 1.5, 0.12, null);
+          for (var ti = 0; ti < thData.length; ti++) seg(dimG, trunkX3, thData[ti].midY, thData[ti].left, thData[ti].midY, INK, 1.5, 0.12, 'arr-off');
+          bracket(dimG, trunkX3, thData);
+        }
+        // bright for the selected leaf, or the ⇒ card to the open base tree, in the opened col
         for (var ti = 0; ti < thData.length; ti++) {
           if (thData[ti].isLeafSel) {
             seg(brightG, ocRight, ocMidY, trunkX3, ocMidY, ACCENT, 2, null, null);
@@ -1821,35 +1761,42 @@ function drawConnectors() {
     }
   }
 
-  // band internal: base tree card → children
-  var BAND_SETS = [];
+  // band internal: base tree card → children, and an inline-opened gate → its children. In the
+  // open base tree the line to the selected leaf, or to the opened gate and on to its selected
+  // leaf, is bright: it continues the path from the ⇒ card.
+  function bandTree(g, parentEl, childEls, x, isOpen, op) {
+    var pr = parentEl.getBoundingClientRect();
+    var top = pr.bottom - wrapperRect.top + 4, bot = top, onY = null, onLeft = 0, kids = [];
+    for (var k = 0; k < childEls.length; k++) {
+      var ce = childEls[k], cb = ce.getBoundingClientRect();
+      var my = cb.top - wrapperRect.top + cb.height / 2, lx = cb.left - wrapperRect.left;
+      var on = isOpen && /--leaf-selected|--opened/.test(ce.className);
+      bot = Math.max(bot, my);
+      kids.push({ left: lx, midY: my, isOnPath: on });
+      if (op !== 'OR') seg(dimG, x, my, lx, my, INK, 1.5, 0.12, 'arr-off');
+      if (on) { onY = my; onLeft = lx; }
+    }
+    if (op === 'OR') { fanOr(dimG, g, null, top, x, kids); return; }
+    seg(dimG, x, top, x, bot, INK, 1.5, 0.12, null);
+    bracket(dimG, x, kids);
+    if (onY !== null) {
+      seg(g, x, top, x, onY, ACCENT, 2, null, null);
+      seg(g, x, onY, onLeft, onY, ACCENT, 2, null, 'arr-on');
+    }
+  }
   var bandCols = document.getElementById('band-row').querySelectorAll('.base-tree-col');
   for (var bi2 = 0; bi2 < bandCols.length; bi2++) {
     var col = bandCols[bi2];
     var btCard = col.querySelector('.base-tree-card');
     var btChildren = col.querySelectorAll('.base-tree-child');
-    if (btCard && btChildren.length) {
-      BAND_SETS.push({ card: btCard, children: btChildren });
-    }
-  }
-  for (var bi2 = 0; bi2 < BAND_SETS.length; bi2++) {
-    var bs = BAND_SETS[bi2];
-    var parR = bs.card.getBoundingClientRect();
-    var parLeft = parR.left - wrapperRect.left;
-    var parBottom = parR.bottom - wrapperRect.top;
-    var trX = parLeft + 8;
-    var childRects = [];
-    for (var bci = 0; bci < bs.children.length; bci++) {
-      var bc = bs.children[bci].getBoundingClientRect();
-      childRects.push({ left: bc.left - wrapperRect.left, midY: bc.top - wrapperRect.top + bc.height / 2 });
-    }
-    if (!childRects.length) continue;
-    var trunkTop3 = parBottom + 4;
-    var trunkBot3 = childRects[childRects.length - 1].midY;
-    seg(dimG, trX, trunkTop3, trX, trunkBot3, INK, 1.5, 0.12, null);
-    for (var bci = 0; bci < childRects.length; bci++) {
-      seg(dimG, trX, childRects[bci].midY, childRects[bci].left, childRects[bci].midY, INK, 1.5, 0.12, 'arr-off');
-    }
+    if (!btCard || !btChildren.length) continue;
+    var isOpenTree = btCard.classList.contains('base-tree-card--opened');
+    var btGate = GATES_BY_ID[btCard.id.replace(/^band-/, '')];
+    bandTree(brightG, btCard, btChildren, btCard.getBoundingClientRect().left - wrapperRect.left + 8, isOpenTree, btGate && btGate.operator);
+    var gateCard = col.querySelector('.base-tree-child--opened');
+    var inline = col.querySelectorAll('#band-open-col .th-child-card');
+    var inGate = gateCard && GATES_BY_ID[gateCard.dataset.target];
+    if (gateCard && inline.length) bandTree(brightG, gateCard, inline, gateCard.getBoundingClientRect().left - wrapperRect.left + 8, isOpenTree, inGate && inGate.operator);
   }
 }
 
@@ -1858,7 +1805,7 @@ function buildPage() {
   var main = document.getElementById('main-page');
   main.innerHTML =
     // Hero
-    '<section class="mock-hero"><h2 id="hero-title"></h2></section>'
+    '<section class="mock-hero"><h2 id="hero-title"></h2>' + lvControl() + '</section>'
 
     // Map wrapper
     + '<div id="map-wrapper" class="map-wrapper">'
@@ -1868,8 +1815,6 @@ function buildPage() {
     + '<defs>'
     + '<marker id="arr-on" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--color-accent)"/></marker>'
     + '<marker id="arr-off" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="var(--color-ink)"/></marker>'
-    + '<marker id="arr-down-on" markerWidth="7" markerHeight="7" refX="3.5" refY="6" orient="auto"><path d="M0.5,0 L3.5,6 L6.5,0 Z" fill="var(--color-accent)"/></marker>'
-    + '<marker id="arr-down-off" markerWidth="7" markerHeight="7" refX="3.5" refY="6" orient="auto"><path d="M0.5,0 L3.5,6 L6.5,0 Z" fill="var(--color-ink)"/></marker>'
     + '</defs>'
     + '<g id="conn-dim"></g>'
     + '<g id="conn-bright"></g>'
@@ -1885,46 +1830,98 @@ function buildPage() {
 
     // Band
     + '<div id="base-trees-band" class="base-trees-band">'
-    + '<div class="base-trees-label">Shared base trees</div>'
+    + '<div class="base-trees-label">共用基礎樹</div>'
     + '<div id="band-row" class="base-trees-row"></div>'
     + '</div>'
 
     + '</div>' // /map-wrapper
 
-    // Reading pane
-    + '<div id="reading-pane" class="reading-pane"></div>';
+    // Reading pane: the dock row, then the excerpt (siblings, so the row can stick)
+    + '<div id="reading-pane" class="reading-pane"></div>'
+    + '<div id="pane-body" class="pane-body"></div>';
 }
 
-async function init() {
-  try {
-    var resp = await fetch(document.documentElement.getAttribute('data-surface-data') || 'assets/surface-data.json');
-    DATA = await resp.json();
-  } catch (e) {
-    var skelEl = document.getElementById('loading-skel');
-    if (skelEl) {
-      skelEl.removeAttribute('aria-busy');
-      skelEl.innerHTML = '<p style="padding:48px 0;font:14px/1.5 var(--font-body);color:var(--color-muted)">Could not load surface-data.json. Run the wrapper build first.</p>';
-    }
-    return;
-  }
-
-  // Build lookups
+// Lookups over DATA: gates and capabilities by id, each occurrence's parent gate, and each gate
+// inside a base tree's tree.
+function indexData() {
   for (var gi = 0; gi < DATA.gates.length; gi++) GATES_BY_ID[DATA.gates[gi].id] = DATA.gates[gi];
   for (var ci = 0; ci < DATA.capabilities.length; ci++) CAPS_BY_ID[DATA.capabilities[ci].id] = DATA.capabilities[ci];
+  DATA.gates.forEach(function (g) {
+    g.children.forEach(function (c) {
+      PARENT_OF[c.id] = g.id;
+      if (g.base && c.kind === 'gate' && GATES_BY_ID[c.target] && !GATES_BY_ID[c.target].base) BASE_OF[c.target] = g.id;
+    });
+  });
+}
 
+// The reader-facing load failure (operating copy; zh-TW swapped in by build/map-locale.ts).
+var LOAD_FAIL = {"title":"地圖無法載入","offline":"瀏覽器連不上地圖的資料。請檢查網路連線，再試一次。","server":"伺服器沒有送出地圖的資料（錯誤 %s）。請稍後再試一次。","broken":"地圖的資料不完整。請稍後再試一次。","retry":"再試一次"};
+var SKELETON = null;
+
+// The data did not arrive: say what happened and offer to try again in place (no page reload).
+function showLoadFailure(detail) {
+  var skel = document.getElementById('loading-skel');
+  if (!skel) return;
+  skel.removeAttribute('aria-busy');
+  skel.innerHTML = '<div class="map-note" role="alert"><h2>' + esc(LOAD_FAIL.title) + '</h2><p>' + esc(detail) + '</p>'
+    + '<p class="map-note-row"><button type="button" class="button button-small button-default" id="map-retry">' + esc(LOAD_FAIL.retry) + '</button></p></div>';
+  document.getElementById('map-retry').addEventListener('click', function () {
+    skel.setAttribute('aria-busy', 'true');
+    skel.innerHTML = SKELETON;
+    load(true);
+  });
+}
+
+// `retry` asks the network again rather than a cached answer.
+async function load(retry) {
+  var data, resp;
+  try {
+    resp = await fetch(document.documentElement.getAttribute('data-surface-data') || 'assets/surface-data.json', retry ? { cache: 'no-cache' } : undefined);
+  } catch (e) {
+    showLoadFailure(LOAD_FAIL.offline);
+    return;
+  }
+  if (!resp.ok) { showLoadFailure(LOAD_FAIL.server.replace('%s', resp.status)); return; }
+  try {
+    data = await resp.json();
+  } catch (e) {
+    data = null;
+  }
+  if (!data || !Array.isArray(data.gates) || !Array.isArray(data.capabilities) || !data.leafPreviews) {
+    showLoadFailure(LOAD_FAIL.broken);
+    return;
+  }
+  DATA = data;
+  LV = data.levels && data.levels.cells ? data.levels : null;
+  indexData();
+
+  // Scopes the map's same-document view-transition styles to this page.
+  document.documentElement.setAttribute('data-map-surface', '');
   buildPage();
-  STATE = parseState();
+  var lvBox = document.getElementById('lv');
+  if (lvBox) {
+    lvBox.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'lvl') setLv(t.value, STATE.pos);
+      else if (t.id === 'lv-pos') setLv(STATE.lvl, t.value);
+    });
+    document.getElementById('lv-clear').addEventListener('click', function () { setLv(null, null); });
+  }
   // Move the place into the history entry and leave the address bar as index.html (this also
-  // drops unknown params like ?v=, and at[2] when the leaf-wins rule applied inside parseState).
-  writeState(stateToParams(STATE), false);
-  doRender();
+  // drops unknown params like ?v=, and ids the data no longer has).
+  navigate(parseState(), false);
 
   document.fonts.ready.then(drawConnectors);
   window.addEventListener('resize', drawConnectors);
   window.addEventListener('popstate', function() {
-    STATE = parseState();
-    doRender();
+    navigate(parseState(), false);
   });
+}
+
+function init() {
+  var skel = document.getElementById('loading-skel');
+  SKELETON = skel ? skel.innerHTML : '';
+  load();
 }
 
 if (document.readyState === 'loading') {
@@ -1936,7 +1933,6 @@ if (document.readyState === 'loading') {
 }());
 </script>
 
-<!-- map-intro script: the signature figure, in-page scrolling, and deep links landing on the map -->
 <script>
 (function () {
 'use strict';
@@ -1983,5 +1979,5 @@ if (params.get('cap') || params.get('at') || params.get('leaf')) {
 }());
 </script>
 
-<aside class="phone-notice" data-phone-notice hidden><div><p class="phone-notice-message" lang="en">Please view this report on a device with a screen wider than 768 pixels.</p></div><button type="button" class="phone-notice-dismiss">Got it</button></aside><script type="module" src="assets/locale.js"></script></body>
+<aside class="phone-notice" data-phone-notice hidden><div><p class="phone-notice-message" lang="zh-Hant-TW">請使用螢幕寬度大於 768 像素的裝置瀏覽本報告。</p></div><button type="button" class="phone-notice-dismiss">知道了</button></aside><script type="module" src="assets/locale.js"></script></body>
 </html>

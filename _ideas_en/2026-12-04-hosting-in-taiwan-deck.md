@@ -1,6 +1,7 @@
 ---
 title: Is Hosting in Taiwan Enough?
 date: 2026-12-04
+last_modified_at: 2026-12-23
 category: SLIDES
 locale: en-US
 summary: "CHENG PENG’s slides from the December 4 dialogue on civil society and digital resilience in Taiwan and the Indo-Pacific. A server in Taiwan is the price of entry, not the answer: names, certificates, clocks and embedded files still answer from abroad. Full slide text and PDF."
@@ -73,6 +74,6 @@ The slides draw on the Taiwan Network Resilience Report that [CRC](/en/) is writ
 - **Push, payments and people**: push is lost in every posture, so build the pull path; a card at the counter clears through the domestic NCCC / FISC hub with a measure in place, while online checkout runs through gateways, 3-D Secure and issuer servers that are often foreign-operated. People are dependencies too: when a city is offline, someone has to be near the server to attach a keyboard.
 - **Measure it with a drill**: run the egress-blocked drill next week, then bring the service up on a standby on the island, measure recovery time and data age, and come back. Taiwan publishes drill duties, and the report found no published account of how a Taiwanese switch-over drill went.
 
-The interactive tool in the slides is CRC's [internet resilience dependency map](/pub/net-resil-report-2026/), where you can open each dependency at each disruption level and see what every preparation measure spends and how it could be abused. The drill cards come from [your 30-minute network survival guide](/en/ideas/2026-07-28-30-minute-network-survival-guide/).
+The interactive tool in the slides is CRC's [internet resilience dependency map](/en/pub/net-resil-report-2026/), where you can open each dependency at each disruption level and see what every preparation measure spends and how it could be abused. The drill cards come from [your 30-minute network survival guide](/en/ideas/2026-07-28-30-minute-network-survival-guide/).
 
 To hear when the full report is ready, fill in the [report notification form](https://forms.gle/QnRJyzhagcoKR9JS9){: target="_blank" rel="noopener"}.

@@ -79,6 +79,12 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
   slug stable. The PDF itself sits in `pub/cso-gobag/`. `pub/`, `en/pub/` hold the section
   index and feed; the landing-page nav links there (著作 / Publications), and the homepage shows
   its latest three in a fifth block after 提點子 (the `pub` key of `api/latest.json`)
+- `pub/net-resil-report-2026/`, `en/pub/net-resil-report-2026/` — the network resilience report's
+  introduction and dependency map, ported by hand from the index pages of the reader in the private
+  `network-resilience-report` repo: no reader header or Help layer, links to report pages not published here
+  become plain text, no section signs (§), plus our SEO tags and the GitHub-issue card. Both share the zh
+  folder's `assets/`; the zh page is a newer build with its own `reader.zh-TW.css` and
+  `surface-data.zh-TW.json`. 閱讀報告全文 links to `/pub/net-resil-report-2026/pdf`
 - `team/` — machine-readable member index (no Atom feed; team is not time-series)
 - `api/latest.json` — Liquid-generated JSON the homepage fetches for its latest-3 blocks
 - `api/openapi.json` — hand-written OpenAPI description of `api/latest.json`; keep its
