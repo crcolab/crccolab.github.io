@@ -84,7 +84,9 @@ plus Jekyll (built by GitHub Pages on push from `main`) for the content sections
   `network-resilience-report` repo: no reader header or Help layer, links to report pages not published here
   become plain text, no section signs (§), plus our SEO tags and the GitHub-issue card. Both share the zh
   folder's `assets/`; the zh page is a newer build with its own `reader.zh-TW.css` and
-  `surface-data.zh-TW.json`. 閱讀報告全文 links to `/pub/net-resil-report-2026/pdf`
+  `surface-data.zh-TW.json`. 閱讀報告全文 opens `/pub/net-resil-report-2026/pdf/`, an in-page preview that never
+  downloads by itself: Mozilla's PDF.js viewer 6.5.438 (`pdfjs/`, vendored and trimmed) set up in `pdf/preview.js`.
+  To update the report, replace `taiwan-internet-resilience-playbook.pdf` and keep the name
 - `team/` — machine-readable member index (no Atom feed; team is not time-series)
 - `api/latest.json` — Liquid-generated JSON the homepage fetches for its latest-3 blocks
 - `api/openapi.json` — hand-written OpenAPI description of `api/latest.json`; keep its

@@ -920,7 +920,11 @@ test('the network resilience report map is a zh/en pair and links only to pages 
       await read(`_site/${asset.startsWith('/') ? asset.slice(1) : slug + asset}`);
     }
   }
-  assert.match(zh, /data-intro-scroll="main-page">前往地圖 [\s\S]*?<\/a>\s*<a class="i-btn" href="https:\/\/crcolab\.art\/pub\/net-resil-report-2026\/pdf">閱讀報告全文<\/a>/);
+  assert.match(zh, /data-intro-scroll="main-page">前往地圖 [\s\S]*?<\/a>\s*<a class="i-btn" href="\/pub\/net-resil-report-2026\/pdf\/">閱讀報告全文<\/a>/);
+  const preview = await read(`_site/${slug}pdf/index.html`) + await read(`_site/${slug}pdf/preview.js`);
+  for (const [, file] of preview.matchAll(/(?:href|src)="(\/pub\/net-resil-report-2026\/[^"]+\.\w+)"/g)) await read(`_site${file}`);
+  assert.equal(preview.match(/<a [^>]*\bdownload\b/g)?.length, 1, 'only 下載 PDF downloads the report');
+  assert.match(preview, /defaultUrl: base \+ 'taiwan-internet-resilience-playbook\.pdf'/);
   const data = await read(`_site/${slug}assets/surface-data.zh-TW.json`);
   assert.doesNotMatch(data, /§|\.html/);
   assert.equal(Object.keys(JSON.parse(data).leafPreviews).length, 27);

@@ -1,0 +1,15 @@
+/* Our additions to the PDF.js toolbar. The viewer's own open, print and save buttons are hidden:
+   下載 PDF is the one way to download, and printing 441 pages in the page can freeze a phone. */
+#printButton,#downloadButton,#secondaryOpenFile,#secondaryPrint,#secondaryDownload,#editorModeButtons,#editorModeSeparator{display:none!important}
+.crc-link{display:inline-flex;align-items:center;gap:4px;height:28px;box-sizing:border-box;padding:0 10px;border-radius:99px;font:600 13px/1 -apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;color:#1a2123;text-decoration:none;white-space:nowrap}
+.crc-link:hover{background:rgb(0 0 0 / .08)}
+.crc-link:focus-visible{outline:2px solid #1d6136;outline-offset:1px}
+.crc-link--download{background:#32241a;color:#fff;margin-inline-end:4px}
+.crc-link--download:hover{background:#1d6136}
+.pdfViewer.removePageBorders .spread,.pdfViewer.removePageBorders .spread .page{margin-inline:0}
+/* A landscape page scaled down to the portrait width; the margins take back the room it no longer needs. */
+.pdfViewer.removePageBorders .page.crc-fit{--gone:calc(var(--total-scale-factor) * (var(--fit) - 1));transform:scale(var(--fit));transform-origin:0 0;margin:0 calc(var(--gone) * var(--page-w)) calc(var(--gone) * var(--page-h) + 10px) 0}
+.crc-noscript{padding:24px;font:16px/1.6 sans-serif}
+/* Narrow windows: pinching zooms, so the zoom group makes room for the download link. */
+@media (max-width:640px){.crc-link__text,#toolbarViewerMiddle{display:none!important}}
+@media (max-width:360px){#numPages{display:none!important}}
